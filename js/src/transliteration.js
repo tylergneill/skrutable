@@ -10,8 +10,37 @@ import {
 import { indic_schemes, by_name } from './scheme_maps.js';
 import { SchemeDetector, auto_detect_synonyms } from './scheme_detection.js';
 import { avoidVirama } from './virAma_avoidance.js';
+import { compileMap } from './map_compiler.js';
 import { config } from './config.js';
 
+
+// Character classes for linearPreprocessing(), as bit flags in a table
+// indexed by UTF-16 code unit. The old code called Array.includes() on lists
+// of ~120 characters for every character of the text; a table lookup is
+// constant time. All phoneme characters are in the Basic Multilingual Plane,
+// so code units suffice.
+const IS_CONSONANT = 1;        // SLP_and_indic_consonants
+const IS_SLP_CONSONANT = 2;    // SLP_consonants
+const PREEMPTS_VIRAMA = 4;     // vowels_that_preempt_virAma
+const HAS_MATRA = 8;           // SLP_vowels_with_mAtrAs
+const charClass = new Uint8Array(0x10000);
+const addClass = (chars, flag) => { for (const ch of chars) charClass[ch.charCodeAt(0)] |= flag; };
+addClass(SLP_and_indic_consonants, IS_CONSONANT);
+addClass(SLP_consonants, IS_SLP_CONSONANT);
+addClass(vowels_that_preempt_virAma, PREEMPTS_VIRAMA);
+addClass(SLP_vowels_with_mAtrAs, HAS_MATRA);
+const INDIC_SCHEMES = new Set(indic_schemes);
+
+// Scheme maps compiled on first use (see map_compiler.js), keyed like by_name.
+const compiledMaps = new Map();
+function getCompiledMap(mapKey) {
+  let compiled = compiledMaps.get(mapKey);
+  if (compiled === undefined) {
+    compiled = compileMap(by_name[mapKey]);
+    compiledMaps.set(mapKey, compiled);
+  }
+  return compiled;
+}
 
 // Load config variables
 const DEFAULT_SCHEME_IN = config.default_scheme_in; // e.g. "IAST"
@@ -66,11 +95,9 @@ export class Transliterator {
       throw new Error(`No mapping found for ${fromScheme} to ${toScheme}`);
     }
     
-    const map = by_name[mapKey];
-    for (const [charIn, charOut] of map) {
-      // Use split/join for global replacement (faster than regex for simple strings)
-      this.contents = this.contents.split(charIn).join(charOut);
-    }
+    // Same result as replacing each pair in turn with split/join over the
+    // whole text, but done in a few single scans (see map_compiler.js).
+    this.contents = getCompiledMap(mapKey).replace(this.contents);
   }
 
   avoidVirAmas() {
@@ -99,62 +126,68 @@ export class Transliterator {
 
     let charToIgnore, charToAdd;
 
-    if (indic_schemes.includes(fromScheme) && toScheme === 'SLP') {
+    if (INDIC_SCHEMES.has(fromScheme) && toScheme === 'SLP') {
       charToIgnore = virAmas[fromScheme];
       charToAdd = 'a';
-    } else if (fromScheme === 'SLP' && indic_schemes.includes(toScheme)) {
+    } else if (fromScheme === 'SLP' && INDIC_SCHEMES.has(toScheme)) {
       charToIgnore = 'a';
       charToAdd = virAmas[toScheme];
     } else {
       return;
     }
 
-    const contentIn = this.contents;
-    let contentOut = ''; // buffer to build as hybrid mix
-    let prevChar = '';
+    // undefined when going Indic -> SLP; a vowel needing a mātrā then gets
+    // dropped, as before (the old code caught the resulting TypeError).
+    const mAtrAs = vowel_mAtrA_lookup[toScheme];
 
-    for (const currChar of contentIn) {
-      if (SLP_and_indic_consonants.includes(prevChar)) {
+    // Walk the text once. Most characters are copied unchanged, so instead
+    // of appending them one by one, unchanged stretches are copied in slices;
+    // `copiedUpTo` marks where the next slice starts. Only characters right
+    // after a consonant can need action.
+    const text = this.contents;
+    const n = text.length;
+    let out = '';
+    let copiedUpTo = 0;
+    let prevClass = 0; // class flags of the previous character
+
+    for (let i = 0; i < n; i++) {
+      const currChar = text[i];
+      const currClass = charClass[text.charCodeAt(i)];
+
+      if (prevClass & IS_CONSONANT) {
         // only need special action after consonants
 
         if (currChar === charToIgnore) {
-          // from DEV: virāma
-          // from SLP: 'a'
-          // pass - don't add anything
-        } else if (!vowels_that_preempt_virAma.includes(currChar)) {
+          // from DEV: virāma; from SLP: 'a'. Drop it.
+          out += text.slice(copiedUpTo, i);
+          copiedUpTo = i + 1;
+        } else if (!(currClass & PREEMPTS_VIRAMA)) {
           // from Indic: not vowel mātrā, therefore need 'a'
           // from SLP: not vowel, therefore need virāma
           // could also be other things (e.g. vowel, whitespace, punct.)
-          contentOut += charToAdd + currChar;
-        } else if (SLP_vowels_with_mAtrAs.includes(currChar)) {
+          out += text.slice(copiedUpTo, i) + charToAdd;
+          copiedUpTo = i; // currChar itself is copied with the next slice
+        } else if (currClass & HAS_MATRA) {
           // from SLP: any vowel except 'a', therefore need mātrā
-          try {
-            // being careful of stray characters
-            contentOut += vowel_mAtrA_lookup[toScheme][currChar];
-          } catch (e) {
-            // KeyError equivalent - just skip
-          }
-        } else if (vowels_that_preempt_virAma.includes(currChar)) {
-          // from Indic: vowel mātrā (only possibility left)
-          contentOut += currChar;
+          out += text.slice(copiedUpTo, i);
+          if (mAtrAs !== undefined) out += mAtrAs[currChar];
+          copiedUpTo = i + 1;
         }
-      } else {
-        // whenever preceding is non-consonant (e.g. vowel, whitespace, punct.)
-        contentOut += currChar;
+        // else: from Indic, a vowel mātrā (only possibility left); keep it.
       }
-
-      prevChar = currChar;
+      prevClass = currClass;
     }
+    out += text.slice(copiedUpTo);
 
-    if (fromScheme === 'SLP' && SLP_consonants.includes(prevChar)) {
+    if (fromScheme === 'SLP' && (prevClass & IS_SLP_CONSONANT)) {
       // found line-final SLP consonant when transliterating to Indic script, therefore final virāma needed
-      contentOut += virAmas[toScheme];
-    } else if (indic_schemes.includes(fromScheme) && SLP_and_indic_consonants.includes(prevChar)) {
+      out += virAmas[toScheme];
+    } else if (INDIC_SCHEMES.has(fromScheme) && (prevClass & IS_CONSONANT)) {
       // found line-final Indic consonant when transliterating to SLP, therefore final 'a' needed
-      contentOut += 'a';
+      out += 'a';
     }
 
-    this.contents = contentOut; // hybrid
+    this.contents = out; // hybrid
   }
 
   normalizeAnunasika(toScheme, preserveAnunasika) {

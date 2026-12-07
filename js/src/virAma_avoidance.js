@@ -22,11 +22,14 @@ function fill(pattern) {
 
 export const replacements = definitions.steps.flatMap(step => step.patterns.map(fill));
 
+// Compiled once, at load time, rather than on every call.
+const compiledReplacements = replacements.map(pattern => new RegExp(pattern, 'g'));
+
 // Applies every rule in order to SLP text.
 export function avoidVirama(text) {
   let result = text;
-  for (const pattern of replacements) {
-    result = result.replace(new RegExp(pattern, 'g'), '$1$2');
+  for (const regex of compiledReplacements) {
+    result = result.replace(regex, '$1$2');
   }
   return result;
 }
