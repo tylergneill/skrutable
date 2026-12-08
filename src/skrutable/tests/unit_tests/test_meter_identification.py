@@ -24,20 +24,6 @@ tadAtmAnaM sfjAmyaham"""
 	expected_output = "anuṣṭubh (1,2: pathyā; 3,4: pathyā)"
 	assert output == expected_output
 
-def test_identify_anuzwuB_split():
-	MI = MeterIdentifier()
-	input_string = """yadA yadA hi Darmasya
-glAnirBavati BArata
-aByutTAnamaDarmasya
-tadAtmAnaM sfjAmyaham"""
-	object_result = MI.identify_meter(input_string, from_scheme='SLP', resplit_option='resplit_max')
-	output = object_result.meter_label
-	output = output[:8]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(output) + '\n\n')
-	expected_output = "anuṣṭubh"
-	assert output == expected_output
-
 def test_count_pAdasamatva():
 	S = Scanner()
 	input_string = """sampūrṇakumbho na karoti śabdam
@@ -89,18 +75,6 @@ mOnaM viDeyaM satataM suDIBiH"""
 	curr_func = inspect.stack()[0][3]
 	# print("\n\n%s OUTPUT:\n" % curr_func + str(output) + '\n\n')
 	expected_output = "upajāti"
-
-def test_identify_meter_Darmakzetre():
-	MI = MeterIdentifier()
-	input_string = """dharmakṣetre kurukṣetre samavetā yuyutsavaḥ /
-māmakāḥ pāṇḍavāś caiva kim akurvata sañjaya //"""
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_max')
-	output = object_result.summarize()
-	truncated_output = object_result.meter_label[:8]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(output) + '\n\n')
-	expected_output = "anuṣṭubh"
-	assert truncated_output == expected_output
 
 def test_evaluate_samavftta_sampUrRakumBo():
 	S = Scanner()
@@ -265,20 +239,6 @@ mOnaM viDeyaM satataM suDIBiH""" # id_score == 8
 	expected_output = meter_scores["upajāti, perfect"]
 	assert output == 9 # the "better" one
 
-def test_identify_meter_SArdUlavikrIqitA():
-	MI = MeterIdentifier()
-	input_string = """sA ramyA nagarI mahAn sa nfpatiH sAmantacakraM ca tat
-pArSve tasya ca sA vidagDaparizat tAScandrabimbAnanAH
-udriktaH sa ca rAjaputranivahaste bandinastAH kaTAH
-sarvaM yasya vaSAdagAt smftipaTaM kAlAya tasmE namaH"""
-	object_result = MI.identify_meter(input_string, from_scheme='SLP', resplit_option='none')
-	output = object_result.meter_label
-	truncated_output = output[:16]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(truncated_output) + '\n\n')
-	expected_output = "śārdūlavikrīḍita"
-	assert truncated_output == expected_output
-
 def test_identify_meter_SArdUlavikrIqitA_1():
 	S = Scanner()
 	input_string = "sA ramyA nagarI mahAn sa nfpatiH sAmantacakraM ca tat"
@@ -291,20 +251,6 @@ def test_identify_meter_SArdUlavikrIqitA_1():
 	basic_meter_label_output = V.meter_label.split(' ')[0]
 	expected_output = "śārdūlavikrīḍita"
 	assert basic_meter_label_output == expected_output
-
-def test_identify_meter_trizwuB_jagatI_saMkara():
-	MI = MeterIdentifier()
-	input_string = """na caitad vidmaḥ kataran no garīyo;
-yad vā jayema yadi vā no jayeyuḥ /
-yān eva hatvā na jijīviṣāmas;
-te 'vasthitāḥ pramukhe dhārtarāṣṭrāḥ //"""
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_max')
-	output = object_result.meter_label
-	truncated_output = output
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(truncated_output) + '\n\n')
-	# expected_output = "śārdūlavikrīḍita"
-	assert truncated_output != None
 
 def test_find_meter():
 	MI = MeterIdentifier()
@@ -339,20 +285,6 @@ sA jayati sarasvatI devI"""
 	expected_output = meter_scores["max score"]
 	assert output == expected_output
 
-def test_identify_meter_jAti():
-	MI = MeterIdentifier()
-	input_string = """karabadarasadfSamaKilaM
-BuvanatalaM yatprasAdataH kavayaH
-paSyanti sUkzmamatayaH
-sA jayati sarasvatI devI"""
-	object_result = MI.identify_meter(input_string, from_scheme='SLP', resplit_option='none')
-	output = object_result.identification_score
-	other_output = object_result.meter_label
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(output) + '\n\n')
-	expected_output = meter_scores["max score"]
-	assert output == expected_output
-
 def test_evaluate_ardhasamavftta():
 	S = Scanner()
 	input_string = """iti vilapati pārthive pranaṣṭe
@@ -384,21 +316,6 @@ bhayam agamat punar eva rāmamātā //"""
 # 	expected_output = 8
 # 	assert output == expected_output
 
-def test_identify_meter_vaMSasTa():
-	# after enabling ardhasamavftta
-	MI = MeterIdentifier()
-	input_string = """purā śaratsūryamarīcisaṃnibhān
-navāgrapuṅkhān sudṛḍhān nṛpātmajaḥ /
-sṛjaty amoghān viśikhān vadhāya te
-pradīyatāṃ dāśarathāya maithilī  //"""
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_max')
-	output = object_result.identification_score
-	other_output = object_result.meter_label
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(output) + '\n\n')
-	expected_output = meter_scores["samavṛtta, perfect"]
-	assert output == expected_output
-
 def test_identify_meter_vaMSasTa_1():
 	S = Scanner()
 	input_string = "purā śaratsūryamarīcisaṃnibhān"
@@ -411,58 +328,6 @@ def test_identify_meter_vaMSasTa_1():
 	basic_meter_label_output = V.meter_label.split(' ')[0]
 	expected_output = "vaṃśastha"
 	assert basic_meter_label_output == expected_output
-
-def test_identify_meter_no_split_additional_newline_chrs_Darmakzetre():
-	MI = MeterIdentifier()
-	input_string = """dharmakṣetre kurukṣetre\t samavetā yuyutsavaḥ /
-māmakāḥ pāṇḍavāś caiva; kim akurvata sañjaya //"""
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='none')
-	output = object_result.summarize()
-	truncated_output = object_result.meter_label[:8]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(output) + '\n\n')
-	expected_output = "anuṣṭubh"
-	assert truncated_output == expected_output
-
-def test_identify_meter_no_split_additional_newline_chrs_upajAti_kolAhale():
-	MI = MeterIdentifier()
-	input_string = """kolAhale kAkakulasya jAte ; virAjate kokilakUjitaM kim
-parasparaM saMvadatAM KalAnAM / mOnaM viDeyaM satataM suDIBiH"""
-	object_result = MI.identify_meter(input_string, from_scheme='SLP', resplit_option='none')
-	output = object_result.summarize()
-	truncated_output = object_result.meter_label[:7]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(output) + '\n\n')
-	expected_output = "upajāti"
-	assert truncated_output == expected_output
-
-def test_resplit_lite_samavftta():
-	MI = MeterIdentifier()
-	input_string = """sampūrṇakumbho na karoti śabdam ; ardho ghaṭo ghoṣamupaiti nūnam
-vidvānkulīno na karoti garvaṃ / jalpanti mūḍhāstu guṇairvihīnāḥ"""
-	# print()
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_lite')
-	output = object_result.summarize()
-	truncated_output = object_result.meter_label[:10]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n " % curr_func + str(output) + '\n\n')
-	expected_output = "indravajrā"
-	assert truncated_output == expected_output
-
-def test_resplit_lite_jAti():
-	MI = MeterIdentifier()
-	input_string = """karabadarasadfSamaKilaM
-BuvanatalaM yatprasAdataH kavayaH
-paSyanti sUkzmamatayaH
-sA jayati sarasvatI devI"""
-	# print()
-	object_result = MI.identify_meter(input_string, from_scheme='SLP', resplit_option='resplit_lite')
-	output = object_result.summarize()
-	truncated_output = object_result.meter_label[:4]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n " % curr_func + str(output) + '\n\n')
-	expected_output = "āryā"
-	assert truncated_output == expected_output
 
 # def test_resplit_lite_ardhasamavftta():
 # 	MI = MeterIdentifier()
@@ -479,98 +344,6 @@ sA jayati sarasvatI devI"""
 # 	expected_output = "puṣpitāgrā"
 # 	assert truncated_output == expected_output
 
-
-def test_resplit_lite_anuzwuB():
-	MI = MeterIdentifier()
-	input_string = """yadA yadA hi Darmasya
-glAnirBavati BArata
-aByutTAnamaDarmasya
-tadAtmAnaM sfjAmyaham"""
-	# print()
-	object_result = MI.identify_meter(input_string, from_scheme='SLP', resplit_option='resplit_lite')
-	output = object_result.summarize()
-	truncated_output = object_result.meter_label[:8]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(output) + '\n\n')
-	expected_output = "anuṣṭubh"
-	assert truncated_output == expected_output
-
-def test_anuzwuB_hypermetric_ab_imperfect_cd():
-	MI = MeterIdentifier()
-	input_string = "ikṣvākuvaśaprabhavo rāmo nāma janaiḥ śrutataḥ / niyatamā mahāvīryo dyutimān dhṛtimān vaśī //"
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_lite', resplit_keep_midpoint=True)
-	expected_output = "anuṣṭubh (1,2: ?? adhikākṣarā; 3,4: asamīcīnā, na prathamāt snau)"
-	assert object_result.meter_label == expected_output
-	assert object_result.identification_score == 4
-
-def test_anuzwuB_hypermetric_ab_perfect_cd():
-	MI = MeterIdentifier()
-	input_string = "śrutvā tūśasano vākyaṃ sa āśramāvasatho janaḥ / niṣkrānto viṣayāt tasya sthānaṃ cakre 'tha bāhyataḥ //"
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_lite', resplit_keep_midpoint=True)
-	expected_output = "anuṣṭubh (1,2: ?? adhikākṣarā; 3,4: pathyā)"
-	assert object_result.meter_label == expected_output
-	assert object_result.identification_score == 6
-
-def test_anuzwuB_perfect_ab_hypermetric_cd():
-	MI = MeterIdentifier()
-	input_string = "pinākāstraṃ ca dayitaṃ śuṣkārdre aśanī tathā / daṇḍāstram atha paiśācaṃ krauñcam astraṃ tathāiva ca //"
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_lite', resplit_keep_midpoint=True)
-	expected_output = "anuṣṭubh (1,2: na-vipulā; 3,4: ?? adhikākṣarā)"
-	assert object_result.meter_label == expected_output
-	assert object_result.identification_score == 6
-
-def test_anuzwuB_hypometric_ab_hypermetric_cd():
-	MI = MeterIdentifier()
-	input_string = "pinākāstra ca dayitaṃ śuṣkārdre aśanī tathā / daṇḍāstram atha paiśācaṃ krauñcam astraṃ tathāiva ca //"
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_lite', resplit_keep_midpoint=True)
-	expected_output = "anuṣṭubh (1,2: asamīcīnā, na-vipulāyāḥ pūrvam guruḥ syāt; 3,4: ?? adhikākṣarā)"
-	assert object_result.meter_label == expected_output
-	assert object_result.identification_score == 4
-
-def test_vaMSasTa_imperfect_upajAti_samkara():
-	MI = MeterIdentifier()
-	# pāda 3 is 11 syllables (upendravajrā), rest are 12 (vaṃśastha) → triṣṭubh-jagatī-saṃkara
-	input_string = """tatas tu nīlo vijayī mahābalaḥ; praśasyamānaḥ svakṛtena karmaṇā / sametya rāmeṇa salakṣmaṇena; prahṛṣṭarūpas tu babhūva yūthapaḥ // 6.046.051""" # R
-	# print()
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='none')
-	output = object_result.summarize()
-	truncated_output = object_result.meter_label[:9]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(output) + '\n\n')
-	expected_output = "upajāti t"
-	assert truncated_output == expected_output
-
-def test_identify_meter_jAti_resplit_lite():
-	# resplit_lite cannot find the correct pāda boundaries for this verse
-	MI = MeterIdentifier()
-	input_string = """स्वः स्वर्गः सुरसद्म त्रिदशावासस्त्रिविष्टपं त्रिदिवम्
-द्यौर्गौरमर्त्यभुवनं नाकः स्यादूर्ध्वलोकश्च"""
-	object_result = MI.identify_meter(input_string, from_scheme='DEV', resplit_option='resplit_lite')
-	assert object_result.meter_label[:4] == 'āryā'
-	assert object_result.identification_score == meter_scores["jāti, imperfect"]
-
-def test_identify_meter_jAti_resplit_max_keep_midpoint():
-	# resplit_max_keep_midpoint finds the correct pāda boundaries
-	MI = MeterIdentifier()
-	input_string = """स्वः स्वर्गः सुरसद्म त्रिदशावासस्त्रिविष्टपं त्रिदिवम्
-द्यौर्गौरमर्त्यभुवनं नाकः स्यादूर्ध्वलोकश्च"""
-	object_result = MI.identify_meter(input_string, from_scheme='DEV', resplit_option='resplit_max', resplit_keep_midpoint=True)
-	assert object_result.meter_label[:4] == 'āryā'
-	assert object_result.identification_score == meter_scores["max score"]
-
-def test_identify_meter_samavftta_imperfect_resplit_lite_keep_mid():
-	MI = MeterIdentifier()
-	input_string = """guṇāpekṣāśūnyaṃ kathamidamupakrāntamatha vā
-kutopatyasnehaḥ kuṭilanayāniṣṇātamanasām ।
-idaṃ tvaidaṃparyaṃ yaduta nṛpaternarmasacivaḥ
-sutādānānmitraṃ bhavatu sa hi no nandana iti ॥"""
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_lite', resplit_keep_midpoint=True)
-	output = object_result.meter_label
-	truncated_output = output[:9]
-	curr_func = inspect.stack()[0][3]
-	# print("\n\n%s OUTPUT:\n" % curr_func + str(truncated_output) + '\n\n')
-	expected_output = "śikhariṇī"
-	assert truncated_output == expected_output
 
 def test_samavftta_perfect_diagnostic():
 	S = Scanner()
@@ -640,20 +413,6 @@ mOnaM viDeyaM satataM suDIBiH"""
 		assert 2 not in d.problem_syllables
 		assert 3 not in d.problem_syllables
 		assert 4 not in d.problem_syllables
-
-def test_jAti_anusvAra_gana_error():
-	# anuttaraṃ (anusvāra) forces gana 3 of āryā ardha 2 to 5 morae (overfull),
-	# which should be reported as tṛtīyagaṇaḥ na caturmātraḥ, not a pāda split error.
-	# The correct spelling anuttaram (visarga-free m) would make it a perfect āryā.
-	MI = MeterIdentifier()
-	input_string = """aṅguṣṭhodaramātraṃ
-viśeṣavitprāpya padmarāgamaṇim /
-sukhasaṃvāhyamanuttaraṃ
-arthaṃ kiṃ tena nāpnoti // 329"""
-	result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='none')
-	assert result.meter_label[:4] == 'āryā'
-	assert 'tṛtīyagaṇaḥ na caturmātraḥ' in result.meter_label
-	assert result.identification_score == meter_scores["jāti, imperfect"] - 1  # pāda 3 mora penalty
 
 def test_samavftta_kramasamyoga_diagnostic():
 	# pāda 1: syllable 6 scans g (before word-initial hr- cluster "hrī")
@@ -750,36 +509,3 @@ hītaṃ paśyata kriśirasya māhātmyam // 3"""
 	assert not d.perfect()
 	assert d.problem_syllables is None
 	assert d.imperfect_label_english == {3: 'pāda split does not match expected mora pattern'}
-
-def test_ardhatraya_anuzwuB_none():
-	MI = MeterIdentifier()
-	input_string = """yadA yadA hi Darmasya
-glAnirBavati BArata
-aByutTAnamaDarmasya
-tadAtmAnaM sfjAmyaham
-paritrARaya sADUnAM
-vinASAya ca duzwfRAm"""
-	object_result = MI.identify_meter(input_string, from_scheme='SLP', resplit_option='none')
-	assert object_result.meter_label == "anuṣṭubh (1,2: pathyā; 3,4: pathyā; 5,6: pathyā)"
-	assert object_result.identification_score == meter_scores["anuṣṭubh, 1 or 3 halves, all halves perfect)"]
-
-def test_ardhatraya_anuzwuB_resplit_lite():
-	MI = MeterIdentifier()
-	input_string = """yadA yadA hi Darmasya glAnirBavati BArata aByutTAnamaDarmasya tadAtmAnaM sfjAmyaham paritrARaya sADUnAM vinASAya ca duzwfRAm"""
-	object_result = MI.identify_meter(input_string, from_scheme='SLP', resplit_option='resplit_lite')
-	assert object_result.meter_label == "anuṣṭubh (1,2: pathyā; 3,4: pathyā; 5,6: pathyā)"
-	assert object_result.identification_score == meter_scores["anuṣṭubh, 1 or 3 halves, all halves perfect)"]
-
-def test_identify_meter_vizamavftta_perfect():
-	MI = MeterIdentifier()
-	input_string = """bibharāṃbabhūvur apavṛtta
-jaṭharaśapharīkulākulāḥ /
-paṅkaviṣamitataṭāḥ saritaḥ
-karirugṇacandanarasāruṇaṃ payaḥ // 12.49"""
-	object_result = MI.identify_meter(input_string, from_scheme='IAST', resplit_option='resplit_lite', resplit_keep_midpoint=True)
-	output = object_result.meter_label
-	truncated_output = output[:output.find(' ')]
-	curr_func = inspect.stack()[0][3]
-	print("\n\n%s OUTPUT:\n" % curr_func + str(truncated_output) + '\n\nSCORE: ' + str(object_result.identification_score) + '\n\n' )
-	expected_output = "udgatā"
-	assert truncated_output == expected_output

@@ -23,18 +23,6 @@ tadAtmAnaM sfjAmyaham`;
         expect(output).toBe(expected_output);
     });
 
-    test('test_identify_anuzwuB_split', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `yadA yadA hi Darmasya
-glAnirBavati BArata
-aByutTAnamaDarmasya
-tadAtmAnaM sfjAmyaham`;
-        const object_result = MI.identify_meter(input_string, 'resplit_max', false, 'SLP');
-        const output = object_result.meterLabel.substring(0, 7);
-        const expected_output = "anuṣṭup";
-        expect(output).toBe(expected_output);
-    });
-
     test('test_count_pAdasamatva', () => {
         const S = new Scanner();
         const input_string = `sampūrṇakumbho na karoti śabdam
@@ -72,18 +60,6 @@ mOnaM viDeyaM satataM suDIBiH`;
         const output = object_result.meterLabel.substring(0, 7);
         const expected_output = "upajāti";
         expect(output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_Darmakzetre', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `dharmakṣetre kurukṣetre samavetā yuyutsavaḥ /
-māmakāḥ pāṇḍavāś caiva kim akurvata sañjaya //`;
-        const object_result = MI.identify_meter(input_string, 'resplit_max', false, 'IAST');
-        const output = object_result.summarize();
-        const truncated_output = object_result.meterLabel.substring(0, 7);
-        const expected_output = "anuṣṭup";
-
-        expect(truncated_output).toBe(expected_output);
     });
 
     test('test_evaluate_samavftta_sampUrRakumBo', () => {
@@ -235,19 +211,6 @@ mOnaM viDeyaM satataM suDIBiH`; // id_score == 8
         expect(output).toBe(expected_output);
     });
 
-    test('test_identify_meter_SArdUlavikrIqitA', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `sA ramyA nagarI mahAn sa nfpatiH sAmantacakraM ca tat
-pArSve tasya ca sA vidagDaparizat tAScandrabimbAnanAH
-udriktaH sa ca rAjaputranivahaste bandinastAH kaTAH
-sarvaM yasya vaSAdagAt smftipaTaM kAlAya tasmE namaH`;
-        const object_result = MI.identify_meter(input_string, 'none', false, 'SLP');
-        const output = object_result.meterLabel;
-        const truncated_output = output.substring(0, 16);
-        const expected_output = "śārdūlavikrīḍita";
-        expect(truncated_output).toBe(expected_output);
-    });
-
     test('test_identify_meter_SArdUlavikrIqitA_1', () => {
         const S = new Scanner();
         const input_string = "sA ramyA nagarI mahAn sa nfpatiH sAmantacakraM ca tat";
@@ -260,17 +223,6 @@ sarvaM yasya vaSAdagAt smftipaTaM kAlAya tasmE namaH`;
         const basic_meter_label_output = V.meterLabel.split(' ')[0];
         const expected_output = "śārdūlavikrīḍitam";
         expect(basic_meter_label_output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_trizwuB_jagatI_saMkara', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `na caitad vidmaḥ kataran no garīyo;
-yad vā jayema yadi vā no jayeyuḥ /
-yān eva hatvā na jijīviṣāmas;
-te 'vasthitāḥ pramukhe dhārtarāṣṭrāḥ //`;
-        const object_result = MI.identify_meter(input_string, 'resplit_max', false, 'IAST');
-        const output = object_result.meterLabel;
-        expect(output).not.toBeNull();
     });
 
     test('test_find_meter', () => {
@@ -301,18 +253,6 @@ sA jayati sarasvatI devI`;
         expect(output).toBe(expected_output);
     });
 
-    test('test_identify_meter_jAti', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `karabadarasadfSamaKilaM
-BuvanatalaM yatprasAdataH kavayaH
-paSyanti sUkzmamatayaH
-sA jayati sarasvatI devI`;
-        const object_result = MI.identify_meter(input_string, 'none', false, 'SLP');
-        const output = object_result.identificationScore;
-        const expected_output = meter_scores["jāti, perfect"];
-        expect(output).toBe(expected_output);
-    });
-
     test('test_evaluate_ardhasamavftta', () => {
         const S = new Scanner();
         const input_string = `iti vilapati pārthive pranaṣṭe
@@ -325,19 +265,6 @@ bhayam agamat punar eva rāmamātā //`;
         VT.evaluate_ardhasamavftta(V);
         const output = V.identificationScore;
         const expected_output = meter_scores["ardhasamavṛtta, perfect"];
-        expect(output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_vaMSasTa', () => {
-        // after enabling ardhasamavftta
-        const MI = new MeterIdentifier();
-        const input_string = `purā śaratsūryamarīcisaṃnibhān
-navāgrapuṅkhān sudṛḍhān nṛpātmajaḥ /
-sṛjaty amoghān viśikhān vadhāya te
-pradīyatāṃ dāśarathāya maithilī  //`;
-        const object_result = MI.identify_meter(input_string, 'resplit_max', false, 'IAST');
-        const output = object_result.identificationScore;
-        const expected_output = meter_scores["samavṛtta, perfect"];
         expect(output).toBe(expected_output);
     });
 
@@ -355,66 +282,6 @@ pradīyatāṃ dāśarathāya maithilī  //`;
         expect(basic_meter_label_output).toBe(expected_output);
     });
 
-    test('test_identify_meter_no_split_additional_newline_chrs_Darmakzetre', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `dharmakṣetre kurukṣetre\t samavetā yuyutsavaḥ /
-māmakāḥ pāṇḍavāś caiva; kim akurvata sañjaya //`;
-        const object_result = MI.identify_meter(input_string, 'none', false, 'IAST');
-        const output = object_result.summarize();
-        const truncated_output = object_result.meterLabel.substring(0, 7);
-        const expected_output = "anuṣṭup";
-        expect(truncated_output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_no_split_additional_newline_chrs_upajAti_kolAhale', () => {
-        console.log("test_identify_meter_no_split_additional_newline_chrs_upajAti_kolAhale")
-        const MI = new MeterIdentifier();
-        const input_string = `kolAhale kAkakulasya jAte ; virAjate kokilakUjitaM kim
-parasparaM saMvadatAM KalAnAM / mOnaM viDeyaM satataM suDIBiH`;
-        const object_result = MI.identify_meter(input_string, 'none', false, 'SLP');
-        const output = object_result.summarize();
-        const truncated_output = object_result.meterLabel.substring(0, 7);
-        const expected_output = "upajāti";
-        expect(truncated_output).toBe(expected_output);
-    });
-
-    test('test_resplit_lite_samavftta', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `sampūrṇakumbho na karoti śabdam ; ardho ghaṭo ghoṣamupaiti nūnam
-vidvānkulīno na karoti garvaṃ / jalpanti mūḍhāstu guṇairvihīnāḥ`;
-        const object_result = MI.identify_meter(input_string, 'resplit_lite', false, 'IAST');
-        const output = object_result.summarize();
-        const truncated_output = object_result.meterLabel.substring(0, 10);
-        const expected_output = "indravajrā";
-        expect(truncated_output).toBe(expected_output);
-    });
-
-    test('test_resplit_lite_jAti', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `karabadarasadfSamaKilaM
-BuvanatalaM yatprasAdataH kavayaH
-paSyanti sUkzmamatayaH
-sA jayati sarasvatI devI`;
-        const object_result = MI.identify_meter(input_string, 'resplit_lite', false, 'SLP');
-        const output = object_result.summarize();
-        const truncated_output = object_result.meterLabel.substring(0, 4);
-        const expected_output = "āryā";
-        expect(truncated_output).toBe(expected_output);
-    });
-
-    test('test_resplit_lite_anuzwuB', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `yadA yadA hi Darmasya
-glAnirBavati BArata
-aByutTAnamaDarmasya
-tadAtmAnaM sfjAmyaham`;
-        const object_result = MI.identify_meter(input_string, 'resplit_lite', false, 'SLP');
-        const output = object_result.summarize();
-        const truncated_output = object_result.meterLabel.substring(0, 7);
-        const expected_output = "anuṣṭup";
-        expect(truncated_output).toBe(expected_output);
-    });
-
     test('test_vaMSasTa_imperfect_not_upajAti', () => {
         const MI = new MeterIdentifier();
         const input_string = `tatas tu nīlo vijayī mahābalaḥ; praśasyamānaḥ svakṛtena karmaṇā / sametya rāmeṇa salakṣmaṇena; prahṛṣṭarūpas tu babhūva yūthapaḥ // 6.046.051`; // R
@@ -422,54 +289,6 @@ tadAtmAnaM sfjAmyaham`;
         const output = object_result.summarize();
         const truncated_output = object_result.meterLabel.substring(0, 10);
         const expected_output = "vaṃśastham";
-        expect(truncated_output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_jAti_resplit_lite', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `स्वः स्वर्गः सुरसद्म त्रिदशावासस्त्रिविष्टपं त्रिदिवम्
-द्यौर्गौरमर्त्यभुवनं नाकः स्यादूर्ध्वलोकश्च`;
-        const object_result = MI.identify_meter(input_string, 'resplit_lite', false, 'DEV');
-        const output = object_result.summarize();
-        const truncated_output = object_result.meterLabel.substring(0, 6);
-        const expected_output = "udgīti";
-        expect(truncated_output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_jAti_resplit_max_keep_midpoint', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `स्वः स्वर्गः सुरसद्म त्रिदशावासस्त्रिविष्टपं त्रिदिवम्
-द्यौर्गौरमर्त्यभुवनं नाकः स्यादूर्ध्वलोकश्च`;
-        const object_result = MI.identify_meter(input_string, 'resplit_max', true, 'DEV');
-        const output = object_result.summarize();
-        const truncated_output = object_result.meterLabel.substring(0, 4);
-        const expected_output = "āryā";
-        expect(truncated_output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_samavftta_imperfect_resplit_lite_keep_mid', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `guṇāpekṣāśūnyaṃ kathamidamupakrāntamatha vā
-kutopatyasnehaḥ kuṭilanayāniṣṇātamanasām ।
-idaṃ tvaidaṃparyaṃ yaduta nṛpaternarmasacivaḥ
-sutādānānmitraṃ bhavatu sa hi no nandana iti ॥`;
-        const object_result = MI.identify_meter(input_string, 'resplit_lite', true, 'IAST');
-        const output = object_result.meterLabel;
-        const truncated_output = output.substring(0, 9);
-        const expected_output = "śikhariṇī";
-        expect(truncated_output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_vizamavftta_perfect', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `bibharāṃbabhūvur apavṛtta
-jaṭharaśapharīkulākulāḥ /
-paṅkaviṣamitataṭāḥ saritaḥ
-karirugṇacandanarasāruṇaṃ payaḥ // 12.49`;
-        const object_result = MI.identify_meter(input_string, 'resplit_lite', true, 'IAST');
-        const output = object_result.meterLabel;
-        const truncated_output = output.substring(0, output.indexOf(' '));
-        const expected_output = "udgatā";
         expect(truncated_output).toBe(expected_output);
     });
 

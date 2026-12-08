@@ -29,7 +29,10 @@ the JS method doesn't have.
   three IAST texts (Bhagavadgītā 1.1, a line with rare phonemes, a line with
   punctuation) rendered into every input scheme, then into every output scheme.
 - **Everything else** (`<kind>/<test name>/<n>`): the inputs of the Python
-  unit test of that name, recorded when this set was made.
+  unit test of that name, recorded when this set was made. Unit tests whose
+  checks these cases fully cover were then deleted, in both libraries, so
+  each check lives in one place. Unit tests of internals the cases can't
+  reach (VerseTester, diagnostics, summarize) stay where they are.
 
 ## Python leads, JS follows
 
