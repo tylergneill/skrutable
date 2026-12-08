@@ -42,7 +42,9 @@ its id comes off the list, so the list stays honest as the JS catches up.
 ## Running them
 
 `make test` from the repo root runs these cases in both libraries, along
-with the unit tests.
+with the unit tests. The JS cases in `js/tests/shared_cases_known_gaps.json`
+run as expected failures, so they don't turn the run red; the last line of
+`make test` says how many there still are.
 
 `expected` values are pinned by hand. To add a case or change an answer,
 edit the JSON; a changed `expected` is a change in library behavior. When a
