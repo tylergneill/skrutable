@@ -1,30 +1,10 @@
-// transliteration.test.js - JavaScript port of test_transliteration.py
+// transliteration.test.js - JS-only transliteration tests.
+// (Ports of the Python tests were dropped; the shared cases in
+// ../../../tests/shared_cases/ cover transliteration for both libraries.)
 
 import { Transliterator } from '../../src/transliteration.js';
 
 describe('Transliteration', () => {
-
-    test('test_mapping_mAmakAH', () => {
-        const input = "mAmakAH pARqavAS cEva kim akurvata saYjaya /\nDarmakzetre kurukzetre samavetA yuyutsavaH /";
-        const T = new Transliterator();
-        T.contents = input;
-        T.mapReplace('SLP', 'DEV');
-        const output = T.contents;
-        const expected_output = "मआमअकआः पआणडअवआश चऐवअ कइम अकउरवअतअ सअञजअयअ /\nधअरमअकषएतरए कउरउकषएतरए सअमअवएतआ यउयउतसअवअः /";
-        expect(output).toBe(expected_output);
-    });
-
-    test('test_linear_preprocessing_cAtura', () => {
-        const input = "चातुर";
-        const T = new Transliterator();
-        T.contents = input;
-        T.linearPreprocessing('DEV', 'SLP');
-        const output = T.contents;
-        const expected_output = "चातुरa";
-        expect(output).toBe(expected_output);
-    });
-
-    // anunāsika (candrabindu) round-trip tests
 
     // Decomposed (NFD) input: combining diacritics must be merged before
     // transliteration, as in the Python library's IAST_SLP map.
