@@ -1,0 +1,342 @@
+{
+ "kind": "scan",
+ "description": "Scanner.scan(input, **args); compares the Verse fields in expected. Inputs come from the Python unit tests.",
+ "cases": [
+  {
+   "id": "scan/test_test_as_anuzwuB/1",
+   "input": "yadA yadA hi Darmasya\nglAnirBavati BArata\naByutTAnamaDarmasya\ntadAtmAnaM sfjAmyaham",
+   "args": {
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "original_scheme": "SLP",
+    "text_cleaned": "yadA yadA hi Darmasya\nglAnirBavati BArata\naByutTAnamaDarmasya\ntadAtmAnaM sfjAmyaham",
+    "text_SLP": "yadA yadA hi Darmasya\nglAnirBavati BArata\naByutTAnamaDarmasya\ntadAtmAnaM sfjAmyaham",
+    "text_syllabified": "ya dA ya dA hi Da rma sya \nglA ni rBa va ti BA ra ta \na Byu tTA na ma Da rma sya \nta dA tmA naM sf jA mya ham ",
+    "syllable_weights": "lglglggl\ngglllgll\ngggllggl\nlggglglg",
+    "morae_per_line": [
+     12,
+     11,
+     13,
+     13
+    ],
+    "gaRa_abbreviations": "jrgl\ntsll\nmsgl\nyrlg"
+   }
+  },
+  {
+   "id": "scan/test_count_pAdasamatva/1",
+   "input": "sampūrṇakumbho na karoti śabdam\nardho ghaṭo ghoṣamupaiti nūnam\nvidvānkulīno na karoti garvaṃ\njalpanti mūḍhāstu guṇairvihīnāḥ",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "sampūrṇakumbho na karoti śabdam\nardho ghaṭo ghoṣamupaiti nūnam\nvidvānkulīno na karoti garvaṃ\njalpanti mūḍhāstu guṇairvihīnāḥ",
+    "text_SLP": "sampUrRakumBo na karoti Sabdam\narDo Gawo GozamupEti nUnam\nvidvAnkulIno na karoti garvaM\njalpanti mUQAstu guRErvihInAH",
+    "text_syllabified": "sa mpU rRa ku mBo na ka ro ti Sa bdam \na rDo Ga wo Go za mu pE ti nU nam \nvi dvA nku lI no na ka ro ti ga rvaM \nja lpa nti mU QA stu gu RE rvi hI nAH ",
+    "syllable_weights": "gglggllglgg\ngglggllglgg\ngglggllglgg\ngglggllglgg",
+    "morae_per_line": [
+     18,
+     18,
+     18,
+     18
+    ],
+    "gaRa_abbreviations": "ttjgg\nttjgg\nttjgg\nttjgg"
+   }
+  },
+  {
+   "id": "scan/test_count_pAdasamatva_zero/1",
+   "input": "sampūrṇakumbho na karoti śabdam",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "sampūrṇakumbho na karoti śabdam",
+    "text_SLP": "sampUrRakumBo na karoti Sabdam",
+    "text_syllabified": "sa mpU rRa ku mBo na ka ro ti Sa bdam ",
+    "syllable_weights": "gglggllglgg",
+    "morae_per_line": [
+     18
+    ],
+    "gaRa_abbreviations": "ttjgg"
+   }
+  },
+  {
+   "id": "scan/test_evaluate_samavftta_sampUrRakumBo_3/1",
+   "input": "sampūrṇakumbha na karoti śabdam\nardho ghaṭo ghoṣamupaiti nūnam\nvidvānkulīno na karoti garvaṃ\njalpanti mūḍhāstu guṇairvihīnāḥ",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "sampūrṇakumbha na karoti śabdam\nardho ghaṭo ghoṣamupaiti nūnam\nvidvānkulīno na karoti garvaṃ\njalpanti mūḍhāstu guṇairvihīnāḥ",
+    "text_SLP": "sampUrRakumBa na karoti Sabdam\narDo Gawo GozamupEti nUnam\nvidvAnkulIno na karoti garvaM\njalpanti mUQAstu guRErvihInAH",
+    "text_syllabified": "sa mpU rRa ku mBa na ka ro ti Sa bdam \na rDo Ga wo Go za mu pE ti nU nam \nvi dvA nku lI no na ka ro ti ga rvaM \nja lpa nti mU QA stu gu RE rvi hI nAH ",
+    "syllable_weights": "gglglllglgg\ngglggllglgg\ngglggllglgg\ngglggllglgg",
+    "morae_per_line": [
+     17,
+     18,
+     18,
+     18
+    ],
+    "gaRa_abbreviations": "tBjgg\nttjgg\nttjgg\nttjgg"
+   }
+  },
+  {
+   "id": "scan/test_evaluate_upajAti_kolAhale/1",
+   "input": "kolAhale kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+   "args": {
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "original_scheme": "SLP",
+    "text_cleaned": "kolAhale kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+    "text_SLP": "kolAhale kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+    "text_syllabified": "ko lA ha le kA ka ku la sya jA te \nvi rA ja te ko ki la kU ji taM kim \npa ra spa raM saM va da tAM Ka lA nAM \nmO naM vi De yaM sa ta taM su DI BiH ",
+    "syllable_weights": "gglggllglgg\nlglggllglgg\nlglggllglgg\ngglggllglgg",
+    "morae_per_line": [
+     18,
+     17,
+     17,
+     18
+    ],
+    "gaRa_abbreviations": "ttjgg\njtjgg\njtjgg\nttjgg"
+   }
+  },
+  {
+   "id": "scan/test_evaluate_upajAti_kolAhala/1",
+   "input": "kolAhala kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+   "args": {
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "original_scheme": "SLP",
+    "text_cleaned": "kolAhala kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+    "text_SLP": "kolAhala kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+    "text_syllabified": "ko lA ha la kA ka ku la sya jA te \nvi rA ja te ko ki la kU ji taM kim \npa ra spa raM saM va da tAM Ka lA nAM \nmO naM vi De yaM sa ta taM su DI BiH ",
+    "syllable_weights": "ggllgllglgg\nlglggllglgg\nlglggllglgg\ngglggllglgg",
+    "morae_per_line": [
+     17,
+     17,
+     17,
+     18
+    ],
+    "gaRa_abbreviations": "tjjgg\njtjgg\njtjgg\nttjgg"
+   }
+  },
+  {
+   "id": "scan/test_evaluate_upajAti_kolAha/1",
+   "input": "kolAha kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+   "args": {
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "original_scheme": "SLP",
+    "text_cleaned": "kolAha kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+    "text_SLP": "kolAha kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+    "text_syllabified": "ko lA ha kA ka ku la sya jA te \nvi rA ja te ko ki la kU ji taM kim \npa ra spa raM saM va da tAM Ka lA nAM \nmO naM vi De yaM sa ta taM su DI BiH ",
+    "syllable_weights": "gglgllglgg\nlglggllglgg\nlglggllglgg\ngglggllglgg",
+    "morae_per_line": [
+     16,
+     17,
+     17,
+     18
+    ],
+    "gaRa_abbreviations": "tBrg\njtjgg\njtjgg\nttjgg"
+   }
+  },
+  {
+   "id": "scan/test_test_as_samavftta_etc_kudeSam_3/1",
+   "input": "kudeSamAsAdyA kuto 'rTasaYcayaH\nkuputramAsAdya kuto jalAYjaliH\nkugehinIM prApya kuto gfhe suKam\nkuSizyamaDyApayataH kuto yaSaH",
+   "args": {
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "original_scheme": "SLP",
+    "text_cleaned": "kudeSamAsAdyA kuto rTasaYcayaH\nkuputramAsAdya kuto jalAYjaliH\nkugehinIM prApya kuto gfhe suKam\nkuSizyamaDyApayataH kuto yaSaH",
+    "text_SLP": "kudeSamAsAdyA kuto rTasaYcayaH\nkuputramAsAdya kuto jalAYjaliH\nkugehinIM prApya kuto gfhe suKam\nkuSizyamaDyApayataH kuto yaSaH",
+    "text_syllabified": "ku de Sa mA sA dyA ku to rTa sa Yca yaH \nku pu tra mA sA dya ku to ja lA Yja liH \nku ge hi nIM prA pya ku to gf he su Kam \nku Si zya ma DyA pa ya taH ku to ya SaH ",
+    "syllable_weights": "lglggglglglg\nlglggllglglg\nlglggllglglg\nlglggllglglg",
+    "morae_per_line": [
+     19,
+     18,
+     18,
+     18
+    ],
+    "gaRa_abbreviations": "jmjr\njtjr\njtjr\njtjr"
+   }
+  },
+  {
+   "id": "scan/test_identify_meter_SArdUlavikrIqitA_1/1",
+   "input": "sA ramyA nagarI mahAn sa nfpatiH sAmantacakraM ca tat",
+   "args": {
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "original_scheme": "SLP",
+    "text_cleaned": "sA ramyA nagarI mahAn sa nfpatiH sAmantacakraM ca tat",
+    "text_SLP": "sA ramyA nagarI mahAn sa nfpatiH sAmantacakraM ca tat",
+    "text_syllabified": "sA ra myA na ga rI ma hA nsa nf pa tiH sA ma nta ca kraM ca tat ",
+    "syllable_weights": "gggllglglllggglgglg",
+    "morae_per_line": [
+     30
+    ],
+    "gaRa_abbreviations": "msjsttg"
+   }
+  },
+  {
+   "id": "scan/test_test_as_jAti/1",
+   "input": "karabadarasadfSamaKilaM\nBuvanatalaM yatprasAdataH kavayaH\npaSyanti sUkzmamatayaH\nsA jayati sarasvatI devI",
+   "args": {
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "original_scheme": "SLP",
+    "text_cleaned": "karabadarasadfSamaKilaM\nBuvanatalaM yatprasAdataH kavayaH\npaSyanti sUkzmamatayaH\nsA jayati sarasvatI devI",
+    "text_SLP": "karabadarasadfSamaKilaM\nBuvanatalaM yatprasAdataH kavayaH\npaSyanti sUkzmamatayaH\nsA jayati sarasvatI devI",
+    "text_syllabified": "ka ra ba da ra sa df Sa ma Ki laM \nBu va na ta laM ya tpra sA da taH ka va yaH \npa Sya nti sU kzma ma ta yaH \nsA ja ya ti sa ra sva tI de vI ",
+    "syllable_weights": "llllllllllg\nllllgglglgllg\ngglglllg\ngllllglggg",
+    "morae_per_line": [
+     12,
+     18,
+     12,
+     15
+    ],
+    "gaRa_abbreviations": "nnnlg\nnyjBg\ntBlg\nBsyg"
+   }
+  },
+  {
+   "id": "scan/test_evaluate_ardhasamavftta/1",
+   "input": "iti vilapati pārthive pranaṣṭe\nkaruṇataraṃ dviguṇaṃ ca rāmahetoḥ /\nvacanam anuniśamya tasya devī\nbhayam agamat punar eva rāmamātā //",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "iti vilapati pārthive pranaṣṭe\nkaruṇataraṃ dviguṇaṃ ca rāmahetoḥ\nvacanam anuniśamya tasya devī\nbhayam agamat punar eva rāmamātā",
+    "text_SLP": "iti vilapati pArTive pranazwe\nkaruRataraM dviguRaM ca rAmahetoH\nvacanam anuniSamya tasya devI\nBayam agamat punar eva rAmamAtA",
+    "text_syllabified": "i ti vi la pa ti pA rTi ve pra na zwe \nka ru Ra ta raM dvi gu RaM ca rA ma he toH \nva ca na ma nu ni Sa mya ta sya de vI \nBa ya ma ga ma tpu na re va rA ma mA tA ",
+    "syllable_weights": "llllllglglgg\nllllgllglglgg\nllllllglglgg\nllllgllglglgg",
+    "morae_per_line": [
+     16,
+     18,
+     16,
+     18
+    ],
+    "gaRa_abbreviations": "nnry\nnjjrg\nnnry\nnjjrg"
+   }
+  },
+  {
+   "id": "scan/test_identify_meter_vaMSasTa_1/1",
+   "input": "purā śaratsūryamarīcisaṃnibhān",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "purā śaratsūryamarīcisaṃnibhān",
+    "text_SLP": "purA SaratsUryamarIcisaMniBAn",
+    "text_syllabified": "pu rA Sa ra tsU rya ma rI ci saM ni BAn ",
+    "syllable_weights": "lglggllglglg",
+    "morae_per_line": [
+     18
+    ],
+    "gaRa_abbreviations": "jtjr"
+   }
+  },
+  {
+   "id": "scan/test_Verse_summarize2_Darmakzetre_IAST/1",
+   "input": "dharmakṣetre kurukṣetre\nsamavetā yuyutsavaḥ /\nmāmakāḥ pāṇḍavāś caiva\nkim akurvata sañjaya //",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "dharmakṣetre kurukṣetre\nsamavetā yuyutsavaḥ\nmāmakāḥ pāṇḍavāś caiva\nkim akurvata sañjaya",
+    "text_SLP": "Darmakzetre kurukzetre\nsamavetA yuyutsavaH\nmAmakAH pARqavAS cEva\nkim akurvata saYjaya",
+    "text_syllabified": "Da rma kze tre ku ru kze tre \nsa ma ve tA yu yu tsa vaH \nmA ma kAH pA Rqa vA ScE va \nki ma ku rva ta sa Yja ya ",
+    "syllable_weights": "gggglggg\nllgglglg\nglgglggl\nllgllgll",
+    "morae_per_line": [
+     15,
+     12,
+     13,
+     10
+    ],
+    "gaRa_abbreviations": "mrgg\nsrlg\nrrgl\nssll"
+   }
+  },
+  {
+   "id": "scan/test_scan_anunasika_flattened/1",
+   "input": "jñānavālm̐loke",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "jñānavālm̐loke",
+    "text_SLP": "jYAnavAMlloke",
+    "text_syllabified": "jYA na vAM llo ke ",
+    "syllable_weights": "glggg",
+    "morae_per_line": [
+     9
+    ],
+    "gaRa_abbreviations": "rgg"
+   }
+  },
+  {
+   "id": "scan/test_scan_anunasika_flattened/2",
+   "input": "jñānavām̐lloke",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "jñānavām̐lloke",
+    "text_SLP": "jYAnavAMlloke",
+    "text_syllabified": "jYA na vAM llo ke ",
+    "syllable_weights": "glggg",
+    "morae_per_line": [
+     9
+    ],
+    "gaRa_abbreviations": "rgg"
+   }
+  },
+  {
+   "id": "scan/test_scan_anunasika_flattened/3",
+   "input": "jñānavāṃlloke",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "jñānavāṃlloke",
+    "text_SLP": "jYAnavAMlloke",
+    "text_syllabified": "jYA na vAM llo ke ",
+    "syllable_weights": "glggg",
+    "morae_per_line": [
+     9
+    ],
+    "gaRa_abbreviations": "rgg"
+   }
+  },
+  {
+   "id": "scan/test_scan_anunasika_flattened/4",
+   "input": "ज्ञानवाल्ँलोके",
+   "args": {
+    "from_scheme": "DEV"
+   },
+   "expected": {
+    "original_scheme": "DEV",
+    "text_cleaned": "ज्ञानवाल्ँलोके",
+    "text_SLP": "jYAnavAMlloke",
+    "text_syllabified": "jYA na vAM llo ke ",
+    "syllable_weights": "glggg",
+    "morae_per_line": [
+     9
+    ],
+    "gaRa_abbreviations": "rgg"
+   }
+  }
+ ]
+}

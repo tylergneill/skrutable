@@ -1,0 +1,372 @@
+{
+ "kind": "identify_meter",
+ "description": "MeterIdentifier.identify_meter(input, **args); compares meter_label and identification_score. Inputs come from the Python unit tests.",
+ "cases": [
+  {
+   "id": "identify_meter/test_identify_anuzwuB_split/1",
+   "input": "yadA yadA hi Darmasya\nglAnirBavati BArata\naByutTAnamaDarmasya\ntadAtmAnaM sfjAmyaham",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā)",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_upajAti/1",
+   "input": "kolAhale kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh: indravajrā 1,4; upendravajrā 2,3",
+    "identification_score": 8
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_Darmakzetre/1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ /\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya //",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā)",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_SArdUlavikrIqitA/1",
+   "input": "sA ramyA nagarI mahAn sa nfpatiH sAmantacakraM ca tat\npArSve tasya ca sA vidagDaparizat tAScandrabimbAnanAH\nudriktaH sa ca rAjaputranivahaste bandinastAH kaTAH\nsarvaM yasya vaSAdagAt smftipaTaM kAlAya tasmE namaH",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "śārdūlavikrīḍita [19: msjsttg]",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_trizwuB_jagatI_saMkara/1",
+   "input": "na caitad vidmaḥ kataran no garīyo;\nyad vā jayema yadi vā no jayeyuḥ /\nyān eva hatvā na jijīviṣāmas;\nte 'vasthitāḥ pramukhe dhārtarāṣṭrāḥ //",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: ūnākṣarā; 3,4: adhikākṣarā; 5,6: ūnākṣarā)",
+    "identification_score": 6
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_jAti/1",
+   "input": "karabadarasadfSamaKilaM\nBuvanatalaM yatprasAdataH kavayaH\npaSyanti sUkzmamatayaH\nsA jayati sarasvatI devI",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "āryā",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_vaMSasTa/1",
+   "input": "purā śaratsūryamarīcisaṃnibhān\nnavāgrapuṅkhān sudṛḍhān nṛpātmajaḥ /\nsṛjaty amoghān viśikhān vadhāya te\npradīyatāṃ dāśarathāya maithilī  //",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "vaṃśastha [12: jtjr]",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_no_split_additional_newline_chrs_Darmakzetre/1",
+   "input": "dharmakṣetre kurukṣetre\t samavetā yuyutsavaḥ /\nmāmakāḥ pāṇḍavāś caiva; kim akurvata sañjaya //",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā)",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_no_split_additional_newline_chrs_upajAti_kolAhale/1",
+   "input": "kolAhale kAkakulasya jAte ; virAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM / mOnaM viDeyaM satataM suDIBiH",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh: indravajrā 1,4; upendravajrā 2,3",
+    "identification_score": 8
+   }
+  },
+  {
+   "id": "identify_meter/test_resplit_lite_samavftta/1",
+   "input": "sampūrṇakumbho na karoti śabdam ; ardho ghaṭo ghoṣamupaiti nūnam\nvidvānkulīno na karoti garvaṃ / jalpanti mūḍhāstu guṇairvihīnāḥ",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "indravajrā [11: ttjgg]",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_resplit_lite_jAti/1",
+   "input": "karabadarasadfSamaKilaM\nBuvanatalaM yatprasAdataH kavayaH\npaSyanti sUkzmamatayaH\nsA jayati sarasvatI devI",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "āryā",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_resplit_lite_anuzwuB/1",
+   "input": "yadA yadA hi Darmasya\nglAnirBavati BArata\naByutTAnamaDarmasya\ntadAtmAnaM sfjAmyaham",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā)",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_hypermetric_ab_imperfect_cd/1",
+   "input": "ikṣvākuvaśaprabhavo rāmo nāma janaiḥ śrutataḥ / niyatamā mahāvīryo dyutimān dhṛtimān vaśī //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: ?? adhikākṣarā; 3,4: asamīcīnā, na prathamāt snau)",
+    "identification_score": 4
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_hypermetric_ab_perfect_cd/1",
+   "input": "śrutvā tūśasano vākyaṃ sa āśramāvasatho janaḥ / niṣkrānto viṣayāt tasya sthānaṃ cakre 'tha bāhyataḥ //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: ?? adhikākṣarā; 3,4: pathyā)",
+    "identification_score": 6
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_perfect_ab_hypermetric_cd/1",
+   "input": "pinākāstraṃ ca dayitaṃ śuṣkārdre aśanī tathā / daṇḍāstram atha paiśācaṃ krauñcam astraṃ tathāiva ca //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: na-vipulā; 3,4: ?? adhikākṣarā)",
+    "identification_score": 6
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_hypometric_ab_hypermetric_cd/1",
+   "input": "pinākāstra ca dayitaṃ śuṣkārdre aśanī tathā / daṇḍāstram atha paiśācaṃ krauñcam astraṃ tathāiva ca //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: asamīcīnā, na-vipulāyāḥ pūrvam guruḥ syāt; 3,4: ?? adhikākṣarā)",
+    "identification_score": 4
+   }
+  },
+  {
+   "id": "identify_meter/test_vaMSasTa_imperfect_upajAti_samkara/1",
+   "input": "tatas tu nīlo vijayī mahābalaḥ; praśasyamānaḥ svakṛtena karmaṇā / sametya rāmeṇa salakṣmaṇena; prahṛṣṭarūpas tu babhūva yūthapaḥ // 6.046.051",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh + jagatī: vaṃśastha 1,2,4; upendravajrā 3",
+    "identification_score": 8
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_jAti_resplit_lite/1",
+   "input": "स्वः स्वर्गः सुरसद्म त्रिदशावासस्त्रिविष्टपं त्रिदिवम्\nद्यौर्गौरमर्त्यभुवनं नाकः स्यादूर्ध्वलोकश्च",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "DEV"
+   },
+   "expected": {
+    "meter_label": "āryā (asamīcīnā, pāda 1: adhikamātrā; pāda 2: ūnamātrā; pāda 3: ūnamātrā; pāda 4: adhikamātrā)",
+    "identification_score": 6
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_jAti_resplit_max_keep_midpoint/1",
+   "input": "स्वः स्वर्गः सुरसद्म त्रिदशावासस्त्रिविष्टपं त्रिदिवम्\nद्यौर्गौरमर्त्यभुवनं नाकः स्यादूर्ध्वलोकश्च",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "DEV"
+   },
+   "expected": {
+    "meter_label": "āryā",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_samavftta_imperfect_resplit_lite_keep_mid/1",
+   "input": "guṇāpekṣāśūnyaṃ kathamidamupakrāntamatha vā\nkutopatyasnehaḥ kuṭilanayāniṣṇātamanasām ।\nidaṃ tvaidaṃparyaṃ yaduta nṛpaternarmasacivaḥ\nsutādānānmitraṃ bhavatu sa hi no nandana iti ॥",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "śikhariṇī [17: ymnsBlg] (pāda 2 vikṛtavṛtta)",
+    "identification_score": 7
+   }
+  },
+  {
+   "id": "identify_meter/test_jAti_anusvAra_gana_error/1",
+   "input": "aṅguṣṭhodaramātraṃ\nviśeṣavitprāpya padmarāgamaṇim /\nsukhasaṃvāhyamanuttaraṃ\narthaṃ kiṃ tena nāpnoti // 329",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "āryā (3: asamīcīnā, tṛtīyagaṇaḥ na caturmātraḥ)",
+    "identification_score": 5
+   }
+  },
+  {
+   "id": "identify_meter/test_samavftta_kramasamyoga_diagnostic/1",
+   "input": "nidravyo hriyameti hrīparigataḥ prabhraśyate tejasaḥ\nnistejaḥ paribhūyate paribhavānnirvedamāgacchati\nnirviṇṇaḥ śucameti śokavivaśo buddhyāḥ paribhraśyate\nnirbuddhiḥ kṣayametyaho nidhanatā sarvāpadāmāspadam",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "śārdūlavikrīḍita [19: msjsttg] (hrī kramasaṃyoga)",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_ardhasamavftta_kramasamyoga_diagnostic/1",
+   "input": "acakamata sapallavāṃ dharitrīṃ mṛdusurabhiṃ virahayya pruṣpaśayyām / bhṛśamaratimavāpya tatra cāsyās tava sukhaśītamupaitumaṅkamicchā //",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "puṣpitāgrā = [12: nnry] 1,3 + [13: njjrg] 2,4 (pru kramasaṃyoga)",
+    "identification_score": 7
+   }
+  },
+  {
+   "id": "identify_meter/test_upajAti_kramasamyoga_diagnostic/1",
+   "input": "anyo hi nāśnāti krṛtaṃ hi karma sa eva kartā sukhaduḥkhabhāgī /\nyattena kiṃciddhi kṛtaṃ hi karma tadaśnute nāsti kṛtasya nāśaḥ // 1866",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh: indravajrā 1,3; upendravajrā 2,4",
+    "identification_score": 6
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_kramasamyoga_even_pada/1",
+   "input": "gaṇāvatāro jāto 'yaṃ guṇāḍhyo nāma brāhmaṇaḥ / iti tatkālam udabhūd antarikṣāt sarasvatī //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā, brā kramasaṃyoga; 3,4: na-vipulā)",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_jAti_kramasamyoga_resplit_perfect/1",
+   "input": "aṃśukamiva śītabhayāt saṃstyānatvacchalena himadhavalam /\nambhobhirapi gṛhītaṃ paśyata kriśirasya māhātmyam // 3",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "āryā",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_jAti_kramasamyoga_no_resplit_imperfect/1",
+   "input": "aṃśukamiva śītabhayāt\nsaṃstyānatvacchalena himadhavalam /\nambhobhirapi gṛ\nhītaṃ paśyata kriśirasya māhātmyam // 3",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "āryā (asamīcīnā, pāda 3: asamīcīnapādaviccheda)",
+    "identification_score": 6
+   }
+  },
+  {
+   "id": "identify_meter/test_ardhatraya_anuzwuB_none/1",
+   "input": "yadA yadA hi Darmasya\nglAnirBavati BArata\naByutTAnamaDarmasya\ntadAtmAnaM sfjAmyaham\nparitrARaya sADUnAM\nvinASAya ca duzwfRAm",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā; 5,6: pathyā)",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_ardhatraya_anuzwuB_resplit_lite/1",
+   "input": "yadA yadA hi Darmasya glAnirBavati BArata aByutTAnamaDarmasya tadAtmAnaM sfjAmyaham paritrARaya sADUnAM vinASAya ca duzwfRAm",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā; 5,6: pathyā)",
+    "identification_score": 9
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_vizamavftta_perfect/1",
+   "input": "bibharāṃbabhūvur apavṛtta\njaṭharaśapharīkulākulāḥ /\npaṅkaviṣamitataṭāḥ saritaḥ\nkarirugṇacandanarasāruṇaṃ payaḥ // 12.49",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "udgatā = [10: sjsl] + [10: nsjg] + [11: Bnjlg] + [13: sjsjg]",
+    "identification_score": 9
+   }
+  }
+ ]
+}

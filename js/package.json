@@ -24,6 +24,7 @@
   "scripts": {
     "test": "jest",
     "test:watch": "jest --watch",
+    "update-known-gaps": "node scripts/update_known_gaps.mjs",
     "build": "rollup -c",
     "dev": "rollup -c -w"
   },
