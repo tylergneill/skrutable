@@ -43,11 +43,15 @@ its id comes off the list, so the list stays honest as the JS catches up.
 
 ```bash
 make test           # runs these cases in both libraries, with the unit tests
-make shared-cases   # refresh every "expected" from the current Python library
+make shared-cases   # fill in "expected" for new cases from the Python library
 make known-gaps     # rebuild the JS known-gaps list from what fails now
 ```
 
-To add a case: append it to the right file (`"expected": null` is fine),
-run `make shared-cases`, then `make known-gaps`, and review both diffs. A
-changed `expected` means Python's behavior changed; a new gap means the JS
-doesn't match on that case yet.
+Existing `expected` values are pinned: no command changes them.
+
+- **To add a case:** append it to the right file with `"expected": null`,
+  run `make shared-cases`, and check the value it filled in. Then run
+  `make known-gaps` in case the JS doesn't match it yet.
+- **To change an answer on purpose** (Python's behavior changed and the new
+  output is right): set that case's `expected` back to `null` and run
+  `make shared-cases`, or edit the value by hand.

@@ -2,7 +2,7 @@
 // library currently fails.
 //
 // Run with `npm run update-known-gaps` after changing the JS library or
-// regenerating the shared cases (make shared-cases at the repo root).
+// adding shared cases (make shared-cases at the repo root).
 // Review the diff: ids leaving the list are gaps you closed; ids joining it
 // are new mismatches, which should be on purpose.
 

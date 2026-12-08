@@ -3,10 +3,10 @@ Run the shared test cases (tests/shared_cases/ at the repo root) against the
 Python library.
 
 The JS library runs the same cases in js/tests/shared_cases.test.js.
-"expected" in those files is Python's output when they were last
-regenerated, so a failure here means Python's behavior changed. If the
-change is intended, refresh the cases with `make shared-cases` and review
-the diff; otherwise fix the regression.
+"expected" in those files is pinned Python output, so a failure here means
+Python's behavior changed. If that's a regression, fix it. If the new output
+is right, set that case's "expected" to null and run `make shared-cases`
+(or edit the value by hand).
 """
 
 import importlib.util

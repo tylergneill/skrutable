@@ -26,8 +26,8 @@ test-js:
 	cd js && ([ -d node_modules ] || npm ci) && npm test
 
 # Shared test cases (tests/shared_cases/), run by both test suites.
-# Refresh every "expected" value from the current Python library; review
-# the diff, since a changed value is a change in behavior.
+# Fill in "expected" for new cases ("expected": null) from the current
+# Python library. Existing expected values are never changed.
 shared-cases:
 	python3 tests/shared_cases/shared_cases.py
 

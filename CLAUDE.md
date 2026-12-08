@@ -18,11 +18,11 @@ The JavaScript port lives in `js/` (npm package `skrutable-js`) and has its own 
 make test          # both: Python (pytest) and JS (jest)
 make test-python   # same as: cd src && pytest skrutable/tests/
 make test-js       # same as: cd js && npm test
-make shared-cases  # refresh tests/shared_cases/*.json "expected" from the Python library
+make shared-cases  # fill in "expected" for new shared cases ("expected": null)
 make known-gaps    # rebuild js/tests/shared_cases_known_gaps.json
 ```
 
-`tests/shared_cases/` holds input/expected-output cases that both libraries run (see its README). Python must pass all of them; the JS must pass all but the ids in `js/tests/shared_cases_known_gaps.json`, which run as expected failures. After a change to Python behavior, run `make shared-cases`, then `make known-gaps`, and review both diffs.
+`tests/shared_cases/` holds input/expected-output cases that both libraries run (see its README). Python must pass all of them; the JS must pass all but the ids in `js/tests/shared_cases_known_gaps.json`, which run as expected failures. Existing `expected` values are pinned; to change one on purpose, set it to `null` and run `make shared-cases`, or edit it by hand.
 
 ## Scan Timing Profiling
 

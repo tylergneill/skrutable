@@ -26,10 +26,16 @@ yet, the case id is listed in js/tests/shared_cases_known_gaps.json.
 Usage:
     python tests/shared_cases/shared_cases.py   # (or: make shared-cases)
 
-refreshes every "expected" from the current Python library, keeping ids,
-inputs and args. To add a case, add it to the right JSON file with any
-"expected" value (null is fine) and rerun. Review the diff before
-committing: a changed "expected" is a change in library behavior.
+fills in "expected" for cases that don't have one yet ("expected": null),
+using the current Python library. It never touches an existing "expected":
+those are the pinned answers, and changing one is a deliberate act.
+
+To add a case: add it to the right JSON file with "expected": null, run the
+command, and check the value it wrote is right.
+
+To change an answer on purpose (Python's behavior changed and the new
+output is correct): set that case's "expected" back to null and rerun, or
+edit the value by hand.
 
 The Python runner (src/skrutable/tests/unit_tests/test_shared_cases.py)
 imports run_case() from here, so the generator and the test can't disagree
@@ -99,28 +105,33 @@ def run_case(kind, case):
 	raise ValueError(f'unknown case kind: {kind}')
 
 
-def regenerate():
-	"""Rewrite every case file with "expected" taken from the Python library."""
-	changed = 0
+def fill_missing():
+	"""Fill in "expected" for cases that have none, from the Python library.
+
+	Existing "expected" values are left exactly as they are.
+	"""
+	filled = 0
 	for filename in CASE_FILES:
 		data = load_cases(filename)
 		ids = [c['id'] for c in data['cases']]
 		duplicates = {i for i in ids if ids.count(i) > 1}
 		if duplicates:
 			sys.exit(f'{filename}: duplicate case ids: {sorted(duplicates)}')
+		new_ids = []
 		for case in data['cases']:
-			new = run_case(data['kind'], case)
-			if case.get('expected') != new:
-				changed += 1
-			case['expected'] = new
-		with open(os.path.join(HERE, filename), 'w', encoding='utf-8') as f:
-			json.dump(data, f, ensure_ascii=False, indent=1)
-			f.write('\n')
-		print(f'{filename}: {len(data["cases"])} cases')
-	print(f'{changed} expected value(s) changed')
+			if case.get('expected') is None:
+				case['expected'] = run_case(data['kind'], case)
+				new_ids.append(case['id'])
+		if new_ids:
+			with open(os.path.join(HERE, filename), 'w', encoding='utf-8') as f:
+				json.dump(data, f, ensure_ascii=False, indent=1)
+				f.write('\n')
+			print(f'{filename}: filled {", ".join(new_ids)}')
+		filled += len(new_ids)
+	print(f'{filled} case(s) filled; existing expected values untouched')
 
 
 if __name__ == '__main__':
 	# Use this checkout's library, not an installed skrutable.
 	sys.path.insert(0, os.path.join(HERE, '..', '..', 'src'))
-	regenerate()
+	fill_missing()
