@@ -21,11 +21,9 @@ test: test-python test-js
 test-python:
 	cd src && pytest skrutable/tests/
 
-# Installs the JS dev dependencies on first run. The last line prints how
-# many shared cases the JS still gets wrong: jest runs those as expected
-# failures, so they would otherwise pass silently.
+# Installs the JS dev dependencies on first run.
 test-js:
-	cd js && ([ -d node_modules ] || npm ci) && npm test && node scripts/known_gaps_summary.js
+	cd js && ([ -d node_modules ] || npm ci) && npm test
 
 # Pack the JS library exactly as `npm publish` would, install it in a
 # scratch folder and check that it loads (npm has no test registry like

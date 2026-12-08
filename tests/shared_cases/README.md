@@ -34,18 +34,13 @@ the JS method doesn't have.
 ## Python leads, JS follows
 
 `expected` is always the Python library's output, so these files describe
-the target. Python must pass every case. The JS must pass every case except
-those listed in `js/tests/shared_cases_known_gaps.json`, which run as
-expected failures. If a listed case starts passing, the JS run fails until
-its id comes off the list, so the list stays honest as the JS catches up.
+the target. Python must pass every case. The JS runs them too, and the
+cases where it doesn't match Python yet fail until the JS catches up.
 
 ## Running them
 
 `make test` from the repo root runs these cases in both libraries, along
-with the unit tests. The JS cases in `js/tests/shared_cases_known_gaps.json`
-run as expected failures, so they don't turn the run red; the last line of
-`make test` says how many there still are.
+with the unit tests.
 
 `expected` values are pinned by hand. To add a case or change an answer,
-edit the JSON; a changed `expected` is a change in library behavior. When a
-JS gap closes, take its id off `js/tests/shared_cases_known_gaps.json`.
+edit the JSON; a changed `expected` is a change in library behavior.

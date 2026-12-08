@@ -2,12 +2,8 @@
 // the repo root) against the JS library.
 //
 // Those cases hold the Python library's output, which is the target the JS
-// follows. Case ids listed in shared_cases_known_gaps.json are where the JS
-// doesn't match Python yet. They run as expected failures (test.failing):
-//   - a gap case that still fails passes the run, as expected;
-//   - a gap case that starts matching Python FAILS the run, so take its id
-//     off the list;
-//   - any other case that doesn't match fails the run as usual.
+// follows. Each case passes if the JS output equals it and fails otherwise.
+// Until the JS catches up with Python, some of them fail.
 
 import fs from 'fs';
 import path from 'path';
@@ -24,8 +20,6 @@ const CASE_FILES = [
   'scansion.json',
   'meter_identification.json',
 ];
-const GAPS_FILE = path.join(__dirname, 'shared_cases_known_gaps.json');
-const knownGaps = new Set(JSON.parse(fs.readFileSync(GAPS_FILE, 'utf8')).gaps);
 
 // Each kind's JS method takes positional parameters; these lists give the
 // Python keyword name for each position after the input text.
@@ -81,18 +75,10 @@ const caseFiles = CASE_FILES.map(
 );
 
 describe('Shared test cases', () => {
-  // A gap id that no longer names a case (renamed or removed) would hide
-  // nothing and just rot, so the list must match the cases.
-  test('every known gap names an existing case', () => {
-    const ids = new Set(caseFiles.flatMap((d) => d.cases.map((c) => c.id)));
-    expect([...knownGaps].filter((id) => !ids.has(id))).toEqual([]);
-  });
-
   for (const data of caseFiles) {
     describe(data.kind, () => {
       for (const c of data.cases) {
-        const run = knownGaps.has(c.id) ? test.failing : test;
-        run(c.id, () => {
+        test(c.id, () => {
           expect(runCase(data.kind, c)).toEqual(c.expected);
         });
       }

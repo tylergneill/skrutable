@@ -21,7 +21,7 @@ Each case looks like this:
 
 "expected" is whatever the Python library outputs today. Python leads and
 JS follows, so these files describe the target. Where the JS doesn't match
-yet, the case id is listed in js/tests/shared_cases_known_gaps.json.
+yet, its run of the case fails.
 
 "expected" values are pinned by hand: to add a case or change an answer,
 edit the JSON. A changed "expected" is a change in library behavior.
