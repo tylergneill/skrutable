@@ -73,4 +73,4 @@ IAST, SLP1 (`SLP`), DEV (Devanagari), HK (Harvard-Kyoto), ITRANS, Velthuis, Beng
 
 Tests live in `tests/unit_tests/` and are run with Jest + Babel (configured in `babel.config.json` for ES module interop). Test files import directly from `src/` modules, not from the built bundle.
 
-`tests/shared_cases.test.js` also runs the shared cases in `../tests/shared_cases/`, which hold the Python library's output (Python leads). Cases this port doesn't match yet are listed in `tests/shared_cases_known_gaps.json` and run as expected failures; a listed case that starts passing fails the run. After changing JS behavior, run `npm run update-known-gaps` and review the diff.
+`tests/shared_cases.test.js` also runs the shared cases in `../tests/shared_cases/`, which hold the Python library's output (Python leads). Cases this port doesn't match yet are listed in `tests/shared_cases_known_gaps.json` and run as expected failures; a listed case that starts passing fails the run.

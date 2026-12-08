@@ -139,7 +139,6 @@ npm install          # install dependencies
 npm run build        # build both bundles in dist/ via Rollup
 npm run dev          # build in watch mode
 npm test             # run all tests (Jest + Babel)
-npm run update-known-gaps   # rebuild the list of shared cases the JS doesn't pass yet
 ```
 
 `npm test` also runs the shared test cases in `../tests/shared_cases/`, which hold the Python library's output and are run by both libraries. Cases where this port doesn't match Python yet are listed in `tests/shared_cases_known_gaps.json` and run as expected failures. See `../tests/shared_cases/README.md`.
@@ -185,8 +184,6 @@ js/
 ├── dist/
 │   ├── skrutable.bundle.js   # UMD bundle (use this in your HTML)
 │   └── skrutable.esm.js      # ES module bundle (for import)
-├── scripts/
-│   └── update_known_gaps.mjs # Rebuilds the known-gaps list
 ├── tests/
 │   ├── unit_tests/           # JS unit tests
 │   ├── shared_cases.test.js  # Runs ../tests/shared_cases/ (shared with Python)

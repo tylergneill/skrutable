@@ -6,7 +6,7 @@
 // doesn't match Python yet. They run as expected failures (test.failing):
 //   - a gap case that still fails passes the run, as expected;
 //   - a gap case that starts matching Python FAILS the run, so take its id
-//     off the list (npm run update-known-gaps does this);
+//     off the list;
 //   - any other case that doesn't match fails the run as usual.
 
 import fs from 'fs';
@@ -26,9 +26,6 @@ const CASE_FILES = [
 ];
 const GAPS_FILE = path.join(__dirname, 'shared_cases_known_gaps.json');
 const knownGaps = new Set(JSON.parse(fs.readFileSync(GAPS_FILE, 'utf8')).gaps);
-// scripts/update_known_gaps.mjs sets this to run every case as a normal test
-// and rebuild the gap list from what fails.
-const ignoreGaps = Boolean(process.env.SHARED_CASES_IGNORE_GAPS);
 
 // Each kind's JS method takes positional parameters; these lists give the
 // Python keyword name for each position after the input text.
@@ -94,7 +91,7 @@ describe('Shared test cases', () => {
   for (const data of caseFiles) {
     describe(data.kind, () => {
       for (const c of data.cases) {
-        const run = knownGaps.has(c.id) && !ignoreGaps ? test.failing : test;
+        const run = knownGaps.has(c.id) ? test.failing : test;
         run(c.id, () => {
           expect(runCase(data.kind, c)).toEqual(c.expected);
         });

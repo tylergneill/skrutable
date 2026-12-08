@@ -39,19 +39,11 @@ those listed in `js/tests/shared_cases_known_gaps.json`, which run as
 expected failures. If a listed case starts passing, the JS run fails until
 its id comes off the list, so the list stays honest as the JS catches up.
 
-## Commands (from the repo root)
+## Running them
 
-```bash
-make test           # runs these cases in both libraries, with the unit tests
-make shared-cases   # fill in "expected" for new cases from the Python library
-make known-gaps     # rebuild the JS known-gaps list from what fails now
-```
+`make test` from the repo root runs these cases in both libraries, along
+with the unit tests.
 
-Existing `expected` values are pinned: no command changes them.
-
-- **To add a case:** append it to the right file with `"expected": null`,
-  run `make shared-cases`, and check the value it filled in. Then run
-  `make known-gaps` in case the JS doesn't match it yet.
-- **To change an answer on purpose** (Python's behavior changed and the new
-  output is right): set that case's `expected` back to `null` and run
-  `make shared-cases`, or edit the value by hand.
+`expected` values are pinned by hand. To add a case or change an answer,
+edit the JSON; a changed `expected` is a change in library behavior. When a
+JS gap closes, take its id off `js/tests/shared_cases_known_gaps.json`.

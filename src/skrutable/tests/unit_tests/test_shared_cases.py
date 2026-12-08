@@ -5,8 +5,7 @@ Python library.
 The JS library runs the same cases in js/tests/shared_cases.test.js.
 "expected" in those files is pinned Python output, so a failure here means
 Python's behavior changed. If that's a regression, fix it. If the new output
-is right, set that case's "expected" to null and run `make shared-cases`
-(or edit the value by hand).
+is right, update that case's "expected" in the JSON.
 """
 
 import importlib.util

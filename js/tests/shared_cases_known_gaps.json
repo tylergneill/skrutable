@@ -1,5 +1,5 @@
 {
- "about": "Shared case ids (tests/shared_cases/ at the repo root) where the JS library does not match Python yet. They run as expected failures. Rebuild with: npm run update-known-gaps",
+ "about": "Shared case ids (tests/shared_cases/ at the repo root) where the JS library does not match Python yet. They run as expected failures.",
  "gaps": [
   "identify_meter/test_anuzwuB_hypermetric_ab_imperfect_cd/1",
   "identify_meter/test_anuzwuB_hypermetric_ab_perfect_cd/1",
