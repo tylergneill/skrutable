@@ -16,7 +16,7 @@ For the npm publishing workflow, see the Development section in README.md. The b
 
 To run a single test file:
 ```bash
-npx jest tests/unit_tests/meter_identification.test.js
+npx jest tests/shared_cases.test.js
 ```
 
 To run a single test by name:
@@ -71,6 +71,6 @@ IAST, SLP1 (`SLP`), DEV (Devanagari), HK (Harvard-Kyoto), ITRANS, Velthuis, Beng
 
 ### Tests
 
-Tests live in `tests/unit_tests/` and are run with Jest + Babel (configured in `babel.config.json` for ES module interop). Test files import directly from `src/` modules, not from the built bundle.
+Tests run with Jest + Babel (configured in `babel.config.json` for ES module interop) and import directly from `src/` modules, not from the built bundle.
 
-`tests/shared_cases.test.js` also runs the shared cases in `../tests/shared_cases/`, which hold the Python library's output (Python leads). Cases this port doesn't match yet fail, until the port catches up.
+Almost all tests are the shared cases in `../tests/shared_cases/`, run by `tests/shared_cases.test.js`. They hold the Python library's output (Python leads), and cases this port doesn't match yet fail until the port catches up. New tests go there, so both libraries run them. `tests/unit_tests/` is only for the rare test that can't be shared.

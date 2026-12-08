@@ -15,44 +15,6 @@ describe('Meter Identification', () => {
         expect(truncated_output).toBe(expected_output);
     });
 
-    test('test_identify_meter_mandakranta', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `tasya sTitvA kaTamapi puraH kOtukADAnahetorantarbAzpaSciramanucaro rAjarAjasya daDyO meGAloke Bavati suKino 'pyanyaTAvftti cetaH kaRWASlezapraRayini jane kiM punardUrasaMsTe`;
-        const object_result = MI.identify_meter(input_string, 'resplit_max', true, 'SLP');
-        const output = object_result.meterLabel.split(' ')[0];
-        const expected_output = "mandākrāntā";
-        expect(output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_prthvi', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `laBeta sikatAsu tElamapi yatnataH pIqayanpibecca mfga-tfzRikAsu salilaM pipAsArditaH । kadAcidapi paryavan SaSavizARamAsAdayennatu pratinivizwa-mUrKa-jana-cittamArADayet ॥`;
-        const object_result = MI.identify_meter(input_string, 'resplit_max', true, 'SLP');
-        const output = object_result.meterLabel.split(' ')[0];
-        const expected_output = "pṛthvī";
-        expect(output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_shardulvikridit', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `vyAlaM bAlamfRAlatantuBirasO rodDuM samujjfmBate CettuM vajramaRiM SirIzakusumaprAntena sannahyati ।
-mADuryaM maDubindunA racayituM kzArAmuDerIhate netuM vAYCanti yaH KalAnpaTi satAM sUktEH suDAsyandiBiH ॥`;
-        const object_result = MI.identify_meter(input_string, 'resplit_max', true, 'SLP');
-        const output = object_result.meterLabel.split(' ')[0];
-        const expected_output = "śārdūlavikrīḍitam";
-        expect(output).toBe(expected_output);
-    });
-
-    test('test_identify_meter_shikharini', () => {
-        const MI = new MeterIdentifier();
-        const input_string = `yadA kiYcij-jYo'haM dvipa iva madAnDaH samaBavaM tadA sarvajYo'smItyaBavadavaliptaM mama manaH ।
-yadA kiYcitkiYcidbuDajana-sakASAdavagataM tadA mUrKo'smIti jvara iva mado me vyapagataH ॥`;
-        const object_result = MI.identify_meter(input_string, 'resplit_max', true, 'SLP');
-        const output = object_result.meterLabel.split(' ')[0];
-        const expected_output = "śikhariṇī";
-        expect(output).toBe(expected_output);
-    });
-
     test('test_resplit_keep_midpoint_pins_bc_break', () => {
         // Artificially miscut anuṣṭup: the user-supplied newline falls after pāda 1 only,
         // putting three pādas on line 2. keep_mid=true honours that bad bc break and

@@ -1,168 +1,294 @@
 {
  "kind": "detect_scheme",
- "description": "SchemeDetector.detect_scheme(input). Three texts rendered in every input scheme.",
+ "description": "SchemeDetector.detect_scheme(input), then its confidence. Three texts rendered in every input scheme, plus inputs from the JS unit tests.",
  "cases": [
   {
    "id": "detect_scheme/IAST/gita_1_1",
    "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
    "args": {},
-   "expected": "IAST"
+   "expected": {
+    "scheme": "IAST",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/SLP/gita_1_1",
    "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
    "args": {},
-   "expected": "SLP"
+   "expected": {
+    "scheme": "SLP",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/HK/gita_1_1",
    "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
    "args": {},
-   "expected": "HK"
+   "expected": {
+    "scheme": "HK",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/DEV/gita_1_1",
    "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
    "args": {},
-   "expected": "DEV"
+   "expected": {
+    "scheme": "DEV",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/BENGALI/gita_1_1",
    "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
    "args": {},
-   "expected": "BENGALI"
+   "expected": {
+    "scheme": "BENGALI",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/GUJARATI/gita_1_1",
    "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
    "args": {},
-   "expected": "GUJARATI"
+   "expected": {
+    "scheme": "GUJARATI",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/VH/gita_1_1",
    "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
    "args": {},
-   "expected": "VH"
+   "expected": {
+    "scheme": "VH",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/WX/gita_1_1",
    "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
    "args": {},
-   "expected": "WX"
+   "expected": {
+    "scheme": "WX",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/ITRANS/gita_1_1",
    "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
    "args": {},
-   "expected": "ITRANS"
+   "expected": {
+    "scheme": "ITRANS",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/IAST/phonemes",
    "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
    "args": {},
-   "expected": "IAST"
+   "expected": {
+    "scheme": "IAST",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/SLP/phonemes",
    "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
    "args": {},
-   "expected": "SLP"
+   "expected": {
+    "scheme": "SLP",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/HK/phonemes",
    "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
    "args": {},
-   "expected": "HK"
+   "expected": {
+    "scheme": "HK",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/DEV/phonemes",
    "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
    "args": {},
-   "expected": "DEV"
+   "expected": {
+    "scheme": "DEV",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/BENGALI/phonemes",
    "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
    "args": {},
-   "expected": "BENGALI"
+   "expected": {
+    "scheme": "BENGALI",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/GUJARATI/phonemes",
    "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
    "args": {},
-   "expected": "GUJARATI"
+   "expected": {
+    "scheme": "GUJARATI",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/VH/phonemes",
    "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
    "args": {},
-   "expected": "VH"
+   "expected": {
+    "scheme": "VH",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/WX/phonemes",
    "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
    "args": {},
-   "expected": "WX"
+   "expected": {
+    "scheme": "WX",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/ITRANS/phonemes",
    "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
    "args": {},
-   "expected": "ITRANS"
+   "expected": {
+    "scheme": "ITRANS",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/IAST/punctuation",
    "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
    "args": {},
-   "expected": "IAST"
+   "expected": {
+    "scheme": "IAST",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/SLP/punctuation",
    "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
    "args": {},
-   "expected": "SLP"
+   "expected": {
+    "scheme": "SLP",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/HK/punctuation",
    "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
    "args": {},
-   "expected": "HK"
+   "expected": {
+    "scheme": "HK",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/DEV/punctuation",
    "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
    "args": {},
-   "expected": "DEV"
+   "expected": {
+    "scheme": "DEV",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/BENGALI/punctuation",
    "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
    "args": {},
-   "expected": "BENGALI"
+   "expected": {
+    "scheme": "BENGALI",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/GUJARATI/punctuation",
    "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
    "args": {},
-   "expected": "GUJARATI"
+   "expected": {
+    "scheme": "GUJARATI",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/VH/punctuation",
    "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
    "args": {},
-   "expected": "VH"
+   "expected": {
+    "scheme": "VH",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/WX/punctuation",
    "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
    "args": {},
-   "expected": "WX"
+   "expected": {
+    "scheme": "WX",
+    "confidence": "high"
+   }
   },
   {
    "id": "detect_scheme/ITRANS/punctuation",
    "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
    "args": {},
-   "expected": "ITRANS"
+   "expected": {
+    "scheme": "ITRANS",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "detect_scheme/test_detect_iast_basic/1",
+   "input": "dharmaḥ kṣetre kurukṣetre samavetā yuyutsavaḥ",
+   "args": {},
+   "expected": {
+    "scheme": "IAST",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "detect_scheme/test_detect_devanagari_basic/1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः",
+   "args": {},
+   "expected": {
+    "scheme": "DEV",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "detect_scheme/test_detect_slp_basic/1",
+   "input": "DarmakzEtre kurukzetre samavetA yuyutsavaH",
+   "args": {},
+   "expected": {
+    "scheme": "SLP",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "detect_scheme/test_detect_hk_basic/1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH",
+   "args": {},
+   "expected": {
+    "scheme": "HK",
+    "confidence": "high"
+   }
+  },
+  {
+   "id": "detect_scheme/test_detect_empty/1",
+   "input": "",
+   "args": {},
+   "expected": {
+    "scheme": null,
+    "confidence": null
+   }
   }
  ]
 }

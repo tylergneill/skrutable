@@ -141,7 +141,7 @@ npm run dev          # build in watch mode
 npm test             # run all tests (Jest + Babel)
 ```
 
-`npm test` also runs the shared test cases in `../tests/shared_cases/`, which hold the Python library's output and are run by both libraries. Cases where this port doesn't match Python yet fail. See `../tests/shared_cases/README.md`.
+`npm test` runs the shared test cases in `../tests/shared_cases/`, which hold the Python library's output and are run by both libraries. Cases where this port doesn't match Python yet fail. See `../tests/shared_cases/README.md`.
 
 ### Publishing the npm package
 
@@ -185,7 +185,7 @@ js/
 │   ├── skrutable.bundle.js   # UMD bundle (use this in your HTML)
 │   └── skrutable.esm.js      # ES module bundle (for import)
 ├── tests/
-│   ├── unit_tests/           # JS unit tests
+│   ├── unit_tests/           # the rare JS-only tests
 │   └── shared_cases.test.js  # Runs ../tests/shared_cases/ (shared with Python)
 └── README.md
 ```

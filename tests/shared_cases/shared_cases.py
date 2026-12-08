@@ -5,7 +5,7 @@ The JSON files next to this script hold input/expected-output cases that
 both libraries run:
 
     transliteration.json        Transliterator.transliterate()
-    scheme_detection.json       SchemeDetector.detect_scheme()
+    scheme_detection.json       SchemeDetector.detect_scheme() and .confidence
     scansion.json               Scanner.scan()
     meter_identification.json   MeterIdentifier.identify_meter()
 
@@ -55,6 +55,7 @@ SCAN_FIELDS = [
 METER_FIELDS = [
 	'meter_label',
 	'identification_score',
+	'text_syllabified',  # shows how the verse was (re)split into lines
 ]
 
 
@@ -82,7 +83,9 @@ def run_case(kind, case):
 	if kind == 'transliterate':
 		return Transliterator().transliterate(text, **args)
 	if kind == 'detect_scheme':
-		return SchemeDetector().detect_scheme(text, **args)
+		SD = SchemeDetector()
+		scheme = SD.detect_scheme(text, **args)
+		return {'scheme': scheme, 'confidence': SD.confidence}
 	if kind == 'scan':
 		V = Scanner().scan(text, **args)
 		return {f: getattr(V, f) for f in SCAN_FIELDS}

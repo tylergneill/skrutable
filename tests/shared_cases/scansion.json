@@ -1,6 +1,6 @@
 {
  "kind": "scan",
- "description": "Scanner.scan(input, **args); compares the Verse fields in expected. Inputs come from the Python unit tests.",
+ "description": "Scanner.scan(input, **args); compares the Verse fields in expected. Inputs come from the Python and JS unit tests.",
  "cases": [
   {
    "id": "scan/test_test_as_anuzwuB/1",
@@ -336,6 +336,23 @@
      9
     ],
     "gaRa_abbreviations": "rgg"
+   }
+  },
+  {
+   "id": "scan/test_scan_devanagari_auto_detect/1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे\nसमवेता युयुत्सवः",
+   "args": {},
+   "expected": {
+    "original_scheme": "DEV",
+    "text_cleaned": "धर्मक्षेत्रे कुरुक्षेत्रे\nसमवेता युयुत्सवः",
+    "text_SLP": "Darmakzetre kurukzetre\nsamavetA yuyutsavaH",
+    "text_syllabified": "Da rma kze tre ku ru kze tre \nsa ma ve tA yu yu tsa vaH ",
+    "syllable_weights": "gggglggg\nllgglglg",
+    "morae_per_line": [
+     15,
+     12
+    ],
+    "gaRa_abbreviations": "mrgg\nsrlg"
    }
   }
  ]

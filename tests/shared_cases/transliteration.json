@@ -1,6 +1,6 @@
 {
  "kind": "transliterate",
- "description": "Transliterator.transliterate(input, **args). The scheme-pair cases render three IAST texts into every input scheme, then into every output scheme; the rest come from the Python unit tests.",
+ "description": "Transliterator.transliterate(input, **args). The scheme-pair cases render three IAST texts into every input scheme, then into every output scheme; the rest come from the Python and JS unit tests.",
  "cases": [
   {
    "id": "transliterate/IAST-IAST/gita_1_1",
@@ -3672,6 +3672,60 @@
     "to_scheme": "DEV"
    },
    "expected": "रामः । सीता ॥"
+  },
+  {
+   "id": "transliterate/test_nfd_iast_input_matches_nfc/1",
+   "input": "Aṣṭottara",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "अष्टोत्तर"
+  },
+  {
+   "id": "transliterate/test_nfd_iast_input_matches_nfc/2",
+   "input": "Aṣṭottara",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "अष्टोत्तर"
+  },
+  {
+   "id": "transliterate/test_nfd_iast_input_matches_nfc/3",
+   "input": "kṛṣṇārjunau śṛṇuta ḍhakkā",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "कृष्णार्जुनौ शृणुत ढक्का"
+  },
+  {
+   "id": "transliterate/test_nfd_iast_input_matches_nfc/4",
+   "input": "kṛṣṇārjunau śṛṇuta ḍhakkā",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "कृष्णार्जुनौ शृणुत ढक्का"
+  },
+  {
+   "id": "transliterate/test_curly_apostrophe_avagraha/1",
+   "input": "rAmo’pi",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāmo'pi"
+  },
+  {
+   "id": "transliterate/test_auto_detect_synonyms_recognized/1",
+   "input": "dharmaḥ",
+   "args": {
+    "from_scheme": "AUTO",
+    "to_scheme": "SLP"
+   },
+   "expected": "DarmaH"
   }
  ]
 }

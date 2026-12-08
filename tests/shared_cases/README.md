@@ -6,9 +6,9 @@ library (`src/skrutable/`) and the JavaScript library (`js/`).
 | File | Method | Compares |
 |---|---|---|
 | `transliteration.json` | `Transliterator.transliterate()` | output text |
-| `scheme_detection.json` | `SchemeDetector.detect_scheme()` | detected scheme |
+| `scheme_detection.json` | `SchemeDetector.detect_scheme()` | detected scheme and `confidence` |
 | `scansion.json` | `Scanner.scan()` | the Verse fields listed in `expected` |
-| `meter_identification.json` | `MeterIdentifier.identify_meter()` | `meter_label`, `identification_score` |
+| `meter_identification.json` | `MeterIdentifier.identify_meter()` | `meter_label`, `identification_score`, `text_syllabified` |
 
 A case:
 
@@ -29,10 +29,13 @@ the JS method doesn't have.
   three IAST texts (Bhagavadgītā 1.1, a line with rare phonemes, a line with
   punctuation) rendered into every input scheme, then into every output scheme.
 - **Everything else** (`<kind>/<test name>/<n>`): the inputs of the Python
-  unit test of that name, recorded when this set was made. Unit tests whose
-  checks these cases fully cover were then deleted, in both libraries, so
-  each check lives in one place. Unit tests of internals the cases can't
-  reach (VerseTester, diagnostics, summarize) stay where they are.
+  or JS unit test of that name, recorded when this set was made. Unit tests
+  whose checks these cases fully cover were then deleted, in both libraries,
+  so each check lives in one place.
+
+Tests belong here unless they really can't be shared. The exceptions are
+Python unit tests of internals these cases can't reach (VerseTester,
+diagnostics, summarize).
 
 ## Python leads, JS follows
 

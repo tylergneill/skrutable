@@ -20,7 +20,7 @@ make test-python   # same as: cd src && pytest skrutable/tests/
 make test-js       # same as: cd js && npm test
 ```
 
-`tests/shared_cases/` holds input/expected-output cases that both libraries run (see its README). Python must pass all of them. The JS runs them too and fails the ones where it doesn't match Python yet. `expected` values are pinned by hand: edit the JSON to add a case or change an answer.
+`tests/shared_cases/` holds input/expected-output cases that both libraries run (see its README). Python must pass all of them. The JS runs them too and fails the ones where it doesn't match Python yet. `expected` values are pinned by hand: edit the JSON to add a case or change an answer. New tests go there, so both libraries run them; a test specific to one language should be rare.
 
 ## Scan Timing Profiling
 

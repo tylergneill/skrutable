@@ -57,7 +57,11 @@ function runCase(kind, testCase) {
   const args = positional(kind, testCase.args || {});
   const text = testCase.input;
   if (kind === 'transliterate') return new Transliterator().transliterate(text, ...args);
-  if (kind === 'detect_scheme') return new SchemeDetector().detectScheme(text, ...args);
+  if (kind === 'detect_scheme') {
+    const SD = new SchemeDetector();
+    const scheme = SD.detectScheme(text, ...args);
+    return { scheme, confidence: SD.confidence };
+  }
   if (kind === 'scan' || kind === 'identify_meter') {
     const V = kind === 'scan'
       ? new Scanner().scan(text, ...args)
