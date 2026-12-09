@@ -1,0 +1,3731 @@
+{
+ "kind": "transliterate",
+ "description": "Transliterator.transliterate(input, **args). The scheme-pair cases render three IAST texts into every input scheme, then into every output scheme; the rest come from the Python and JS unit tests.",
+ "cases": [
+  {
+   "id": "transliterate/IAST-IAST/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||"
+  },
+  {
+   "id": "transliterate/IAST-SLP/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||"
+  },
+  {
+   "id": "transliterate/IAST-HK/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||"
+  },
+  {
+   "id": "transliterate/IAST-DEV/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||"
+  },
+  {
+   "id": "transliterate/IAST-BENGALI/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||"
+  },
+  {
+   "id": "transliterate/IAST-GUJARATI/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||"
+  },
+  {
+   "id": "transliterate/IAST-VH/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "VH"
+   },
+   "expected": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/IAST-WX/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "WX"
+   },
+   "expected": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||"
+  },
+  {
+   "id": "transliterate/IAST-ITRANS/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/IAST-IASTREDUCED/gita_1_1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "dharmaksetre kuruksetre samaveta yuyutsavah |\nmamakah pandavas caiva kim akurvata sanjaya ||"
+  },
+  {
+   "id": "transliterate/SLP-IAST/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||"
+  },
+  {
+   "id": "transliterate/SLP-SLP/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||"
+  },
+  {
+   "id": "transliterate/SLP-HK/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||"
+  },
+  {
+   "id": "transliterate/SLP-DEV/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "DEV"
+   },
+   "expected": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||"
+  },
+  {
+   "id": "transliterate/SLP-BENGALI/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||"
+  },
+  {
+   "id": "transliterate/SLP-GUJARATI/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||"
+  },
+  {
+   "id": "transliterate/SLP-VH/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "VH"
+   },
+   "expected": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/SLP-WX/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "WX"
+   },
+   "expected": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||"
+  },
+  {
+   "id": "transliterate/SLP-ITRANS/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/SLP-IASTREDUCED/gita_1_1",
+   "input": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "dharmaksetre kuruksetre samaveta yuyutsavah |\nmamakah pandavas caiva kim akurvata sanjaya ||"
+  },
+  {
+   "id": "transliterate/HK-IAST/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||"
+  },
+  {
+   "id": "transliterate/HK-SLP/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||"
+  },
+  {
+   "id": "transliterate/HK-HK/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||"
+  },
+  {
+   "id": "transliterate/HK-DEV/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "DEV"
+   },
+   "expected": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||"
+  },
+  {
+   "id": "transliterate/HK-BENGALI/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||"
+  },
+  {
+   "id": "transliterate/HK-GUJARATI/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||"
+  },
+  {
+   "id": "transliterate/HK-VH/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "VH"
+   },
+   "expected": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/HK-WX/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "WX"
+   },
+   "expected": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||"
+  },
+  {
+   "id": "transliterate/HK-ITRANS/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/HK-IASTREDUCED/gita_1_1",
+   "input": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "dharmaksetre kuruksetre samaveta yuyutsavah |\nmamakah pandavas caiva kim akurvata sanjaya ||"
+  },
+  {
+   "id": "transliterate/DEV-IAST/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāścaiva kimakurvata sañjaya ||"
+  },
+  {
+   "id": "transliterate/DEV-SLP/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAScEva kimakurvata saYjaya ||"
+  },
+  {
+   "id": "transliterate/DEV-HK/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAzcaiva kimakurvata saJjaya ||"
+  },
+  {
+   "id": "transliterate/DEV-DEV/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV"
+   },
+   "expected": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||"
+  },
+  {
+   "id": "transliterate/DEV-BENGALI/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||"
+  },
+  {
+   "id": "transliterate/DEV-GUJARATI/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||"
+  },
+  {
+   "id": "transliterate/DEV-VH/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "VH"
+   },
+   "expected": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"scaiva kimakurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/DEV-WX/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "WX"
+   },
+   "expected": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAScEva kimakurvawa saFjaya ||"
+  },
+  {
+   "id": "transliterate/DEV-ITRANS/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaashchaiva kimakurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/DEV-IASTREDUCED/gita_1_1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "dharmaksetre kuruksetre samaveta yuyutsavah |\nmamakah pandavascaiva kimakurvata sanjaya ||"
+  },
+  {
+   "id": "transliterate/BENGALI-IAST/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre samabetā yuyutsabaḥ |\nmāmakāḥ pāṇḍabāścaiba kimakurbata sañjaya ||"
+  },
+  {
+   "id": "transliterate/BENGALI-SLP/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre samabetA yuyutsabaH |\nmAmakAH pARqabAScEba kimakurbata saYjaya ||"
+  },
+  {
+   "id": "transliterate/BENGALI-HK/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre samabetA yuyutsabaH |\nmAmakAH pANDabAzcaiba kimakurbata saJjaya ||"
+  },
+  {
+   "id": "transliterate/BENGALI-DEV/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "DEV"
+   },
+   "expected": "धर्मक्षेत्रे कुरुक्षेत्रे समबेता युयुत्सबः |\nमामकाः पाण्डबाश्चैब किमकुर्बत सञ्जय ||"
+  },
+  {
+   "id": "transliterate/BENGALI-BENGALI/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||"
+  },
+  {
+   "id": "transliterate/BENGALI-GUJARATI/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમબેતા યુયુત્સબઃ |\nમામકાઃ પાણ્ડબાશ્ચૈબ કિમકુર્બત સઞ્જય ||"
+  },
+  {
+   "id": "transliterate/BENGALI-VH/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "VH"
+   },
+   "expected": "dharmak.setre kuruk.setre samabetaa yuyutsaba.h |\nmaamakaa.h paa.n.dabaa\"scaiba kimakurbata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/BENGALI-WX/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "WX"
+   },
+   "expected": "XarmakRewre kurukRewre samabewA yuyuwsabaH |\nmAmakAH pANdabAScEba kimakurbawa saFjaya ||"
+  },
+  {
+   "id": "transliterate/BENGALI-ITRANS/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "dharmakShetre kurukShetre samabetaa yuyutsabaH |\nmaamakaaH paaNDabaashchaiba kimakurbata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/BENGALI-IASTREDUCED/gita_1_1",
+   "input": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "dharmaksetre kuruksetre samabeta yuyutsabah |\nmamakah pandabascaiba kimakurbata sanjaya ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-IAST/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāścaiva kimakurvata sañjaya ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-SLP/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAScEva kimakurvata saYjaya ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-HK/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAzcaiva kimakurvata saJjaya ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-DEV/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "DEV"
+   },
+   "expected": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-BENGALI/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-GUJARATI/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-VH/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "VH"
+   },
+   "expected": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"scaiva kimakurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-WX/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "WX"
+   },
+   "expected": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAScEva kimakurvawa saFjaya ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-ITRANS/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaashchaiva kimakurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-IASTREDUCED/gita_1_1",
+   "input": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "dharmaksetre kuruksetre samaveta yuyutsavah |\nmamakah pandavascaiva kimakurvata sanjaya ||"
+  },
+  {
+   "id": "transliterate/VH-IAST/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||"
+  },
+  {
+   "id": "transliterate/VH-SLP/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||"
+  },
+  {
+   "id": "transliterate/VH-HK/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||"
+  },
+  {
+   "id": "transliterate/VH-DEV/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "DEV"
+   },
+   "expected": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||"
+  },
+  {
+   "id": "transliterate/VH-BENGALI/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||"
+  },
+  {
+   "id": "transliterate/VH-GUJARATI/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||"
+  },
+  {
+   "id": "transliterate/VH-VH/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "VH"
+   },
+   "expected": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/VH-WX/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "WX"
+   },
+   "expected": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||"
+  },
+  {
+   "id": "transliterate/VH-ITRANS/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/VH-IASTREDUCED/gita_1_1",
+   "input": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "dharmaksetre kuruksetre samaveta yuyutsavah |\nmamakah pandavas caiva kim akurvata sanjaya ||"
+  },
+  {
+   "id": "transliterate/WX-IAST/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||"
+  },
+  {
+   "id": "transliterate/WX-SLP/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||"
+  },
+  {
+   "id": "transliterate/WX-HK/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||"
+  },
+  {
+   "id": "transliterate/WX-DEV/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "DEV"
+   },
+   "expected": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||"
+  },
+  {
+   "id": "transliterate/WX-BENGALI/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||"
+  },
+  {
+   "id": "transliterate/WX-GUJARATI/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||"
+  },
+  {
+   "id": "transliterate/WX-VH/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "VH"
+   },
+   "expected": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/WX-WX/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "WX"
+   },
+   "expected": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||"
+  },
+  {
+   "id": "transliterate/WX-ITRANS/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/WX-IASTREDUCED/gita_1_1",
+   "input": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "dharmaksetre kuruksetre samaveta yuyutsavah |\nmamakah pandavas caiva kim akurvata sanjaya ||"
+  },
+  {
+   "id": "transliterate/ITRANS-IAST/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ |\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya ||"
+  },
+  {
+   "id": "transliterate/ITRANS-SLP/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre samavetA yuyutsavaH |\nmAmakAH pARqavAS cEva kim akurvata saYjaya ||"
+  },
+  {
+   "id": "transliterate/ITRANS-HK/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre samavetA yuyutsavaH |\nmAmakAH pANDavAz caiva kim akurvata saJjaya ||"
+  },
+  {
+   "id": "transliterate/ITRANS-DEV/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "DEV"
+   },
+   "expected": "धर्मक्षेत्रे कुरुक्षेत्रे समवेता युयुत्सवः |\nमामकाः पाण्डवाश्चैव किमकुर्वत सञ्जय ||"
+  },
+  {
+   "id": "transliterate/ITRANS-BENGALI/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ধর্মক্ষেত্রে কুরুক্ষেত্রে সমবেতা যুযুত্সবঃ |\nমামকাঃ পাণ্ডবাশ্চৈব কিমকুর্বত সঞ্জয ||"
+  },
+  {
+   "id": "transliterate/ITRANS-GUJARATI/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ધર્મક્ષેત્રે કુરુક્ષેત્રે સમવેતા યુયુત્સવઃ |\nમામકાઃ પાણ્ડવાશ્ચૈવ કિમકુર્વત સઞ્જય ||"
+  },
+  {
+   "id": "transliterate/ITRANS-VH/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "VH"
+   },
+   "expected": "dharmak.setre kuruk.setre samavetaa yuyutsava.h |\nmaamakaa.h paa.n.davaa\"s caiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/ITRANS-WX/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "WX"
+   },
+   "expected": "XarmakRewre kurukRewre samavewA yuyuwsavaH |\nmAmakAH pANdavAS cEva kim akurvawa saFjaya ||"
+  },
+  {
+   "id": "transliterate/ITRANS-ITRANS/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||"
+  },
+  {
+   "id": "transliterate/ITRANS-IASTREDUCED/gita_1_1",
+   "input": "dharmakShetre kurukShetre samavetaa yuyutsavaH |\nmaamakaaH paaNDavaash chaiva kim akurvata sa~njaya ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "dharmaksetre kuruksetre samaveta yuyutsavah |\nmamakah pandavas caiva kim akurvata sanjaya ||"
+  },
+  {
+   "id": "transliterate/IAST-IAST/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||"
+  },
+  {
+   "id": "transliterate/IAST-SLP/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/IAST-HK/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "HK"
+   },
+   "expected": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/IAST-DEV/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||"
+  },
+  {
+   "id": "transliterate/IAST-BENGALI/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||"
+  },
+  {
+   "id": "transliterate/IAST-GUJARATI/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||"
+  },
+  {
+   "id": "transliterate/IAST-VH/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "VH"
+   },
+   "expected": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||"
+  },
+  {
+   "id": "transliterate/IAST-WX/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "WX"
+   },
+   "expected": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||"
+  },
+  {
+   "id": "transliterate/IAST-ITRANS/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||"
+  },
+  {
+   "id": "transliterate/IAST-IASTREDUCED/phonemes",
+   "input": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rsih pitrn klptah l aisvaryam ausadham | jnanam ksetram so'ham l 108 ||"
+  },
+  {
+   "id": "transliterate/SLP-IAST/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IAST"
+   },
+   "expected": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||"
+  },
+  {
+   "id": "transliterate/SLP-SLP/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "SLP"
+   },
+   "expected": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/SLP-HK/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "HK"
+   },
+   "expected": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/SLP-DEV/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "DEV"
+   },
+   "expected": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||"
+  },
+  {
+   "id": "transliterate/SLP-BENGALI/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||"
+  },
+  {
+   "id": "transliterate/SLP-GUJARATI/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||"
+  },
+  {
+   "id": "transliterate/SLP-VH/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "VH"
+   },
+   "expected": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||"
+  },
+  {
+   "id": "transliterate/SLP-WX/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "WX"
+   },
+   "expected": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||"
+  },
+  {
+   "id": "transliterate/SLP-ITRANS/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||"
+  },
+  {
+   "id": "transliterate/SLP-IASTREDUCED/phonemes",
+   "input": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rsih pitrn klptah l aisvaryam ausadham | jnanam ksetram so'ham l 108 ||"
+  },
+  {
+   "id": "transliterate/HK-IAST/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "IAST"
+   },
+   "expected": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||"
+  },
+  {
+   "id": "transliterate/HK-SLP/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "SLP"
+   },
+   "expected": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/HK-HK/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "HK"
+   },
+   "expected": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/HK-DEV/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "DEV"
+   },
+   "expected": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||"
+  },
+  {
+   "id": "transliterate/HK-BENGALI/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||"
+  },
+  {
+   "id": "transliterate/HK-GUJARATI/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||"
+  },
+  {
+   "id": "transliterate/HK-VH/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "VH"
+   },
+   "expected": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||"
+  },
+  {
+   "id": "transliterate/HK-WX/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "WX"
+   },
+   "expected": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||"
+  },
+  {
+   "id": "transliterate/HK-ITRANS/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||"
+  },
+  {
+   "id": "transliterate/HK-IASTREDUCED/phonemes",
+   "input": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rsih pitrn klptah l aisvaryam ausadham | jnanam ksetram so'ham l 108 ||"
+  },
+  {
+   "id": "transliterate/DEV-IAST/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST"
+   },
+   "expected": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||"
+  },
+  {
+   "id": "transliterate/DEV-SLP/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "SLP"
+   },
+   "expected": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/DEV-HK/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/DEV-DEV/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV"
+   },
+   "expected": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||"
+  },
+  {
+   "id": "transliterate/DEV-BENGALI/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||"
+  },
+  {
+   "id": "transliterate/DEV-GUJARATI/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||"
+  },
+  {
+   "id": "transliterate/DEV-VH/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "VH"
+   },
+   "expected": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||"
+  },
+  {
+   "id": "transliterate/DEV-WX/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "WX"
+   },
+   "expected": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||"
+  },
+  {
+   "id": "transliterate/DEV-ITRANS/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||"
+  },
+  {
+   "id": "transliterate/DEV-IASTREDUCED/phonemes",
+   "input": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rsih pitrn klptah l aisvaryam ausadham | jnanam ksetram so'ham l 108 ||"
+  },
+  {
+   "id": "transliterate/BENGALI-IAST/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "IAST"
+   },
+   "expected": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśbaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham la়্ 108 ||"
+  },
+  {
+   "id": "transliterate/BENGALI-SLP/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "SLP"
+   },
+   "expected": "fziH pitFn kxptaH X ESbaryaM OzaDam | jYAnaM kzetraM so'ham la়্ 108 ||"
+  },
+  {
+   "id": "transliterate/BENGALI-HK/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "HK"
+   },
+   "expected": "RSiH pitRRn klRptaH lRR aizbaryaM auSadham | jJAnaM kSetraM so'ham la়্ 108 ||"
+  },
+  {
+   "id": "transliterate/BENGALI-DEV/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "DEV"
+   },
+   "expected": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्बर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ल়্ १०८ ||"
+  },
+  {
+   "id": "transliterate/BENGALI-BENGALI/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||"
+  },
+  {
+   "id": "transliterate/BENGALI-GUJARATI/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્બર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ લ়্ ૧૦૮ ||"
+  },
+  {
+   "id": "transliterate/BENGALI-VH/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "VH"
+   },
+   "expected": ".r.si.h pit.rrn k.lpta.h .ll ai\"sbarya.m au.sadham | j~naana.m k.setra.m so.aham la়্ 108 ||"
+  },
+  {
+   "id": "transliterate/BENGALI-WX/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "WX"
+   },
+   "expected": "qRiH piwQn kLpwaH LL ESbaryaM ORaXam | jFAnaM kRewraM soZham la়্ 108 ||"
+  },
+  {
+   "id": "transliterate/BENGALI-ITRANS/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "RiShiH pitRIn kLiptaH LI aishbarya.m auShadham | j~naana.m kShetra.m so.aham la়্ 108 ||"
+  },
+  {
+   "id": "transliterate/BENGALI-IASTREDUCED/phonemes",
+   "input": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rsih pitrn klptah l aisbaryam ausadham | jnanam ksetram so'ham la়্ 108 ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-IAST/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "IAST"
+   },
+   "expected": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-SLP/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "SLP"
+   },
+   "expected": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-HK/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "HK"
+   },
+   "expected": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-DEV/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "DEV"
+   },
+   "expected": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-BENGALI/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-GUJARATI/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-VH/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "VH"
+   },
+   "expected": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-WX/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "WX"
+   },
+   "expected": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-ITRANS/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||"
+  },
+  {
+   "id": "transliterate/GUJARATI-IASTREDUCED/phonemes",
+   "input": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rsih pitrn klptah l aisvaryam ausadham | jnanam ksetram so'ham l 108 ||"
+  },
+  {
+   "id": "transliterate/VH-IAST/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "IAST"
+   },
+   "expected": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḷ 108 ||"
+  },
+  {
+   "id": "transliterate/VH-SLP/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "SLP"
+   },
+   "expected": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham x 108 ||"
+  },
+  {
+   "id": "transliterate/VH-HK/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "HK"
+   },
+   "expected": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham lR 108 ||"
+  },
+  {
+   "id": "transliterate/VH-DEV/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "DEV"
+   },
+   "expected": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहमॢ १०८ ||"
+  },
+  {
+   "id": "transliterate/VH-BENGALI/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহমৢ ১০৮ ||"
+  },
+  {
+   "id": "transliterate/VH-GUJARATI/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમૢ ૧૦૮ ||"
+  },
+  {
+   "id": "transliterate/VH-VH/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "VH"
+   },
+   "expected": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||"
+  },
+  {
+   "id": "transliterate/VH-WX/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "WX"
+   },
+   "expected": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham L 108 ||"
+  },
+  {
+   "id": "transliterate/VH-ITRANS/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham Li 108 ||"
+  },
+  {
+   "id": "transliterate/VH-IASTREDUCED/phonemes",
+   "input": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rsih pitrn klptah l aisvaryam ausadham | jnanam ksetram so'ham l 108 ||"
+  },
+  {
+   "id": "transliterate/WX-IAST/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "IAST"
+   },
+   "expected": "ṛṣiḥ pitṝn kḷptaḥ ḷḷ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||"
+  },
+  {
+   "id": "transliterate/WX-SLP/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "SLP"
+   },
+   "expected": "fziH pitFn kxptaH xx ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/WX-HK/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "HK"
+   },
+   "expected": "RSiH pitRRn klRptaH lRlR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/WX-DEV/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "DEV"
+   },
+   "expected": "ऋषिः पितॄन् कॢप्तः ऌऌ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||"
+  },
+  {
+   "id": "transliterate/WX-BENGALI/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ঋষিঃ পিতৄন্ কৢপ্তঃ ঌঌ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||"
+  },
+  {
+   "id": "transliterate/WX-GUJARATI/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ઋષિઃ પિતૄન્ કૢપ્તઃ ઌઌ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||"
+  },
+  {
+   "id": "transliterate/WX-VH/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "VH"
+   },
+   "expected": ".r.si.h pit.rrn k.lpta.h .l.l ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||"
+  },
+  {
+   "id": "transliterate/WX-WX/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "WX"
+   },
+   "expected": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||"
+  },
+  {
+   "id": "transliterate/WX-ITRANS/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "RiShiH pitRIn kLiptaH LiLi aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||"
+  },
+  {
+   "id": "transliterate/WX-IASTREDUCED/phonemes",
+   "input": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rsih pitrn klptah ll aisvaryam ausadham | jnanam ksetram so'ham l 108 ||"
+  },
+  {
+   "id": "transliterate/ITRANS-IAST/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "IAST"
+   },
+   "expected": "ṛṣiḥ pitṝn kḷptaḥ ḹ aiśvaryaṃ auṣadham | jñānaṃ kṣetraṃ so'ham ḻ 108 ||"
+  },
+  {
+   "id": "transliterate/ITRANS-SLP/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "SLP"
+   },
+   "expected": "fziH pitFn kxptaH X ESvaryaM OzaDam | jYAnaM kzetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/ITRANS-HK/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "HK"
+   },
+   "expected": "RSiH pitRRn klRptaH lRR aizvaryaM auSadham | jJAnaM kSetraM so'ham L 108 ||"
+  },
+  {
+   "id": "transliterate/ITRANS-DEV/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "DEV"
+   },
+   "expected": "ऋषिः पितॄन् कॢप्तः ॡ ऐश्वर्यं औषधम् | ज्ञानं क्षेत्रं सोऽहम् ळ् १०८ ||"
+  },
+  {
+   "id": "transliterate/ITRANS-BENGALI/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "ঋষিঃ পিতৄন্ কৢপ্তঃ ৡ ঐশ্বর্যং ঔষধম্ | জ্ঞানং ক্ষেত্রং সোঽহম্ ল়্ ১০৮ ||"
+  },
+  {
+   "id": "transliterate/ITRANS-GUJARATI/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "ઋષિઃ પિતૄન્ કૢપ્તઃ ૡ ઐશ્વર્યં ઔષધમ્ | જ્ઞાનં ક્ષેત્રં સોઽહમ્ ળ્ ૧૦૮ ||"
+  },
+  {
+   "id": "transliterate/ITRANS-VH/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "VH"
+   },
+   "expected": ".r.si.h pit.rrn k.lpta.h .ll ai\"svarya.m au.sadham | j~naana.m k.setra.m so.aham .l 108 ||"
+  },
+  {
+   "id": "transliterate/ITRANS-WX/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "WX"
+   },
+   "expected": "qRiH piwQn kLpwaH LL ESvaryaM ORaXam | jFAnaM kRewraM soZham lY 108 ||"
+  },
+  {
+   "id": "transliterate/ITRANS-ITRANS/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||"
+  },
+  {
+   "id": "transliterate/ITRANS-IASTREDUCED/phonemes",
+   "input": "RiShiH pitRIn kLiptaH LI aishvarya.m auShadham | j~naana.m kShetra.m so.aham L 108 ||",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rsih pitrn klptah l aisvaryam ausadham | jnanam ksetram so'ham l 108 ||"
+  },
+  {
+   "id": "transliterate/IAST-IAST/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!"
+  },
+  {
+   "id": "transliterate/IAST-SLP/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/IAST-HK/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "HK"
+   },
+   "expected": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/IAST-DEV/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!"
+  },
+  {
+   "id": "transliterate/IAST-BENGALI/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!"
+  },
+  {
+   "id": "transliterate/IAST-GUJARATI/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!"
+  },
+  {
+   "id": "transliterate/IAST-VH/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "VH"
+   },
+   "expected": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/IAST-WX/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "WX"
+   },
+   "expected": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!"
+  },
+  {
+   "id": "transliterate/IAST-ITRANS/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/IAST-IASTREDUCED/punctuation",
+   "input": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rama-laksmanau, vanam gatau.\nsita ca, (bhaktya) \"anvagat\"!"
+  },
+  {
+   "id": "transliterate/SLP-IAST/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!"
+  },
+  {
+   "id": "transliterate/SLP-SLP/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "SLP"
+   },
+   "expected": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/SLP-HK/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "HK"
+   },
+   "expected": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/SLP-DEV/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "DEV"
+   },
+   "expected": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!"
+  },
+  {
+   "id": "transliterate/SLP-BENGALI/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!"
+  },
+  {
+   "id": "transliterate/SLP-GUJARATI/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!"
+  },
+  {
+   "id": "transliterate/SLP-VH/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "VH"
+   },
+   "expected": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/SLP-WX/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "WX"
+   },
+   "expected": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!"
+  },
+  {
+   "id": "transliterate/SLP-ITRANS/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/SLP-IASTREDUCED/punctuation",
+   "input": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rama-laksmanau, vanam gatau.\nsita ca, (bhaktya) \"anvagat\"!"
+  },
+  {
+   "id": "transliterate/HK-IAST/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!"
+  },
+  {
+   "id": "transliterate/HK-SLP/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "SLP"
+   },
+   "expected": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/HK-HK/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "HK"
+   },
+   "expected": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/HK-DEV/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "DEV"
+   },
+   "expected": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!"
+  },
+  {
+   "id": "transliterate/HK-BENGALI/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!"
+  },
+  {
+   "id": "transliterate/HK-GUJARATI/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!"
+  },
+  {
+   "id": "transliterate/HK-VH/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "VH"
+   },
+   "expected": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/HK-WX/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "WX"
+   },
+   "expected": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!"
+  },
+  {
+   "id": "transliterate/HK-ITRANS/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/HK-IASTREDUCED/punctuation",
+   "input": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rama-laksmanau, vanam gatau.\nsita ca, (bhaktya) \"anvagat\"!"
+  },
+  {
+   "id": "transliterate/DEV-IAST/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!"
+  },
+  {
+   "id": "transliterate/DEV-SLP/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "SLP"
+   },
+   "expected": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/DEV-HK/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/DEV-DEV/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV"
+   },
+   "expected": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!"
+  },
+  {
+   "id": "transliterate/DEV-BENGALI/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!"
+  },
+  {
+   "id": "transliterate/DEV-GUJARATI/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!"
+  },
+  {
+   "id": "transliterate/DEV-VH/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "VH"
+   },
+   "expected": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/DEV-WX/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "WX"
+   },
+   "expected": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!"
+  },
+  {
+   "id": "transliterate/DEV-ITRANS/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/DEV-IASTREDUCED/punctuation",
+   "input": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rama-laksmanau, vanam gatau.\nsita ca, (bhaktya) \"anvagat\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-IAST/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāma-lakṣmaṇau, banaṃ gatau.\nsītā ca, (bhaktyā) \"anbagāt\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-SLP/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "SLP"
+   },
+   "expected": "rAma-lakzmaRO, banaM gatO.\nsItA ca, (BaktyA) \"anbagAt\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-HK/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "HK"
+   },
+   "expected": "rAma-lakSmaNau, banaM gatau.\nsItA ca, (bhaktyA) \"anbagAt\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-DEV/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "DEV"
+   },
+   "expected": "राम-लक्ष्मणौ, बनं गतौ.\nसीता च, (भक्त्या) \"अन्बगात्\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-BENGALI/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-GUJARATI/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "રામ-લક્ષ્મણૌ, બનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્બગાત્\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-VH/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "VH"
+   },
+   "expected": "raama-lak.sma.nau, bana.m gatau.\nsiitaa ca, (bhaktyaa) \"anbagaat\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-WX/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "WX"
+   },
+   "expected": "rAma-lakRmaNO, banaM gawO.\nsIwA ca, (BakwyA) \"anbagAw\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-ITRANS/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "raama-lakShmaNau, bana.m gatau.\nsiitaa cha, (bhaktyaa) \"anbagaat\"!"
+  },
+  {
+   "id": "transliterate/BENGALI-IASTREDUCED/punctuation",
+   "input": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!",
+   "args": {
+    "from_scheme": "BENGALI",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rama-laksmanau, banam gatau.\nsita ca, (bhaktya) \"anbagat\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-IAST/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-SLP/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "SLP"
+   },
+   "expected": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-HK/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "HK"
+   },
+   "expected": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-DEV/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "DEV"
+   },
+   "expected": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-BENGALI/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-GUJARATI/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-VH/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "VH"
+   },
+   "expected": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-WX/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "WX"
+   },
+   "expected": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-ITRANS/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/GUJARATI-IASTREDUCED/punctuation",
+   "input": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!",
+   "args": {
+    "from_scheme": "GUJARATI",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rama-laksmanau, vanam gatau.\nsita ca, (bhaktya) \"anvagat\"!"
+  },
+  {
+   "id": "transliterate/VH-IAST/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!"
+  },
+  {
+   "id": "transliterate/VH-SLP/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "SLP"
+   },
+   "expected": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/VH-HK/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "HK"
+   },
+   "expected": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/VH-DEV/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "DEV"
+   },
+   "expected": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!"
+  },
+  {
+   "id": "transliterate/VH-BENGALI/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!"
+  },
+  {
+   "id": "transliterate/VH-GUJARATI/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!"
+  },
+  {
+   "id": "transliterate/VH-VH/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "VH"
+   },
+   "expected": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/VH-WX/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "WX"
+   },
+   "expected": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!"
+  },
+  {
+   "id": "transliterate/VH-ITRANS/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/VH-IASTREDUCED/punctuation",
+   "input": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "VH",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rama-laksmanau, vanam gatau.\nsita ca, (bhaktya) \"anvagat\"!"
+  },
+  {
+   "id": "transliterate/WX-IAST/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!"
+  },
+  {
+   "id": "transliterate/WX-SLP/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "SLP"
+   },
+   "expected": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/WX-HK/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "HK"
+   },
+   "expected": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/WX-DEV/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "DEV"
+   },
+   "expected": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!"
+  },
+  {
+   "id": "transliterate/WX-BENGALI/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!"
+  },
+  {
+   "id": "transliterate/WX-GUJARATI/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!"
+  },
+  {
+   "id": "transliterate/WX-VH/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "VH"
+   },
+   "expected": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/WX-WX/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "WX"
+   },
+   "expected": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!"
+  },
+  {
+   "id": "transliterate/WX-ITRANS/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/WX-IASTREDUCED/punctuation",
+   "input": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!",
+   "args": {
+    "from_scheme": "WX",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rama-laksmanau, vanam gatau.\nsita ca, (bhaktya) \"anvagat\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-IAST/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāma-lakṣmaṇau, vanaṃ gatau.\nsītā ca, (bhaktyā) \"anvagāt\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-SLP/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "SLP"
+   },
+   "expected": "rAma-lakzmaRO, vanaM gatO.\nsItA ca, (BaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-HK/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "HK"
+   },
+   "expected": "rAma-lakSmaNau, vanaM gatau.\nsItA ca, (bhaktyA) \"anvagAt\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-DEV/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "DEV"
+   },
+   "expected": "राम-लक्ष्मणौ, वनं गतौ.\nसीता च, (भक्त्या) \"अन्वगात्\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-BENGALI/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "BENGALI"
+   },
+   "expected": "রাম-লক্ষ্মণৌ, বনং গতৌ.\nসীতা চ, (ভক্ত্যা) \"অন্বগাত্\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-GUJARATI/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "GUJARATI"
+   },
+   "expected": "રામ-લક્ષ્મણૌ, વનં ગતૌ.\nસીતા ચ, (ભક્ત્યા) \"અન્વગાત્\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-VH/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "VH"
+   },
+   "expected": "raama-lak.sma.nau, vana.m gatau.\nsiitaa ca, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-WX/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "WX"
+   },
+   "expected": "rAma-lakRmaNO, vanaM gawO.\nsIwA ca, (BakwyA) \"anvagAw\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-ITRANS/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "ITRANS"
+   },
+   "expected": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!"
+  },
+  {
+   "id": "transliterate/ITRANS-IASTREDUCED/punctuation",
+   "input": "raama-lakShmaNau, vana.m gatau.\nsiitaa cha, (bhaktyaa) \"anvagaat\"!",
+   "args": {
+    "from_scheme": "ITRANS",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "rama-laksmanau, vanam gatau.\nsita ca, (bhaktya) \"anvagat\"!"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/1",
+   "input": "अँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": true
+   },
+   "expected": "अँ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/2",
+   "input": "अँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": false
+   },
+   "expected": "अं"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/3",
+   "input": "आँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": true
+   },
+   "expected": "आँ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/4",
+   "input": "आँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": false
+   },
+   "expected": "आं"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/5",
+   "input": "इँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": true
+   },
+   "expected": "इँ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/6",
+   "input": "इँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": false
+   },
+   "expected": "इं"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/7",
+   "input": "ईँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": true
+   },
+   "expected": "ईँ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/8",
+   "input": "ईँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": false
+   },
+   "expected": "ईं"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/9",
+   "input": "उँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": true
+   },
+   "expected": "उँ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/10",
+   "input": "उँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": false
+   },
+   "expected": "उं"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/11",
+   "input": "ऊँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": true
+   },
+   "expected": "ऊँ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_dev/12",
+   "input": "ऊँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "DEV",
+    "preserve_anunasika": false
+   },
+   "expected": "ऊं"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/1",
+   "input": "अँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": true
+   },
+   "expected": "অঁ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/2",
+   "input": "अँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": false
+   },
+   "expected": "অং"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/3",
+   "input": "आँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": true
+   },
+   "expected": "আঁ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/4",
+   "input": "आँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": false
+   },
+   "expected": "আং"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/5",
+   "input": "इँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": true
+   },
+   "expected": "ইঁ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/6",
+   "input": "इँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": false
+   },
+   "expected": "ইং"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/7",
+   "input": "ईँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": true
+   },
+   "expected": "ঈঁ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/8",
+   "input": "ईँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": false
+   },
+   "expected": "ঈং"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/9",
+   "input": "उँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": true
+   },
+   "expected": "উঁ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/10",
+   "input": "उँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": false
+   },
+   "expected": "উং"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/11",
+   "input": "ऊँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": true
+   },
+   "expected": "ঊঁ"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_bengali/12",
+   "input": "ऊँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "BENGALI",
+    "preserve_anunasika": false
+   },
+   "expected": "ঊং"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/1",
+   "input": "ã",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "am̐"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/2",
+   "input": "ā̃",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "ām̐"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/3",
+   "input": "ĩ",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "im̐"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/4",
+   "input": "ī̃",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "īm̐"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/5",
+   "input": "ũ",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "um̐"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/6",
+   "input": "ū̃",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "ūm̐"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/7",
+   "input": "ūm̐",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "ūm̐"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/8",
+   "input": "ū~",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "ūm̐"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/9",
+   "input": "jñānavāl~loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/10",
+   "input": "jñānavāl̃loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/11",
+   "input": "jñānavālm̐loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/12",
+   "input": "jñānavām̐lloke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_preserve/13",
+   "input": "devām̐l loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "devām̐l loke"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_normalize/1",
+   "input": "ã",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "aṃ"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_normalize/2",
+   "input": "ā̃",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "āṃ"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_normalize/3",
+   "input": "ĩ",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "iṃ"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_normalize/4",
+   "input": "ī̃",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "īṃ"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_normalize/5",
+   "input": "ũ",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "uṃ"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_normalize/6",
+   "input": "ū̃",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "ūṃ"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_to_slp_to_iast_normalize/7",
+   "input": "ūm̐",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "ūṃ"
+  },
+  {
+   "id": "transliterate/test_iast_m_dot_above_is_anusvara/1",
+   "input": "saṁskṛta",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "saṃskṛta"
+  },
+  {
+   "id": "transliterate/test_iast_m_dot_above_is_anusvara/2",
+   "input": "saṁskṛta",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "saṃskṛta"
+  },
+  {
+   "id": "transliterate/test_iast_m_dot_above_is_anusvara/3",
+   "input": "saṁskṛta",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "saṃskṛta"
+  },
+  {
+   "id": "transliterate/test_iast_m_dot_above_is_anusvara/4",
+   "input": "saṁskṛta",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "saṃskṛta"
+  },
+  {
+   "id": "transliterate/test_iast_m_dot_above_is_anusvara/5",
+   "input": "jñānavāṁlloke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": true
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/1",
+   "input": "अँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "a~"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/2",
+   "input": "अँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK",
+    "preserve_anunasika": false
+   },
+   "expected": "aM"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/3",
+   "input": "आँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "A~"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/4",
+   "input": "आँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK",
+    "preserve_anunasika": false
+   },
+   "expected": "AM"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/5",
+   "input": "इँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "i~"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/6",
+   "input": "इँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK",
+    "preserve_anunasika": false
+   },
+   "expected": "iM"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/7",
+   "input": "ईँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "I~"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/8",
+   "input": "ईँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK",
+    "preserve_anunasika": false
+   },
+   "expected": "IM"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/9",
+   "input": "उँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "u~"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/10",
+   "input": "उँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK",
+    "preserve_anunasika": false
+   },
+   "expected": "uM"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/11",
+   "input": "ऊँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "U~"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/12",
+   "input": "ऊँ",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK",
+    "preserve_anunasika": false
+   },
+   "expected": "UM"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/13",
+   "input": "वाल्ँलोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "vA~lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/14",
+   "input": "वाल्ँलोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK",
+    "preserve_anunasika": false
+   },
+   "expected": "vAMlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/15",
+   "input": "वाँल्लोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "vA~lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_dev_to_slp_to_hk/16",
+   "input": "वाँल्लोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK",
+    "preserve_anunasika": false
+   },
+   "expected": "vAMlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/1",
+   "input": "jñānavālm̐loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/2",
+   "input": "jñānavālm̐loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/3",
+   "input": "jñānavāl~loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/4",
+   "input": "jñānavāl~loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/5",
+   "input": "jñānavāl̃loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/6",
+   "input": "jñānavāl̃loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/7",
+   "input": "jñānavālṃloke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/8",
+   "input": "jñānavālṃloke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/9",
+   "input": "ज्ञानवाल्ँलोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/10",
+   "input": "ज्ञानवाल्ँलोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/11",
+   "input": "ज्ञानवाल्ंलोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/12",
+   "input": "ज्ञानवाल्ंलोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/13",
+   "input": "saym̐yantā",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "sam̐yyantā"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/14",
+   "input": "saym̐yantā",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "saṃyyantā"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/15",
+   "input": "savm̐vatsaraḥ",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "sam̐vvatsaraḥ"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/16",
+   "input": "savm̐vatsaraḥ",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "saṃvvatsaraḥ"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/17",
+   "input": "jYAnavAl~loke",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/18",
+   "input": "jYAnavAl~loke",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/19",
+   "input": "jYAnavAl~ loke",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐l loke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/20",
+   "input": "jYAnavAl~ loke",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃl loke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/21",
+   "input": "jñānavām̐lloke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/22",
+   "input": "jñānavām̐lloke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/23",
+   "input": "ज्ञानवाँल्लोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñānavām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/24",
+   "input": "ज्ञानवाँल्लोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "jñānavāṃlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/25",
+   "input": "सँय्यन्ता",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST"
+   },
+   "expected": "sam̐yyantā"
+  },
+  {
+   "id": "transliterate/test_anunasika_semivowel/26",
+   "input": "सँय्यन्ता",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST",
+    "preserve_anunasika": false
+   },
+   "expected": "saṃyyantā"
+  },
+  {
+   "id": "transliterate/test_anunasika_iastreduced_always_flattens/1",
+   "input": "jñānavālm̐loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "jnanavamlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_iastreduced_always_flattens/2",
+   "input": "jñānavāṃlloke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IASTREDUCED"
+   },
+   "expected": "jnanavamlloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/1",
+   "input": "devām̐lloke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "devA~lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/2",
+   "input": "देवाँल्लोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "SLP"
+   },
+   "expected": "devA~lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/3",
+   "input": "devām̐lloke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "देवाँल्लोके"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/4",
+   "input": "देवाँल्लोके",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST"
+   },
+   "expected": "devām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/5",
+   "input": "devA~lloke",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "IAST"
+   },
+   "expected": "devām̐lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/6",
+   "input": "devA~lloke",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "DEV"
+   },
+   "expected": "देवाँल्लोके"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/7",
+   "input": "devām̐l loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "देवाँल्लोके"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/8",
+   "input": "devAl~loke",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "DEV"
+   },
+   "expected": "देवाँल्लोके"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/9",
+   "input": "devAl~ loke",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "DEV"
+   },
+   "expected": "देवाँल्लोके"
+  },
+  {
+   "id": "transliterate/test_anunasika_parked_form_round_trips/10",
+   "input": "devAl~loke",
+   "args": {
+    "from_scheme": "SLP",
+    "to_scheme": "SLP"
+   },
+   "expected": "devA~lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/1",
+   "input": "am̐",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "a~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/2",
+   "input": "AM̐",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "a~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/3",
+   "input": "ã",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "a~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/4",
+   "input": "ã",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "a~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/5",
+   "input": "ĩ",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "i~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/6",
+   "input": "ũ",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "u~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/7",
+   "input": "ā̃",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "A~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/8",
+   "input": "ã̄",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "A~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/9",
+   "input": "ā̃",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "A~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/10",
+   "input": "ã̄",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "A~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/11",
+   "input": "ū̃",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "U~"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/12",
+   "input": "devāl̃loke",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "devA~lloke"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/13",
+   "input": "saỹyantā",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "sa~yyantA"
+  },
+  {
+   "id": "transliterate/test_anunasika_iast_input_variants/14",
+   "input": "saṽvatsaraḥ",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "sa~vvatsaraH"
+  },
+  {
+   "id": "transliterate/test_iast_decomposed_n_tilde_is_palatal_nasal/1",
+   "input": "jñāna",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "jYAna"
+  },
+  {
+   "id": "transliterate/test_iast_decomposed_n_tilde_is_palatal_nasal/2",
+   "input": "jñāna",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñāna"
+  },
+  {
+   "id": "transliterate/test_iast_decomposed_n_tilde_is_palatal_nasal/3",
+   "input": "jñāna",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "jYAna"
+  },
+  {
+   "id": "transliterate/test_iast_decomposed_n_tilde_is_palatal_nasal/4",
+   "input": "jñāna",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñāna"
+  },
+  {
+   "id": "transliterate/test_iast_decomposed_n_tilde_is_palatal_nasal/5",
+   "input": "jñāna",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "jYAna"
+  },
+  {
+   "id": "transliterate/test_iast_decomposed_n_tilde_is_palatal_nasal/6",
+   "input": "jñāna",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñāna"
+  },
+  {
+   "id": "transliterate/test_iast_decomposed_n_tilde_is_palatal_nasal/7",
+   "input": "JÑĀNA",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "SLP"
+   },
+   "expected": "jYAna"
+  },
+  {
+   "id": "transliterate/test_iast_decomposed_n_tilde_is_palatal_nasal/8",
+   "input": "JÑĀNA",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST"
+   },
+   "expected": "jñāna"
+  },
+  {
+   "id": "transliterate/test_dandas_to_pipes_for_roman_output/1",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे । समवेता युयुत्सवः ॥ १ ॥",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "IAST"
+   },
+   "expected": "dharmakṣetre kurukṣetre | samavetā yuyutsavaḥ || 1 ||"
+  },
+  {
+   "id": "transliterate/test_dandas_to_pipes_for_roman_output/2",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे । समवेता युयुत्सवः ॥ १ ॥",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "SLP"
+   },
+   "expected": "Darmakzetre kurukzetre | samavetA yuyutsavaH || 1 ||"
+  },
+  {
+   "id": "transliterate/test_dandas_to_pipes_for_roman_output/3",
+   "input": "धर्मक्षेत्रे कुरुक्षेत्रे । समवेता युयुत्सवः ॥ १ ॥",
+   "args": {
+    "from_scheme": "DEV",
+    "to_scheme": "HK"
+   },
+   "expected": "dharmakSetre kurukSetre | samavetA yuyutsavaH || 1 ||"
+  },
+  {
+   "id": "transliterate/test_dandas_preserved_on_request/1",
+   "input": "rāmaḥ । sītā ॥",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "IAST",
+    "preserve_dandas": true
+   },
+   "expected": "rāmaḥ । sītā ॥"
+  },
+  {
+   "id": "transliterate/test_dandas_kept_for_indic_output/1",
+   "input": "rāmaḥ । sītā ॥",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "रामः । सीता ॥"
+  },
+  {
+   "id": "transliterate/test_nfd_iast_input_matches_nfc/1",
+   "input": "Aṣṭottara",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "अष्टोत्तर"
+  },
+  {
+   "id": "transliterate/test_nfd_iast_input_matches_nfc/2",
+   "input": "Aṣṭottara",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "अष्टोत्तर"
+  },
+  {
+   "id": "transliterate/test_nfd_iast_input_matches_nfc/3",
+   "input": "kṛṣṇārjunau śṛṇuta ḍhakkā",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "कृष्णार्जुनौ शृणुत ढक्का"
+  },
+  {
+   "id": "transliterate/test_nfd_iast_input_matches_nfc/4",
+   "input": "kṛṣṇārjunau śṛṇuta ḍhakkā",
+   "args": {
+    "from_scheme": "IAST",
+    "to_scheme": "DEV"
+   },
+   "expected": "कृष्णार्जुनौ शृणुत ढक्का"
+  },
+  {
+   "id": "transliterate/test_curly_apostrophe_avagraha/1",
+   "input": "rAmo’pi",
+   "args": {
+    "from_scheme": "HK",
+    "to_scheme": "IAST"
+   },
+   "expected": "rāmo'pi"
+  },
+  {
+   "id": "transliterate/test_auto_detect_synonyms_recognized/1",
+   "input": "dharmaḥ",
+   "args": {
+    "from_scheme": "AUTO",
+    "to_scheme": "SLP"
+   },
+   "expected": "DarmaH"
+  }
+ ]
+}

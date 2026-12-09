@@ -1,0 +1,472 @@
+{
+ "kind": "identify_meter",
+ "description": "MeterIdentifier.identify_meter(input, **args); compares meter_label, identification_score and text_syllabified. Inputs come from the Python and JS unit tests.",
+ "cases": [
+  {
+   "id": "identify_meter/test_identify_anuzwuB_split/1",
+   "input": "yadA yadA hi Darmasya\nglAnirBavati BArata\naByutTAnamaDarmasya\ntadAtmAnaM sfjAmyaham",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā)",
+    "identification_score": 9,
+    "text_syllabified": "ya dA ya dA hi Da rma syag\nlA ni rBa va ti BA ra ta\na Byu tTA na ma Da rma sya\nta dA tmA naM sf jA mya ham"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_upajAti/1",
+   "input": "kolAhale kAkakulasya jAte\nvirAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM\nmOnaM viDeyaM satataM suDIBiH",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh: indravajrā 1,4; upendravajrā 2,3",
+    "identification_score": 8,
+    "text_syllabified": "ko lA ha le kA ka ku la sya jA te\nvi rA ja te ko ki la kU ji taM kim\npa ra spa raM saM va da tAM Ka lA nAM\nmO naM vi De yaM sa ta taM su DI BiH"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_Darmakzetre/1",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ /\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya //",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā)",
+    "identification_score": 9,
+    "text_syllabified": "Da rma kze tre ku ru kze tre\nsa ma ve tA yu yu tsa vaH\nmA ma kAH pA Rqa vA ScE va\nki ma ku rva ta sa Yja ya"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_SArdUlavikrIqitA/1",
+   "input": "sA ramyA nagarI mahAn sa nfpatiH sAmantacakraM ca tat\npArSve tasya ca sA vidagDaparizat tAScandrabimbAnanAH\nudriktaH sa ca rAjaputranivahaste bandinastAH kaTAH\nsarvaM yasya vaSAdagAt smftipaTaM kAlAya tasmE namaH",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "śārdūlavikrīḍita [19: msjsttg]",
+    "identification_score": 9,
+    "text_syllabified": "sA ra myA na ga rI ma hA nsa nf pa tiH sA ma nta ca kraM ca tat\npA rSve ta sya ca sA vi da gDa pa ri za ttA Sca ndra bi mbA na nAH\nu dri ktaH sa ca rA ja pu tra ni va ha ste ba ndi na stAH ka TAH\nsa rvaM ya sya va SA da gA tsmf ti pa TaM kA lA ya ta smE na maH"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_trizwuB_jagatI_saMkara/1",
+   "input": "na caitad vidmaḥ kataran no garīyo;\nyad vā jayema yadi vā no jayeyuḥ /\nyān eva hatvā na jijīviṣāmas;\nte 'vasthitāḥ pramukhe dhārtarāṣṭrāḥ //",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: ūnākṣarā; 3,4: adhikākṣarā; 5,6: ūnākṣarā)",
+    "identification_score": 6,
+    "text_syllabified": "na cE ta dvi dmaH ka\nta ra nno ga rI yo ya dvA\nja ye ma ya di vA no ja\nye yuH yA ne va ha tvA na ji\njI vi zA mas te va sTi\ntAH pra mu Ke DA rta rA zwrAH"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_jAti/1",
+   "input": "karabadarasadfSamaKilaM\nBuvanatalaM yatprasAdataH kavayaH\npaSyanti sUkzmamatayaH\nsA jayati sarasvatI devI",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "āryā",
+    "identification_score": 9,
+    "text_syllabified": "ka ra ba da ra sa df Sa ma Ki laM\nBu va na ta laM ya tpra sA da taH ka va yaH\npa Sya nti sU kzma ma ta yaH\nsA ja ya ti sa ra sva tI de vI"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_vaMSasTa/1",
+   "input": "purā śaratsūryamarīcisaṃnibhān\nnavāgrapuṅkhān sudṛḍhān nṛpātmajaḥ /\nsṛjaty amoghān viśikhān vadhāya te\npradīyatāṃ dāśarathāya maithilī  //",
+   "args": {
+    "resplit_option": "resplit_max",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "vaṃśastha [12: jtjr]",
+    "identification_score": 9,
+    "text_syllabified": "pu rA Sa ra tsU rya ma rI ci saM ni BAn\nna vA gra pu NKA nsu df QA nnf pA tma jaH\nsf ja tya mo GA nvi Si KA nva DA ya te\npra dI ya tAM dA Sa ra TA ya mE Ti lI"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_no_split_additional_newline_chrs_Darmakzetre/1",
+   "input": "dharmakṣetre kurukṣetre\t samavetā yuyutsavaḥ /\nmāmakāḥ pāṇḍavāś caiva; kim akurvata sañjaya //",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā)",
+    "identification_score": 9,
+    "text_syllabified": "Da rma kze tre ku ru kze tre\nsa ma ve tA yu yu tsa vaH\nmA ma kAH pA Rqa vA ScE va\nki ma ku rva ta sa Yja ya"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_no_split_additional_newline_chrs_upajAti_kolAhale/1",
+   "input": "kolAhale kAkakulasya jAte ; virAjate kokilakUjitaM kim\nparasparaM saMvadatAM KalAnAM / mOnaM viDeyaM satataM suDIBiH",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh: indravajrā 1,4; upendravajrā 2,3",
+    "identification_score": 8,
+    "text_syllabified": "ko lA ha le kA ka ku la sya jA te\nvi rA ja te ko ki la kU ji taM kim\npa ra spa raM saM va da tAM Ka lA nAM\nmO naM vi De yaM sa ta taM su DI BiH"
+   }
+  },
+  {
+   "id": "identify_meter/test_resplit_lite_samavftta/1",
+   "input": "sampūrṇakumbho na karoti śabdam ; ardho ghaṭo ghoṣamupaiti nūnam\nvidvānkulīno na karoti garvaṃ / jalpanti mūḍhāstu guṇairvihīnāḥ",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "indravajrā [11: ttjgg]",
+    "identification_score": 9,
+    "text_syllabified": "sa mpU rRa ku mBo na ka ro ti Sa bdam\na rDo Ga wo Go za mu pE ti nU nam\nvi dvA nku lI no na ka ro ti ga rvaM\nja lpa nti mU QA stu gu RE rvi hI nAH"
+   }
+  },
+  {
+   "id": "identify_meter/test_resplit_lite_jAti/1",
+   "input": "karabadarasadfSamaKilaM\nBuvanatalaM yatprasAdataH kavayaH\npaSyanti sUkzmamatayaH\nsA jayati sarasvatI devI",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "āryā",
+    "identification_score": 9,
+    "text_syllabified": "ka ra ba da ra sa df Sa ma Ki laM\nBu va na ta laM ya tpra sA da taH ka va yaH\npa Sya nti sU kzma ma ta yaH\nsA ja ya ti sa ra sva tI de vI"
+   }
+  },
+  {
+   "id": "identify_meter/test_resplit_lite_anuzwuB/1",
+   "input": "yadA yadA hi Darmasya\nglAnirBavati BArata\naByutTAnamaDarmasya\ntadAtmAnaM sfjAmyaham",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā)",
+    "identification_score": 9,
+    "text_syllabified": "ya dA ya dA hi Da rma syag\nlA ni rBa va ti BA ra ta\na Byu tTA na ma Da rma sya\nta dA tmA naM sf jA mya ham"
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_hypermetric_ab_imperfect_cd/1",
+   "input": "ikṣvākuvaśaprabhavo rāmo nāma janaiḥ śrutataḥ / niyatamā mahāvīryo dyutimān dhṛtimān vaśī //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: ?? adhikākṣarā; 3,4: asamīcīnā, na prathamāt snau)",
+    "identification_score": 4,
+    "text_syllabified": "i kzvA ku va Sa pra Ba vo\nrA mo nA ma ja nEH Sru ta taH\nni ya ta mA ma hA vI ryo\ndyu ti mA nDf ti mA nva SI"
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_hypermetric_ab_perfect_cd/1",
+   "input": "śrutvā tūśasano vākyaṃ sa āśramāvasatho janaḥ / niṣkrānto viṣayāt tasya sthānaṃ cakre 'tha bāhyataḥ //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: ?? adhikākṣarā; 3,4: pathyā)",
+    "identification_score": 6,
+    "text_syllabified": "Sru tvA tU Sa sa no vA kyaM\nsa A Sra mA va sa To ja naH\nni zkrA nto vi za yA tta syas\nTA naM ca kre Ta bA hya taH"
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_perfect_ab_hypermetric_cd/1",
+   "input": "pinākāstraṃ ca dayitaṃ śuṣkārdre aśanī tathā / daṇḍāstram atha paiśācaṃ krauñcam astraṃ tathāiva ca //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: na-vipulā; 3,4: ?? adhikākṣarā)",
+    "identification_score": 6,
+    "text_syllabified": "pi nA kA straM ca da yi taM\nSu zkA rdre a Sa nI ta TA\nda RqA stra ma Ta pE SA caM\nkrO Yca ma straM ta TA i va ca"
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_hypometric_ab_hypermetric_cd/1",
+   "input": "pinākāstra ca dayitaṃ śuṣkārdre aśanī tathā / daṇḍāstram atha paiśācaṃ krauñcam astraṃ tathāiva ca //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: asamīcīnā, na-vipulāyāḥ pūrvam guruḥ syāt; 3,4: ?? adhikākṣarā)",
+    "identification_score": 4,
+    "text_syllabified": "pi nA kA stra ca da yi taM\nSu zkA rdre a Sa nI ta TA\nda RqA stra ma Ta pE SA caM\nkrO Yca ma straM ta TA i va ca"
+   }
+  },
+  {
+   "id": "identify_meter/test_vaMSasTa_imperfect_upajAti_samkara/1",
+   "input": "tatas tu nīlo vijayī mahābalaḥ; praśasyamānaḥ svakṛtena karmaṇā / sametya rāmeṇa salakṣmaṇena; prahṛṣṭarūpas tu babhūva yūthapaḥ // 6.046.051",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh + jagatī: vaṃśastha 1,2,4; upendravajrā 3",
+    "identification_score": 8,
+    "text_syllabified": "ta ta stu nI lo vi ja yI ma hA ba laH\npra Sa sya mA naH sva kf te na ka rma RA\nsa me tya rA me Ra sa la kzma Re nap\nra hf zwa rU pa stu ba BU va yU Ta paH"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_jAti_resplit_lite/1",
+   "input": "स्वः स्वर्गः सुरसद्म त्रिदशावासस्त्रिविष्टपं त्रिदिवम्\nद्यौर्गौरमर्त्यभुवनं नाकः स्यादूर्ध्वलोकश्च",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "DEV"
+   },
+   "expected": {
+    "meter_label": "āryā (asamīcīnā, pāda 1: adhikamātrā; pāda 2: ūnamātrā; pāda 3: ūnamātrā; pāda 4: adhikamātrā)",
+    "identification_score": 6,
+    "text_syllabified": "svaH sva rgaH su ra sa dma tri\nda SA vA sa stri vi zwa paM tri di vam\ndyO rgO ra ma rtya\nBu va naM nA kaH syA dU rDva lo ka Sca"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_jAti_resplit_max_keep_midpoint/1",
+   "input": "स्वः स्वर्गः सुरसद्म त्रिदशावासस्त्रिविष्टपं त्रिदिवम्\nद्यौर्गौरमर्त्यभुवनं नाकः स्यादूर्ध्वलोकश्च",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "DEV"
+   },
+   "expected": {
+    "meter_label": "āryā",
+    "identification_score": 9,
+    "text_syllabified": "svaH sva rgaH su ra sa dmat\nri da SA vA sa stri vi zwa paM tri di vam\ndyO rgO ra ma rtya Bu va naM\nnA kaH syA dU rDva lo ka Sca"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_samavftta_imperfect_resplit_lite_keep_mid/1",
+   "input": "guṇāpekṣāśūnyaṃ kathamidamupakrāntamatha vā\nkutopatyasnehaḥ kuṭilanayāniṣṇātamanasām ।\nidaṃ tvaidaṃparyaṃ yaduta nṛpaternarmasacivaḥ\nsutādānānmitraṃ bhavatu sa hi no nandana iti ॥",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "śikhariṇī [17: ymnsBlg] (pāda 2 vikṛtavṛtta)",
+    "identification_score": 7,
+    "text_syllabified": "gu RA pe kzA SU nyaM ka Ta mi da mu pa krA nta ma Ta vA\nku to pa tya sne haH ku wi la na yA ni zRA ta ma na sAm\ni daM tvE daM pa ryaM ya du ta nf pa te rna rma sa ci vaH\nsu tA dA nA nmi traM Ba va tu sa hi no na nda na i ti"
+   }
+  },
+  {
+   "id": "identify_meter/test_jAti_anusvAra_gana_error/1",
+   "input": "aṅguṣṭhodaramātraṃ\nviśeṣavitprāpya padmarāgamaṇim /\nsukhasaṃvāhyamanuttaraṃ\narthaṃ kiṃ tena nāpnoti // 329",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "āryā (3: asamīcīnā, tṛtīyagaṇaḥ na caturmātraḥ)",
+    "identification_score": 5,
+    "text_syllabified": "a Ngu zWo da ra mA traM\nvi Se za vi tprA pya pa dma rA ga ma Rim\nsu Ka saM vA hya ma nu tta raM\na rTaM kiM te na nA pno ti"
+   }
+  },
+  {
+   "id": "identify_meter/test_samavftta_kramasamyoga_diagnostic/1",
+   "input": "nidravyo hriyameti hrīparigataḥ prabhraśyate tejasaḥ\nnistejaḥ paribhūyate paribhavānnirvedamāgacchati\nnirviṇṇaḥ śucameti śokavivaśo buddhyāḥ paribhraśyate\nnirbuddhiḥ kṣayametyaho nidhanatā sarvāpadāmāspadam",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "śārdūlavikrīḍita [19: msjsttg] (hrī kramasaṃyoga)",
+    "identification_score": 9,
+    "text_syllabified": "ni dra vyo hri ya me ti hrI pa ri ga taH pra Bra Sya te te ja saH\nni ste jaH pa ri BU ya te pa ri Ba vA nni rve da mA ga cCa ti\nni rvi RRaH Su ca me ti So ka vi va So bu dDyAH pa ri Bra Sya te\nni rbu dDiH kza ya me tya ho ni Da na tA sa rvA pa dA mA spa dam"
+   }
+  },
+  {
+   "id": "identify_meter/test_ardhasamavftta_kramasamyoga_diagnostic/1",
+   "input": "acakamata sapallavāṃ dharitrīṃ mṛdusurabhiṃ virahayya pruṣpaśayyām / bhṛśamaratimavāpya tatra cāsyās tava sukhaśītamupaitumaṅkamicchā //",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "puṣpitāgrā = [12: nnry] 1,3 + [13: njjrg] 2,4 (pru kramasaṃyoga)",
+    "identification_score": 7,
+    "text_syllabified": "a ca ka ma ta sa pa lla vAM Da ri trIM\nmf du su ra BiM vi ra ha yya pru zpa Sa yyAm\nBf Sa ma ra ti ma vA pya ta tra cA syA\nsta va su Ka SI ta mu pE tu ma Nka mi cCA"
+   }
+  },
+  {
+   "id": "identify_meter/test_upajAti_kramasamyoga_diagnostic/1",
+   "input": "anyo hi nāśnāti krṛtaṃ hi karma sa eva kartā sukhaduḥkhabhāgī /\nyattena kiṃciddhi kṛtaṃ hi karma tadaśnute nāsti kṛtasya nāśaḥ // 1866",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh: indravajrā 1,3; upendravajrā 2,4",
+    "identification_score": 6,
+    "text_syllabified": "a nyo hi nA SnA ti krf taM hi ka rma\nsa e va ka rtA su Ka duH Ka BA gI\nya tte na kiM ci dDi kf taM hi ka rma\nta da Snu te nA sti kf ta sya nA SaH"
+   }
+  },
+  {
+   "id": "identify_meter/test_anuzwuB_kramasamyoga_even_pada/1",
+   "input": "gaṇāvatāro jāto 'yaṃ guṇāḍhyo nāma brāhmaṇaḥ / iti tatkālam udabhūd antarikṣāt sarasvatī //",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā, brā kramasaṃyoga; 3,4: na-vipulā)",
+    "identification_score": 9,
+    "text_syllabified": "ga RA va tA ro jA to yaM\ngu RA Qyo nA ma brA hma RaH\ni ti ta tkA la mu da BU\nda nta ri kzA tsa ra sva tI"
+   }
+  },
+  {
+   "id": "identify_meter/test_jAti_kramasamyoga_resplit_perfect/1",
+   "input": "aṃśukamiva śītabhayāt saṃstyānatvacchalena himadhavalam /\nambhobhirapi gṛhītaṃ paśyata kriśirasya māhātmyam // 3",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "āryā",
+    "identification_score": 9,
+    "text_syllabified": "aM Su ka mi va SI ta Ba yA\ntsaM styA na tva cCa le na hi ma Da va lam\na mBo Bi ra pi gf hI taM\npa Sya ta kri Si ra sya mA hA tmyam"
+   }
+  },
+  {
+   "id": "identify_meter/test_jAti_kramasamyoga_no_resplit_imperfect/1",
+   "input": "aṃśukamiva śītabhayāt\nsaṃstyānatvacchalena himadhavalam /\nambhobhirapi gṛ\nhītaṃ paśyata kriśirasya māhātmyam // 3",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "āryā (asamīcīnā, pāda 3: asamīcīnapādaviccheda)",
+    "identification_score": 6,
+    "text_syllabified": "aM Su ka mi va SI ta Ba yAt\nsaM styA na tva cCa le na hi ma Da va lam\na mBo Bi ra pi gf\nhI taM pa Sya ta kri Si ra sya mA hA tmyam"
+   }
+  },
+  {
+   "id": "identify_meter/test_ardhatraya_anuzwuB_none/1",
+   "input": "yadA yadA hi Darmasya\nglAnirBavati BArata\naByutTAnamaDarmasya\ntadAtmAnaM sfjAmyaham\nparitrARaya sADUnAM\nvinASAya ca duzwfRAm",
+   "args": {
+    "resplit_option": "none",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā; 5,6: pathyā)",
+    "identification_score": 9,
+    "text_syllabified": "ya dA ya dA hi Da rma syag\nlA ni rBa va ti BA ra ta\na Byu tTA na ma Da rma sya\nta dA tmA naM sf jA mya ham\npa ri trA Ra ya sA DU nAM\nvi nA SA ya ca du zwf RAm"
+   }
+  },
+  {
+   "id": "identify_meter/test_ardhatraya_anuzwuB_resplit_lite/1",
+   "input": "yadA yadA hi Darmasya glAnirBavati BArata aByutTAnamaDarmasya tadAtmAnaM sfjAmyaham paritrARaya sADUnAM vinASAya ca duzwfRAm",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "anuṣṭubh (1,2: pathyā; 3,4: pathyā; 5,6: pathyā)",
+    "identification_score": 9,
+    "text_syllabified": "ya dA ya dA hi Da rma syag\nlA ni rBa va ti BA ra ta\na Byu tTA na ma Da rma sya\nta dA tmA naM sf jA mya ha\nmpa ri trA Ra ya sA DU nAM\nvi nA SA ya ca du zwf RAm"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_vizamavftta_perfect/1",
+   "input": "bibharāṃbabhūvur apavṛtta\njaṭharaśapharīkulākulāḥ /\npaṅkaviṣamitataṭāḥ saritaḥ\nkarirugṇacandanarasāruṇaṃ payaḥ // 12.49",
+   "args": {
+    "resplit_option": "resplit_lite",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "udgatā = [10: sjsl] + [10: nsjg] + [11: Bnjlg] + [13: sjsjg]",
+    "identification_score": 9,
+    "text_syllabified": "bi Ba rAM ba BU vu ra pa vf tta\nja Wa ra Sa Pa rI ku lA ku lAH\npa Nka vi za mi ta ta wAH sa ri taH\nka ri ru gRa ca nda na ra sA ru RaM pa yaH"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_mandakranta/1",
+   "input": "tasya sTitvA kaTamapi puraH kOtukADAnahetorantarbAzpaSciramanucaro rAjarAjasya daDyO meGAloke Bavati suKino 'pyanyaTAvftti cetaH kaRWASlezapraRayini jane kiM punardUrasaMsTe",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "mandākrāntā [17: mBnttgg]",
+    "identification_score": 9,
+    "text_syllabified": "ta sya sTi tvA ka Ta ma pi pu raH kO tu kA DA na he to\nra nta rbA zpa Sci ra ma nu ca ro rA ja rA ja sya da DyO\nme GA lo ke Ba va ti su Ki no pya nya TA vf tti ce taH\nka RWA Sle za pra Ra yi ni ja ne kiM pu na rdU ra saM sTe"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_prthvi/1",
+   "input": "laBeta sikatAsu tElamapi yatnataH pIqayanpibecca mfga-tfzRikAsu salilaM pipAsArditaH । kadAcidapi paryavan SaSavizARamAsAdayennatu pratinivizwa-mUrKa-jana-cittamArADayet ॥",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "pṛthvī [17: jsjsylg]",
+    "identification_score": 9,
+    "text_syllabified": "la Be ta si ka tA su tE la ma pi ya tna taH pI qa yan\npi be cca mf ga tf zRi kA su sa li laM pi pA sA rdi taH\nka dA ci da pi pa rya va nSa Sa vi zA Ra mA sA da ye\nnna tu pra ti ni vi zwa mU rKa ja na ci tta mA rA Da yet"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_shardulvikridit/1",
+   "input": "vyAlaM bAlamfRAlatantuBirasO rodDuM samujjfmBate CettuM vajramaRiM SirIzakusumaprAntena sannahyati ।\nmADuryaM maDubindunA racayituM kzArAmuDerIhate netuM vAYCanti yaH KalAnpaTi satAM sUktEH suDAsyandiBiH ॥",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "śārdūlavikrīḍita [19: msjsttg] (pāda 4 vikṛtavṛtta)",
+    "identification_score": 7,
+    "text_syllabified": "vyA laM bA la mf RA la ta ntu Bi ra sO ro dDuM sa mu jjf mBa te\nCe ttuM va jra ma RiM Si rI za ku su ma prA nte na sa nna hya ti\nmA Du ryaM ma Du bi ndu nA ra ca yi tuM kzA rA mu De rI ha te\nne tuM vA YCa nti yaH Ka lA npa Ti sa tAM sU ktEH su DA sya ndi BiH"
+   }
+  },
+  {
+   "id": "identify_meter/test_identify_meter_shikharini/1",
+   "input": "yadA kiYcij-jYo'haM dvipa iva madAnDaH samaBavaM tadA sarvajYo'smItyaBavadavaliptaM mama manaH ।\nyadA kiYcitkiYcidbuDajana-sakASAdavagataM tadA mUrKo'smIti jvara iva mado me vyapagataH ॥",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": true,
+    "from_scheme": "SLP"
+   },
+   "expected": {
+    "meter_label": "śikhariṇī [17: ymnsBlg]",
+    "identification_score": 9,
+    "text_syllabified": "ya dA ki Yci jjYo haM dvi pa i va ma dA nDaH sa ma Ba vaM\nta dA sa rva jYo smI tya Ba va da va li ptaM ma ma ma naH\nya dA ki Yci tki Yci dbu Da ja na sa kA SA da va ga taM\nta dA mU rKo smI ti jva ra i va ma do me vya pa ga taH"
+   }
+  },
+  {
+   "id": "identify_meter/test_vaMSasTa_with_upendravajrA_pAda_is_upajAti/1",
+   "input": "tatas tu nīlo vijayī mahābalaḥ; praśasyamānaḥ svakṛtena karmaṇā / sametya rāmeṇa salakṣmaṇena; prahṛṣṭarūpas tu babhūva yūthapaḥ // 6.046.051",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": false,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh + jagatī: vaṃśastha 1,2,4; upendravajrā 3",
+    "identification_score": 8,
+    "text_syllabified": "ta ta stu nI lo vi ja yI ma hA ba laH\npra Sa sya mA naH sva kf te na ka rma RA\nsa me tya rA me Ra sa la kzma Re nap\nra hf zwa rU pa stu ba BU va yU Ta paH"
+   }
+  }
+ ]
+}
