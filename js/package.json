@@ -1,8 +1,8 @@
 {
   "name": "skrutable-js",
-  "version": "2.1.7",
+  "version": "2.1.8",
   "description": "JavaScript toolkit for Sanskrit text transliteration, scansion, meter identification, and word splitting",
-  "main": "src/index.js",
+  "main": "dist/skrutable.esm.js",
   "type": "module",
   "browser": "dist/skrutable.esm.js",
   "unpkg": "dist/skrutable.bundle.js",
@@ -10,12 +10,11 @@
   "exports": {
     ".": {
       "browser": "./dist/skrutable.esm.js",
-      "default": "./src/index.js"
+      "default": "./dist/skrutable.esm.js"
     },
     "./package.json": "./package.json"
   },
   "files": [
-    "src/",
     "dist/skrutable.bundle.js",
     "dist/skrutable.esm.js",
     "README.md",
@@ -68,10 +67,6 @@
     },
     "testMatch": [
       "**/tests/**/*.test.js"
-    ],
-    "moduleNameMapper": {
-      "^.+scheme_vectors\\.json$": "<rootDir>/src/scheme_vectors.json",
-      "^.+impossible_bigrams\\.json$": "<rootDir>/src/impossible_bigrams.json"
-    }
+    ]
   }
 }

@@ -147,13 +147,13 @@ npm test             # run all tests (Jest + Babel)
 
 The package is published to npm as `skrutable-js` under the `tylergneill` account. It follows the Python skrutable library in this same repository and may lag behind it.
 
-The `files` field in `package.json` controls what's included in the npm package: `src/`, `dist/skrutable.bundle.js`, `dist/skrutable.esm.js`, `README.md`, and `LICENSE.md`.
+The `files` field in `package.json` controls what's included in the npm package: `dist/skrutable.bundle.js`, `dist/skrutable.esm.js`, `README.md`, and `LICENSE.md`. The package ships only the built bundles, because `src/` reads data files from the Python library's folder (`../src/skrutable/definitions/`), which the bundles have inlined. Run `npm run build` before publishing.
 
 Which file a user gets depends on how they load the package:
 
 - **`<script>` tag or a bare CDN link** (jsDelivr, unpkg): `dist/skrutable.bundle.js`, a UMD build that defines a global `Skrutable`.
 - **`import` in a browser bundler or an ESM CDN** (esm.sh): `dist/skrutable.esm.js`, an ES module with the JSON data inlined.
-- **`import` or `require` in Node**: `src/index.js`, the unbundled source (`import` needs Node 20.10 or later for its JSON imports; `require` needs Node 22.12 or later).
+- **`import` or `require` in Node**: `dist/skrutable.esm.js` too (`require` needs Node 22.12 or later).
 
 npm has no test registry like TestPyPI. Instead, before publishing, run `make smoke-test-npm-package` from the repo root: it packs the package exactly as `npm publish` would, installs it in a scratch folder, and checks that it loads through Node `import`, Node `require`, the ES module bundle and the UMD bundle. It publishes nothing.
 
@@ -181,6 +181,8 @@ js/
 │   ├── scheme_maps.js        # Transliteration tables
 │   ├── virAma_avoidance.js   # Indic script rules
 │   └── config.js             # Configuration
+│                             # (the last five load their data from
+│                             #  ../src/skrutable/definitions/, shared with Python)
 ├── dist/
 │   ├── skrutable.bundle.js   # UMD bundle (use this in your HTML)
 │   └── skrutable.esm.js      # ES module bundle (for import)

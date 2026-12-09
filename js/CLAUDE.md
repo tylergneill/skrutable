@@ -54,8 +54,7 @@ src/index.js (Skrutable facade)
 
 - **Agent/patient split**: "agent" classes (Transliterator, Scanner, MeterIdentifier, VerseTester) hold methods; "patient" `Verse` is a plain property bundle populated by those methods and returned to the caller.
 - **SLP as internal pivot**: all processing converts input to SLP1 first, then operates in SLP before converting output back to the requested scheme.
-- **`config.js`** centralizes tunable constants (default schemes, separator characters, meter scoring weights, resplit behavior). Edit this file to change defaults rather than touching individual modules.
-- **`meter_patterns.js`** is the authoritative source of all meter definitions: `anuzwuB_pAda`, `samavfttas_by_family_and_gaRa`, `ardhasamavftta_by_odd_even_regex_tuple`, `vizamavftta_by_4_tuple`, `jAtis_by_morae`, and the `gaRas_by_weights` trisyllable-to-gaṇa map.
+- **Shared definitions**: the data both libraries use (scheme maps, phonemes, virāma avoidance, meter patterns, config, scheme vectors and impossible bigrams) lives in JSON files in `../src/skrutable/definitions/`, which Python reads too. `scheme_maps.js`, `phonemes.js`, `virAma_avoidance.js`, `meter_patterns.js`, `config.js` and `scheme_detection.js` import those files and only reshape them for the JS code. Change data there, not in the JS modules. `meter_patterns.js` and `config.js` still derive a few older JS-only shapes and settings, marked as such, which go once the JS catches up with Python.
 
 ### Supported transliteration schemes
 
@@ -71,6 +70,6 @@ IAST, SLP1 (`SLP`), DEV (Devanagari), HK (Harvard-Kyoto), ITRANS, Velthuis, Beng
 
 ### Tests
 
-Tests run with Jest + Babel (configured in `babel.config.json` for ES module interop) and import directly from `src/` modules, not from the built bundle.
+Tests run with Jest + Babel (configured in `babel.config.json` for ES module interop and JSON import attributes) and import directly from `src/` modules, not from the built bundle. The npm package ships only the bundles in `dist/`, since `src/` reads files outside `js/`.
 
 Almost all tests are the shared cases in `../tests/shared_cases/`, run by `tests/shared_cases.test.js`. They hold the Python library's output (Python leads), and cases this port doesn't match yet fail until the port catches up. New tests go there, so both libraries run them. A JS-only test should be rare; if one is ever needed, put it in its own file under `tests/`.

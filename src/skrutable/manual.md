@@ -108,7 +108,7 @@ Some schemes have internal variation. For example, IAST can be encoded with comb
 "rāmaḥ" == 'r' + 'ā' (U+0101) + 'm' + 'a' + 'ḥ' (U+1E25)
 ~~~
 
-`skrutable` favors precomposed characters for IAST. Scheme-internal defaults can be inspected and changed in `scheme_maps.py`.
+`skrutable` favors precomposed characters for IAST. Scheme-internal defaults can be inspected and changed in `definitions/scheme_maps.json`.
 
 ## virāma avoidance
 

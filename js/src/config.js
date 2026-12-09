@@ -1,44 +1,29 @@
-// Configuration settings for skrutable-js.
-//
-// Defaults mirror the Python library's src/skrutable/config.json. Two of them
-// differ from earlier skrutable-js releases, which used "IAST" and
-// "resplit_max":
-//   default_scheme_in: "auto"            -> input scheme is detected, not assumed
-//   default_resplit_option: "resplit_lite"
-// To get the old behavior, pass the scheme or resplit option explicitly.
+// Configuration settings, loaded from src/skrutable/definitions/config.json,
+// which the Python library reads too. Edit the settings there.
+import shared from '../../src/skrutable/definitions/config.json' with { type: 'json' };
+
+// --- Older JS settings, which go once the JS catches up with Python (step 4).
+// --- The scores are for names that meter_identification.js still uses and
+// --- Python has replaced. The separators keep the JS's old spaces around
+// --- / | ।: with Python's, one shared viṣamavṛtta case fails in the JS,
+// --- because its verse gets resplit into even pādas.
+const jsOnlyMeterScores = {
+  "anuṣṭup, full, both halves perfect": 9,
+  "anuṣṭup, full, one half perfect, one imperfect": 7,
+  "anuṣṭup, half, single half perfect": 9,
+  "ardhasamavṛtta, perfect, unknown": 6,
+  "upajātiḥ, perfect": 7,
+  "upajātiḥ, imperfect": 6,
+  "upajātiḥ, non-triṣṭubh, perfect": 5,
+  "upajātiḥ, triṣṭubh-jagatī-saṃkara, perfect": 4,
+  "upajātiḥ, non-triṣṭubh, imperfect": 3,
+};
+
 export const config = {
-  "default_scheme_in": "auto",
-  "default_scheme_out": "IAST",
-  "avoid_virama_indic_scripts": true,
-  "avoid_virama_non_indic_scripts": false,
-  "scansion_syllable_separator": " ",
+  ...shared,
+  "disable_non_trizwuB_upajAti": true, // Python: allow_only_trizwuB_and_jagatI_upajAti
   "additional_pAda_separators": ["\t", ";", ",", " / ", " | ", " । "],
-  "default_resplit_option": "resplit_lite",
-  "default_resplit_keep_midpoint": false,
-  "disable_non_trizwuB_upajAti": true,
-  "meter_scores": {
-    "max score": 9,
-    "anuṣṭup, full, both halves perfect": 9,
-    "anuṣṭup, full, one half perfect, one imperfect": 7,
-    "anuṣṭup, half, single half perfect": 9,
-    "samavṛtta, perfect": 9,
-    "samavṛtta, imperfect (3)": 6,
-    "samavṛtta, imperfect (2)": 5,
-    "samavṛtta, quarter, perfect": 8,
-    "ardhasamavṛtta, perfect": 8,
-    "ardhasamavṛtta, perfect, unknown": 6,
-    "viṣamavṛtta, perfect": 9,
-    "upajātiḥ, perfect": 7,
-    "upajātiḥ, imperfect": 6,
-    "upajātiḥ, non-triṣṭubh, perfect": 5,
-    "upajātiḥ, triṣṭubh-jagatī-saṃkara, perfect": 4,
-    "upajātiḥ, non-triṣṭubh, imperfect": 3,
-    "jāti, perfect": 8,
-    "jāti, imperfect": 3,
-    "none found": 1
-  },
-  "preserve_punctuation_default": true,
-  "preserve_compound_hyphens_default": true
+  "meter_scores": { ...jsOnlyMeterScores, ...shared.meter_scores },
 };
 
 export function loadConfig() {

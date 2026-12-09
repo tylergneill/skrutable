@@ -158,4 +158,4 @@ Triggers during the krama rescue path when pāda-level morae don't match despite
 
 ## Jāti — not yet covered
 
-- **Mātrāsamaka**: not implemented anywhere (commented out of both `jAtis_by_ardha_morae` and `meter_melodies` in `meter_patterns.py`).
+- **Mātrāsamaka**: not implemented anywhere (noted as missing from `jAtis` and `meter_melodies` in `definitions/meter_patterns.json`).

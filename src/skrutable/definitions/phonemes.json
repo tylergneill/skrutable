@@ -1,0 +1,40 @@
+{
+  "about": "Phoneme and character lists shared by the Python and JS libraries. Anything that can be computed from these lists or from scheme_maps.json is computed in code instead.",
+  "notes": {
+    "SLP_short_vowels, SLP_long_vowels": "ĕ and ŏ are an exception to SLP1's one letter per sound.",
+    "vowel_mAtrAs": "Vowel signs, in the same order as the SLP vowels after a: first the short vowels, then the long.",
+    "SLP_unvoiced_consonants, SLP_voiced_consonants": "Voice matters for virāma avoidance. M and H are not in these lists, since they never take a virāma.",
+    "character_sets": "Characters each roman scheme may contain, used to clean text before scansion. IAST also accepts ISO and other alternates (combining marks, ṁ, ē, ō). The sets for WX and the Indic scripts are built in code from scheme_maps.json, and space, tab and newline are added to every set."
+  },
+  "SLP_short_vowels": ["a", "i", "u", "f", "x", "ĕ", "ŏ"],
+  "SLP_long_vowels": ["A", "I", "U", "F", "X", "e", "E", "o", "O"],
+  "vowel_mAtrAs": {
+    "DEV": ["ि", "ु", "ृ", "ॢ", "े", "ो", "ा", "ी", "ू", "ॄ", "ॣ", "े", "ै", "ो", "ौ"],
+    "BENGALI": ["ি", "ু", "ৃ", "ৢ", "ে", "ো", "া", "ী", "ূ", "ৄ", "ৣ", "ে", "ৈ", "ো", "ৌ"],
+    "GUJARATI": ["િ", "ુ", "ૃ", "ૢ", "ે", "ો", "ા", "ી", "ૂ", "ૄ", "ૣ", "ે", "ૈ", "ો", "ૌ"]
+  },
+  "SLP_unvoiced_consonants": ["k", "K", "c", "C", "w", "W", "t", "T", "p", "P", "z", "S", "s"],
+  "SLP_voiced_consonants": ["g", "G", "N", "j", "J", "Y", "q", "Q", "R", "d", "D", "n", "b", "B", "m", "y", "r", "l", "v", "L", "h"],
+  "indic_consonants": {
+    "DEV": ["क", "ख", "ग", "घ", "ङ", "च", "छ", "ज", "झ", "ञ", "ट", "ठ", "ड", "ढ", "ण", "त", "थ", "द", "ध", "न", "प", "फ", "ब", "भ", "म", "य", "र", "ल", "व", "ळ", "श", "ष", "स", "ह"],
+    "BENGALI": ["ক", "খ", "গ", "ঘ", "ঙ", "চ", "ছ", "জ", "ঝ", "ঞ", "ট", "ঠ", "ড", "ঢ", "ণ", "ত", "থ", "দ", "ধ", "ন", "প", "ফ", "ব", "ভ", "ম", "য", "র", "ল", "ল়", "ব", "শ", "ষ", "স", "হ"],
+    "GUJARATI": ["ક", "ખ", "ગ", "ઘ", "ઙ", "ચ", "છ", "જ", "ઝ", "ઞ", "ટ", "ઠ", "ડ", "ઢ", "ણ", "ત", "થ", "દ", "ધ", "ન", "પ", "ફ", "બ", "ભ", "મ", "ય", "ર", "લ", "ળ", "વ", "શ", "ષ", "સ", "હ"]
+  },
+  "virAmas": {
+    "DEV": "्",
+    "BENGALI": "্",
+    "GUJARATI": "્"
+  },
+  "indic_numerals": {
+    "DEV": ["१", "२", "३", "४", "५", "६", "७", "८", "९", "०"],
+    "BENGALI": ["১", "২", "৩", "৪", "৫", "৬", "৭", "৮", "৯", "০"],
+    "GUJARATI": ["૧", "૨", "૩", "૪", "૫", "૬", "૭", "૮", "૯", "૦"]
+  },
+  "character_sets": {
+    "SLP": "ABCDEFGHIJKLMNOPQRSTUWXYabcdefghijklmnopqrstuvwxyz~",
+    "IAST": "abcdeghijklmnoprstuvyñāīśūḍḥḷḹḻṃṅṇṛṝṣṭẖḫïüĕŏ\u0304\u0301\u0307\u0323\u0325\u0331\u032e\u0331ṁēō\u0303\u0310",
+    "HK": "ADGHIJLMNRSTUabcdeghijklmnoprstuvyz",
+    "VH": "BCDGJKLPRT\".~abcdeghijklmnoprstuvy",
+    "ITRANS": "CDEILNORSTY.^~abcdeghijklmnoprstuwy"
+  }
+}

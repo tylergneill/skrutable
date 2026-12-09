@@ -1,24 +1,19 @@
-import json
-import os
 from collections import Counter
 from numpy import dot
 from numpy.linalg import norm
+from skrutable.utils import load_definitions
 
 auto_detect_synonyms = ( ['AUTO', 'DETECT', 'AUTO DETECT',
 						'AUTO-DETECT', 'AUTO_DETECT', 'AUTODETECT'] )
 
-# Load reference vectors (generated from MBH corpus)
-_vectors_path = os.path.join(os.path.dirname(__file__), 'scheme_vectors.json')
-with open(_vectors_path, 'r', encoding='utf-8') as _f:
-	_data = json.load(_f)
+# Load reference vectors (generated from MBH corpus by generate_scheme_vectors.py)
+_data = load_definitions('scheme_vectors.json')
 _feature_index = _data['feature_index']
 _reference_vectors = {scheme: vec for scheme, vec in _data['vectors'].items()}
 
 # Load impossible-bigram lookup (generated from MBH corpus).
 # Maps bigram -> list of Roman schemes where it never appears.
-_impossible_path = os.path.join(os.path.dirname(__file__), 'impossible_bigrams.json')
-with open(_impossible_path, 'r', encoding='utf-8') as _f:
-	_impossible_bigrams = json.load(_f)
+_impossible_bigrams = load_definitions('impossible_bigrams.json')
 
 _SCHEME_PRIORITY = [
 	'DEV', 'BENGALI', 'GUJARATI',
