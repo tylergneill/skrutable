@@ -1,8 +1,8 @@
 // The compiled scheme maps (map_compiler.js) must give exactly the same
 // output as the original cascade: each [from, to] pair replaced in turn with
 // split/join over the whole text.
-import { compileMap, cascadeReplace, splitIntoStages } from '../../src/map_compiler.js';
-import { by_name } from '../../src/scheme_maps.js';
+import { compileMap, cascadeReplace, splitIntoStages } from '../src/map_compiler.js';
+import { by_name } from '../src/scheme_maps.js';
 
 // Deterministic pseudo-random strings built from map keys and characters,
 // so that keys collide with each other in all sorts of ways.
