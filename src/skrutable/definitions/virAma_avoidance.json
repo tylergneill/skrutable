@@ -1,0 +1,45 @@
+{
+  "about": "Spaces removed between words so that Indic-script output doesn't need a virāma. Each pattern is a regex over SLP text with two groups; a match is replaced by the two groups joined, which drops the space. {vowels}, {voiced_consonants} and {unvoiced_consonants} stand for the SLP letters in phonemes.json. The list is a starting point, meant to be customized.",
+  "steps": [
+    {
+      "note": "Spaces modern scholars generally dislike, and manuscripts hardly ever have.",
+      "patterns": [
+        "(y) ([{vowels}])",
+        "(v) ([{vowels}])",
+        "(r) ([{vowels}])",
+        "(r) ([{voiced_consonants}])"
+      ]
+    },
+    {
+      "note": "Spaces modern scholars sometimes keep for clarity, rare in manuscripts.",
+      "patterns": [
+        "([kwp]) ([{unvoiced_consonants}])",
+        "(c) (c)",
+        "([gqb]) ([{voiced_consonants}])",
+        "(j) (j)",
+        "(Y) ([cCjJ])",
+        "(d) ([{voiced_consonants}])",
+        "(l) (l)",
+        "(S) ([cCS])",
+        "(s) ([tTs])"
+      ]
+    },
+    {
+      "note": "More common spaces, very much up to the scribe or editor. t is only joined before k, K, t, T, p, P and s, because before ś, for example, it would already have become c.",
+      "patterns": [
+        "([gqb]) ([{vowels}])",
+        "(d) ([{vowels}])",
+        "(t) ([kKtTpPs])",
+        "(n) ([{vowels}])",
+        "(n) ([{voiced_consonants}])",
+        "(m) ([{vowels}])"
+      ]
+    }
+  ],
+  "not_applied": {
+    "note": "Kept for reference, not applied: some modern scholars remove this space too.",
+    "patterns": [
+      "([Aeo]) (')"
+    ]
+  }
+}

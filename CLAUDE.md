@@ -10,6 +10,8 @@ This file provides guidance to Claude Code when working with code in this reposi
 - `transliteration.py` — scheme conversion (IAST, HK, SLP, Devanāgarī, etc.)
 - `meter_patterns.py` — pattern dictionaries for all supported meters
 
+Data both libraries use lives in JSON in `src/skrutable/definitions/` (see its README). The Python and JS modules load it and only reshape it; change data in the JSON, not in either language's code.
+
 The JavaScript port lives in `js/` (npm package `skrutable-js`) and has its own `js/CLAUDE.md`. Python leads; the JS follows it, version for version.
 
 ## Running Tests

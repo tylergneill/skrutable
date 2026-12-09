@@ -1,8 +1,9 @@
 // Scheme detection for Sanskrit text processing
 // Hybrid heuristic + statistical approach using MBH corpus vectors
 
-import schemeVectorsData from './scheme_vectors.json' with { type: 'json' };
-import impossibleBigramsData from './impossible_bigrams.json' with { type: 'json' };
+// Shared with the Python library, in src/skrutable/definitions/.
+import schemeVectorsData from '../../src/skrutable/definitions/scheme_vectors.json' with { type: 'json' };
+import impossibleBigramsData from '../../src/skrutable/definitions/impossible_bigrams.json' with { type: 'json' };
 
 export const auto_detect_synonyms = [
   'AUTO', 'DETECT', 'AUTO DETECT',

@@ -172,7 +172,7 @@ def main():
             for s in SCHEMES:
                 vectors[s][i] = vectors[s][i] / max_val
 
-    output_path = os.path.join(os.path.dirname(__file__), 'scheme_vectors.json')
+    output_path = os.path.join(os.path.dirname(__file__), 'definitions', 'scheme_vectors.json')
     data = {
         'feature_index': FEATURE_INDEX,
         'vectors': vectors,

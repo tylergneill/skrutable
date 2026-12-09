@@ -1,9 +1,5 @@
-import os.path
-import json
+from skrutable.utils import load_definitions
 
 def load_config_dict_from_json_file():
-	abs_dir = os.path.split(os.path.abspath(__file__))[0]
-	settings_file_path = os.path.join(abs_dir, 'config.json')
-	config_data = open(settings_file_path, 'r', encoding='utf8').read()
-	config = json.loads(config_data)
-	return config
+	"""Return the library's settings from definitions/config.json, which the JS library reads too."""
+	return load_definitions('config.json')

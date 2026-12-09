@@ -29,10 +29,8 @@ setup(
     	"skrutable.splitting",
     ],
     package_data={'': [
-		'config.json',
 		'manual.md',
-		'scheme_vectors.json',
-		'impossible_bigrams.json',
+		'definitions/*.json',
 	]},
     url='https://github.com/tylergneill/skrutable',
     keywords='Sanskrit text transliteration scansion meter identification sandhi compound splitting',

@@ -18,3 +18,11 @@ def timed(key):
 			return fn(*args, **kwargs)
 		return wrapper
 	return decorator
+
+
+def load_definitions(filename):
+	"""Load one of the JSON files in definitions/, which the JS library reads too."""
+	import json, os
+	path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'definitions', filename)
+	with open(path, encoding='utf8') as f:
+		return json.load(f)

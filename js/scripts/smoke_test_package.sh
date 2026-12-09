@@ -5,8 +5,8 @@
 # tarball `npm publish` would upload (via `npm pack`), installs it into a
 # throwaway project, and checks that it loads each way users load it:
 #
-#   1. Node `import`      -> src/index.js (the "default" export)
-#   2. Node `require`     -> src/index.js (needs Node 22.12+)
+#   1. Node `import`      -> dist/skrutable.esm.js (the "default" export)
+#   2. Node `require`     -> dist/skrutable.esm.js (needs Node 22.12+)
 #   3. ES module bundle   -> dist/skrutable.esm.js (bundlers, esm.sh)
 #   4. UMD bundle global  -> dist/skrutable.bundle.js (<script> tags, CDNs)
 #

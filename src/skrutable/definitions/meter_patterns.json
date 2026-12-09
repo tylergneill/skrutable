@@ -1,0 +1,436 @@
+{
+  "about": "Meter patterns shared by the Python and JS libraries. Weights are written l (light) and g (heavy). Gaṇas are written with the one-letter abbreviations in gaRas_by_weights. Each data section is explained under notes.",
+  "sources": [
+    "Apte, V.S. (1890). Practical Sanskrit-English Dictionary, \"Appendix A: Sanskrit Prosody\". https://archive.org/details/ldpd_7285627_000/page/n1195/mode/2up",
+    "Hahn, M. (2014). \"Brief introduction into the Indian metrical system (for the use of students)\". https://uni-marburg.academia.edu/MichaelHahn",
+    "Murthy, G.S.S. (2003). \"Characterizing Classical Anuṣṭup: A Study in Sanskrit Prosody\". https://www.jstor.org/stable/41694750"
+  ],
+  "notes": {
+    "gaRas_by_weights": "The eight trisyllabic gaṇas.",
+    "anuzwuB_pAda": "Regexes on the weights of one pāda. In every pāda, syllables 1 and 8 are anceps and syllables 2 and 3 are never both light. Even pādas: syllables 2 to 4 are never ra-gaṇa, and 5 to 7 are always ja-gaṇa. Odd pādas: the regular pathyā, plus the vipulā variants.",
+    "anuzwuB_pAda_asamIcIna": "Faulty pādas. For each regex: the label, the 0-based positions of the syllables at fault, and the rule broken.",
+    "samavftta_family_names": "Family name by syllables per pāda. Lengths 0 to 3 never occur and only catch bad input. Pādas over 26 syllables are daṇḍaka.",
+    "samavfttas_by_family_and_gaRa": "Meters by syllables per pāda, then by gaṇa pattern. The final syllable is anceps, written (heavy form|light form). Lengths with no meters are left out.",
+    "aka": "Other names or spellings for some meters.",
+    "ardhasamavfttas": "Odd- and even-pāda weights, each with a heavy final syllable.",
+    "vizamavfttas": "The gaṇas of each of the four pādas.",
+    "jAtis": "Jātis by morae per half-verse (ardha). Each std_ardha_morae may be one more or less for an anceps final syllable. gaRa_6_morae is the morae of the 6th gaṇa in each ardha (1 = la, 4 = ja or kha). āryāgīti's 8th gaṇa has 4 morae in both ardhas; every other jāti's has 2. Andrew Ollett's work (e.g. prakrit.info) has more rules for the Prakrit gāhā. Vaitālīya and mātrāsamaka need more rules and aren't listed yet.",
+    "mAtragaNa_names": "Named mātrā-gaṇas, for checking āryā-family rules.",
+    "meter_melodies": "Who has recorded a melody for each meter. Sadananda Das has also recorded mātrāsamaka, which isn't identified yet."
+  },
+  "gaRas_by_weights": {
+    "lgg": "y",
+    "ggg": "m",
+    "ggl": "t",
+    "glg": "r",
+    "lgl": "j",
+    "gll": "B",
+    "lll": "n",
+    "llg": "s"
+  },
+  "anuzwuB_pAda": {
+    "even": "^(?!.ll.|.glg).{4}lgl.$",
+    "odd": {
+      "^(?!.ll.).{4}lgg.$": "pathyā",
+      "^.glgggg.$": "ma-vipulā",
+      "^.glggll.$": "bha-vipulā",
+      "^.ggggll.$": "bha-vipulā (ma-gaṇa-pūrvikā!)",
+      "^(?!.ll).{3}glll.$": "na-vipulā",
+      "^(?!.ll).{3}gglg.$": "ra-vipulā"
+    }
+  },
+  "anuzwuB_pAda_asamIcIna": {
+    "odd": {
+      "^.ll.{5}$": {
+        "label": "asamīcīnā, na prathamāt snau",
+        "problem_syllables": [1, 2],
+        "rule": "Syllables 2–3 in any pāda cannot both be light (Piṅgala; Hahn 2014 anuṣṭubh general rule 2)"
+      },
+      "^.{4}ggg.$": {
+        "label": "asamīcīnā, ma-vipulāyāḥ pūrvam raḥ syāt",
+        "problem_syllables": [1, 2, 3],
+        "rule": "ma-vipulā must be preceded by ra-gaṇa (Hahn 2014 anuṣṭubh vipulā rule 3)"
+      },
+      "^.{4}gll.$": {
+        "label": "asamīcīnā, bha-vipulāyāḥ pūrvam raḥ syāt",
+        "problem_syllables": [1, 2, 3],
+        "rule": "bha-vipulā must be preceded by ra-gaṇa (Hahn 2014 anuṣṭubh vipulā rule 2)"
+      },
+      "^.{3}llll.$": {
+        "label": "asamīcīnā, na-vipulāyāḥ pūrvam guruḥ syāt",
+        "problem_syllables": [3],
+        "rule": "na-vipulā must be preceded by heavy syllable (Hahn 2014 anuṣṭubh vipulā rule 1)"
+      },
+      "^.{3}lglg.$": {
+        "label": "asamīcīnā, ra-vipulāyāḥ pūrvam guruḥ syāt",
+        "problem_syllables": [3],
+        "rule": "ra-vipulā must be preceded by heavy syllable (Hahn 2014 anuṣṭubh vipulā rule 4)"
+      }
+    },
+    "even": {
+      "^.ll.{5}$": {
+        "label": "asamīcīnā, na prathamāt snau",
+        "problem_syllables": [1, 2],
+        "rule": "Syllables 2–3 in any pāda cannot both be light (Piṅgala; Hahn 2014 anuṣṭubh general rule 2)"
+      },
+      "^.glg.{4}$": {
+        "label": "asamīcīnā, [na ca prathamāt] dvitīyacaturthayo raḥ",
+        "problem_syllables": [1, 2, 3],
+        "rule": "Syllables 2–3 in even pāda cannot be ra-gaṇa (Piṅgala; Hahn 2014 anuṣṭubh general rule 3)"
+      }
+    }
+  },
+  "samavftta_family_names": {
+    "0": "...",
+    "1": "...",
+    "2": "...",
+    "3": "...",
+    "4": "pratiṣṭhā",
+    "5": "supratiṣṭhā",
+    "6": "gāyatrī",
+    "7": "uṣṇik",
+    "8": "anuṣṭubh",
+    "9": "bṛhatī",
+    "10": "paṅkti",
+    "11": "triṣṭubh",
+    "12": "jagatī",
+    "13": "atijagatī",
+    "14": "śakvarī",
+    "15": "atiśakvarī",
+    "16": "aṣṭi",
+    "17": "atyaṣṭi",
+    "18": "dhṛti",
+    "19": "atidhṛti",
+    "20": "kṛti",
+    "21": "prakṛti",
+    "22": "ākṛti",
+    "23": "vikṛti",
+    "24": "saṃkṛti",
+    "25": "atikṛti",
+    "26": "utkṛti"
+  },
+  "samavfttas_by_family_and_gaRa": {
+    "4": {
+      "m(g|l)": "kanyā"
+    },
+    "5": {
+      "bg(g|l)": "paṅkti"
+    },
+    "6": {
+      "t(y|j)": "tanumadhyamā",
+      "m(m|t)": "vidyullekhā",
+      "n(y|j)": "śaśivadanā",
+      "y(y|j)": "somarājī"
+    },
+    "7": {
+      "js(g|l)": "kumāralalitā",
+      "ms(g|l)": "madalekhā",
+      "nn(g|l)": "madhumatī"
+    },
+    "8": {
+      "nBl(g|l)": "gajagati",
+      "jrl(g|l)": "pramāṇikā",
+      "Btl(g|l)": "māṇavaka",
+      "mmg(g|l)": "vidyumālā"
+    },
+    "9": {
+      "nn(m|t)": "bhujagaśiṣubhṛtā",
+      "sj(r|B)": "bhujaṅgasaṅgatā",
+      "Bm(s|n)": "maṇimadhya"
+    },
+    "10": {
+      "njn(g|l)": "tvaritagati",
+      "mBs(g|l)": "mattā",
+      "Bms(g|l)": "rukmavatī"
+    },
+    "11": {
+      "ttjg(g|l)": "indravajrā",
+      "jtjg(g|l)": "upendravajrā",
+      "BBBg(g|l)": "dodhaka",
+      "mBnl(g|l)": "bhramaravilasita",
+      "rnrl(g|l)": "rathoddhatā",
+      "mBtg(g|l)": "vātormī",
+      "mttg(g|l)": "śālinī",
+      "rnBg(g|l)": "svāgatā"
+    },
+    "12": {
+      "ttj(r|B)": "indravaṃśā",
+      "rnB(s|n)": "candravatma",
+      "mBs(m|t)": "jaladharamālā",
+      "jsj(s|n)": "jaloddhatagati",
+      "njj(y|j)": "tāmarasa",
+      "sss(s|n)": "toṭaka",
+      "nBB(r|B)": "drutavilambita",
+      "nnr(r|B)": "pramuditavadanā",
+      "sjs(s|n)": "pramitākṣarā",
+      "yyy(y|j)": "bhujaṅgaprayāta",
+      "tyt(y|j)": "maṇimālā",
+      "njj(r|B)": "mālatī",
+      "jtj(r|B)": "vaṃśastha",
+      "mmy(y|j)": "vaiśvadevī",
+      "rrr(r|B)": "sragviṇī",
+      "nnm(y|j)": "paṭuvṛtta"
+    },
+    "13": {
+      "sjss(g|l)": "kalahaṃsa",
+      "nntt(g|l)": "kṣamā",
+      "mnjr(g|l)": "praharṣiṇī",
+      "sjsj(g|l)": "mañjubhāṣiṇī",
+      "mtys(g|l)": "mattamayūra",
+      "jBsj(g|l)": "rucirā"
+    },
+    "14": {
+      "nnrsl(g|l)": "aparājitā",
+      "mtnsg(g|l)": "asaṃbādhā",
+      "sjsyl(g|l)": "pathyā",
+      "njBjl(g|l)": "pramadā",
+      "nnBnl(g|l)": "praharaṇakalikā",
+      "mBnyg(g|l)": "madhyakṣāmā",
+      "tBjjg(g|l)": "vasantatilakā",
+      "mtnmg(g|l)": "vāsantī"
+    },
+    "15": {
+      "rjrj(r|B)": "cārucāmara",
+      "nnmy(y|j)": "mālinī",
+      "mmmm(m|t)": "līlākhela",
+      "nnnn(s|n)": "śaśikalā"
+    },
+    "16": {
+      "rjrjr(g|l)": "citra",
+      "jrjrj(g|l)": "pañcacāmara",
+      "njBjr(g|l)": "vāṇinī"
+    },
+    "17": {
+      "ssjBjg(g|l)": "citralekhā",
+      "njBjjl(g|l)": "narkuṭaka",
+      "jsjsyl(g|l)": "pṛthvī",
+      "mBnttg(g|l)": "mandākrāntā",
+      "BrnBnl(g|l)": "vaṃśapatrapatita",
+      "ymnsBl(g|l)": "śikhariṇī",
+      "nsmrsl(g|l)": "hariṇī"
+    },
+    "18": {
+      "mtnyy(y|j)": "kusumitalatāvellitā",
+      "mBnyy(y|j)": "citralekhā",
+      "njBjr(r|B)": "nandana",
+      "nnrrr(r|B)": "nārāca",
+      "msjst(s|n)": "śārdūlalalita",
+      "rsjjB(r|B)": "mallikāmālā"
+    },
+    "19": {
+      "ymnsrr(g|l)": "meghavispūrjitā",
+      "msjstt(g|l)": "śārdūlavikrīḍita",
+      "mrBnmn(g|l)": "sumadhurā",
+      "mrBnyn(g|l)": "surasā"
+    },
+    "20": {
+      "sjjBrsl(g|l)": "gītikā",
+      "mrBnyBl(g|l)": "suvadanā"
+    },
+    "21": {
+      "njBjjj(r|B)": "pañcakāvalī",
+      "mrBnyy(y|j)": "sragdharā"
+    },
+    "22": {
+      "mmtnnns(g|l)": "haṃsī",
+      "tByjsrn(g|l)": "aśvadhāṭī",
+      "Brnrnrn(g|l)": "madraka"
+    },
+    "23": {
+      "njBjBjBl(g|l)": "adritanayā",
+      "njjjjjjl(g|l)": "śravaṇābharaṇam"
+    },
+    "24": {
+      "BtnsBBn(y|j)": "tanvī"
+    },
+    "25": {
+      "BmsBnnnn(g|l)": "krauñcapadā"
+    },
+    "26": {
+      "mmtnnnrsl(g|l)": "bhujaṅgavijṛmbhita",
+      "jsnBjsnBl(g|l)": "śivatāṇḍava"
+    }
+  },
+  "aka": {
+    "kanyā": "also written as gaṇas gm",
+    "vidyullekhā": "aka vāṇī",
+    "pramuditavadanā": "aka prabhā, mandākinī",
+    "kalahaṃsa": "aka siṃhanāda, kuṭajā",
+    "kṣamā": "aka candrikā, utpalinī",
+    "mañjubhāṣiṇī": "aka sunandinī, prabodhitā",
+    "rucirā": "aka prabhāvatī",
+    "pathyā": "aka mañjarī",
+    "pramadā": "aka kurarīrutā",
+    "madhyakṣāmā": "aka haṃsaśyenī, kuṭila",
+    "cārucāmara": "aka tūṇaka",
+    "citralekhā": "aka atiśāyinī",
+    "narkuṭaka": "aka nardaṭaka",
+    "pañcakāvalī": "aka sarasī, dhṛtaśrī",
+    "haṃsī": "also written as gaṇas mmggnnnngg",
+    "śravaṇābharaṇam": "aka virājitam",
+    "aparavaktra": "aka vaitālīya",
+    "puṣpitāgrā": "aka aupacchandasika",
+    "viyoginī": "aka vaitālīya, sundarī",
+    "aupacchandasika": "aka mālābhāriṇī"
+  },
+  "ardhasamavfttas": [
+    {
+      "odd": "llllllglglg",
+      "even": "llllgllglglg",
+      "label": "aparavaktra = [11: nnrlg] 1,3 + [12: njjr] 2,4"
+    },
+    {
+      "odd": "llgllgllglg",
+      "even": "gllgllgllgg",
+      "label": "upacitra = [11: ssslg] 1,3 + [11: BBBgg] 2,4"
+    },
+    {
+      "odd": "llllllglglgg",
+      "even": "llllgllglglgg",
+      "label": "puṣpitāgrā = [12: nnry] 1,3 + [13: njjrg] 2,4"
+    },
+    {
+      "odd": "llgllglglg",
+      "even": "llggllglglg",
+      "label": "viyoginī = [10: ssjg] 1,3 + [11: sBrlg] 2,4"
+    },
+    {
+      "odd": "llgllgllgg",
+      "even": "gllgllgllgg",
+      "label": "vegavatī = [10: sssg] 1,3 + [11: BBBgg] 2,4"
+    },
+    {
+      "odd": "llgllgllglg",
+      "even": "lllgllgllglg",
+      "label": "hariṇaplutā = [11: ssslg] 1,3 + [12: nBBr] 2,4"
+    },
+    {
+      "odd": "llgllglglgg",
+      "even": "llggllglglgg",
+      "label": "aupacchandasika = [11: ssjgg] 1,3 + [12: sBry] 2,4"
+    }
+  ],
+  "vizamavfttas": [
+    {
+      "pAdas": ["sjsl", "nsjg", "Bnjlg", "sjsjg"],
+      "label": "udgatā = [10: sjsl] + [10: nsjg] + [11: Bnjlg] + [13: sjsjg]"
+    },
+    {
+      "pAdas": ["sjsl", "nsjg", "BnBg", "sjsjg"],
+      "label": "udgatā 2 = [10: sjsl] + [10: nsjg] + [10: BnBg] + [13: sjsjg]"
+    }
+  ],
+  "jAtis": [
+    {
+      "name": "āryā",
+      "std_ardha_morae": [30, 27],
+      "gaRa_6_morae": [4, 1],
+      "quarter_label": "12, 18, 12, 15",
+      "quarter_morae": [12, 18, 12, 15]
+    },
+    {
+      "name": "gīti",
+      "std_ardha_morae": [30, 30],
+      "gaRa_6_morae": [4, 4],
+      "quarter_label": "12, 18, 12, 18",
+      "quarter_morae": [12, 18, 12, 18]
+    },
+    {
+      "name": "upagīti",
+      "std_ardha_morae": [27, 27],
+      "gaRa_6_morae": [1, 1],
+      "quarter_label": "12, 15, 12, 15",
+      "quarter_morae": [12, 15, 12, 15]
+    },
+    {
+      "name": "udgīti",
+      "std_ardha_morae": [27, 30],
+      "gaRa_6_morae": [1, 4],
+      "quarter_label": "12, 15, 12, 18",
+      "quarter_morae": [12, 15, 12, 18]
+    },
+    {
+      "name": "āryāgīti",
+      "std_ardha_morae": [32, 32],
+      "gaRa_6_morae": [4, 4],
+      "quarter_label": "12, 20, 12, 20",
+      "quarter_morae": [12, 20, 12, 20]
+    }
+  ],
+  "mAtragaNa_names": {
+    "lgl": "ja",
+    "llll": "kha",
+    "gll": "bha",
+    "llg": "sa",
+    "ggg": "ma",
+    "lgg": "ya",
+    "glg": "ra",
+    "ggl": "ta",
+    "lll": "na",
+    "gg": "gg",
+    "gl": "gl",
+    "lg": "lg",
+    "l": "l",
+    "g": "g"
+  },
+  "meter_melodies": {
+    "anuṣṭubh": ["Madhura Godbole", "H.V. Nagaraja Rao", "Shatavadhani Ganesh", "Diwakar Acarya"],
+    "aparavaktra": ["H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "aśvadhāṭī": ["Shatavadhani Ganesh"],
+    "āryā": ["Madhura Godbole", "Shatavadhani Ganesh", "Sadananda Das", "Diwakar Acarya"],
+    "indravajrā": ["Sadananda Das", "Diwakar Acarya"],
+    "indravaṃśa": ["Shatavadhani Ganesh"],
+    "udgatā": ["Shatavadhani Ganesh"],
+    "upagīti": ["Madhura Godbole"],
+    "upajāti": [
+      "Madhura Godbole",
+      "Sadananda Das",
+      "Diwakar Acarya",
+      "H.V. Nagaraja Rao",
+      "Shatavadhani Ganesh"
+    ],
+    "aupacchandasika": ["H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "kokilaka": ["H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "gīti": ["H.V. Nagaraja Rao"],
+    "cārucāmara": ["Shatavadhani Ganesh"],
+    "toṭaka": ["Shatavadhani Ganesh"],
+    "drutavilambita": ["Madhura Godbole", "Diwakar Acarya", "Shatavadhani Ganesh"],
+    "pañcacāmara": ["Sadananda Das", "Shatavadhani Ganesh"],
+    "puṣpitāgrā": ["Shatavadhani Ganesh"],
+    "pṛthvī": ["Sadananda Das", "H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "pramuditavadanā": ["H.V. Nagaraja Rao"],
+    "pramitākṣara": ["H.V. Nagaraja Rao"],
+    "praharṣiṇī": ["H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "bhujaṅgaprayāta": ["Shatavadhani Ganesh"],
+    "mañjubhāṣiṇī": ["H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "mattamayūra": ["H.V. Nagaraja Rao"],
+    "mandākrāntā": ["H.V. Nagaraja Rao", "Diwakar Acarya", "Shatavadhani Ganesh"],
+    "mallikāmālā": ["Shatavadhani Ganesh"],
+    "mālinī": ["Madhura Godbole", "Sadananda Das", "H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "rathoddhatā": ["Shatavadhani Ganesh"],
+    "vaṃśastha": ["Shatavadhani Ganesh"],
+    "vasantatilakā": ["Madhura Godbole", "Sadananda Das", "H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "viyoginī": ["Shatavadhani Ganesh"],
+    "śārdūlavikrīḍita": [
+      "Madhura Godbole",
+      "Sadananda Das",
+      "H.V. Nagaraja Rao",
+      "Diwakar Acarya",
+      "Shatavadhani Ganesh"
+    ],
+    "śālinī": ["H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "śikhariṇī": [
+      "Madhura Godbole",
+      "Sadananda Das",
+      "H.V. Nagaraja Rao",
+      "Diwakar Acarya",
+      "Shatavadhani Ganesh"
+    ],
+    "śivatāṇḍava": ["Shatavadhani Ganesh"],
+    "śravaṇābharaṇa": ["Sadananda Das"],
+    "sragdharā": ["H.V. Nagaraja Rao", "Shatavadhani Ganesh"],
+    "sragviṇī": ["Sadananda Das", "Shatavadhani Ganesh"],
+    "svāgatā": ["Shatavadhani Ganesh"],
+    "hariṇī": ["Shatavadhani Ganesh"]
+  }
+}

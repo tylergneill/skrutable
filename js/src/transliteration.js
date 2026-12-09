@@ -6,15 +6,12 @@ import {
   vowel_mAtrA_lookup,
   SLP_consonants,
   virAmas,
-  initializeCharacterSets
 } from './phonemes.js';
 import { indic_schemes, by_name } from './scheme_maps.js';
 import { SchemeDetector, auto_detect_synonyms } from './scheme_detection.js';
 import { avoidVirama } from './virAma_avoidance.js';
 import { config } from './config.js';
 
-// Initialize character sets after importing scheme maps
-initializeCharacterSets({ DEV_SLP: by_name.DEV_SLP, BENGALI_SLP: by_name.BENGALI_SLP, GUJARATI_SLP: by_name.GUJARATI_SLP });
 
 // Load config variables
 const DEFAULT_SCHEME_IN = config.default_scheme_in; // e.g. "IAST"
