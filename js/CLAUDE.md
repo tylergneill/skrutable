@@ -73,4 +73,4 @@ IAST, SLP1 (`SLP`), DEV (Devanagari), HK (Harvard-Kyoto), ITRANS, Velthuis, Beng
 
 Tests run with Jest + Babel (configured in `babel.config.json` for ES module interop) and import directly from `src/` modules, not from the built bundle.
 
-Almost all tests are the shared cases in `../tests/shared_cases/`, run by `tests/shared_cases.test.js`. They hold the Python library's output (Python leads), and cases this port doesn't match yet fail until the port catches up. New tests go there, so both libraries run them. `tests/unit_tests/` is only for the rare test that can't be shared.
+Almost all tests are the shared cases in `../tests/shared_cases/`, run by `tests/shared_cases.test.js`. They hold the Python library's output (Python leads), and cases this port doesn't match yet fail until the port catches up. New tests go there, so both libraries run them. A JS-only test should be rare; if one is ever needed, put it in its own file under `tests/`.

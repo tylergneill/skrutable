@@ -453,6 +453,20 @@
     "identification_score": 9,
     "text_syllabified": "ya dA ki Yci jjYo haM dvi pa i va ma dA nDaH sa ma Ba vaM\nta dA sa rva jYo smI tya Ba va da va li ptaM ma ma ma naH\nya dA ki Yci tki Yci dbu Da ja na sa kA SA da va ga taM\nta dA mU rKo smI ti jva ra i va ma do me vya pa ga taH"
    }
+  },
+  {
+   "id": "identify_meter/test_vaMSasTa_with_upendravajrA_pAda_is_upajAti/1",
+   "input": "tatas tu nīlo vijayī mahābalaḥ; praśasyamānaḥ svakṛtena karmaṇā / sametya rāmeṇa salakṣmaṇena; prahṛṣṭarūpas tu babhūva yūthapaḥ // 6.046.051",
+   "args": {
+    "resplit_option": "resplit_max",
+    "resplit_keep_midpoint": false,
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "meter_label": "upajāti triṣṭubh + jagatī: vaṃśastha 1,2,4; upendravajrā 3",
+    "identification_score": 8,
+    "text_syllabified": "ta ta stu nI lo vi ja yI ma hA ba laH\npra Sa sya mA naH sva kf te na ka rma RA\nsa me tya rA me Ra sa la kzma Re nap\nra hf zwa rU pa stu ba BU va yU Ta paH"
+   }
   }
  ]
 }

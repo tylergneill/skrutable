@@ -185,7 +185,6 @@ js/
 │   ├── skrutable.bundle.js   # UMD bundle (use this in your HTML)
 │   └── skrutable.esm.js      # ES module bundle (for import)
 ├── tests/
-│   ├── unit_tests/           # the rare JS-only tests
 │   └── shared_cases.test.js  # Runs ../tests/shared_cases/ (shared with Python)
 └── README.md
 ```
