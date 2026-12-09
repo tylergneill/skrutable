@@ -18426,7 +18426,7 @@
     }
   }
 
-  var version$1 = "2.1.7";
+  var version$1 = "2.1.8";
   var pkg = {
   	version: version$1};
 
