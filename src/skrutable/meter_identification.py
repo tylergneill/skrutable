@@ -2386,6 +2386,7 @@ class MeterIdentifier(object):
 		self.Scanner = None
 		self.VerseTester = None
 		self.Verses_found = []  # list of Verse objects which passed VerseTester
+		self._line_scan_cache = {}  # pāda line -> (weights, morae, gaṇas); see _scan_candidate()
 
 	def wiggle_iterator(self, start_pos, part_len, resplit_option):
 		"""
@@ -2420,6 +2421,30 @@ class MeterIdentifier(object):
 				+ sss.join(syllable_list[bc_pAda_br:cd_pAda_br]) + '\n'
 				+ sss.join(syllable_list[cd_pAda_br:])
 				)
+
+	def _scan_candidate(self, S, temp_V):
+		"""
+		Fills in syllable_weights, morae_per_line and gaRa_abbreviations
+		for a resplit candidate whose text_syllabified is already set.
+
+		Neighbouring candidates share most of their pāda lines, and weights,
+		morae and gaṇas depend only on the line, so each distinct line is
+		scanned once per verse. The cache (self._line_scan_cache) is reset
+		at the start of identify_meter().
+		"""
+		cache = self._line_scan_cache
+		results = []
+		for line in temp_V.text_syllabified.split('\n'):
+			r = cache.get(line)
+			if r is None:
+				weights = timed('scan_weights')(S.scan_syllable_weights)(line)
+				morae = timed('scan_morae_gana')(S.count_morae)(weights)[0]
+				gaRas = timed('scan_morae_gana')(S.gaRa_abbreviate)(weights)
+				r = cache[line] = (weights, morae, gaRas)
+			results.append(r)
+		temp_V.syllable_weights = '\n'.join(r[0] for r in results)
+		temp_V.morae_per_line = [r[1] for r in results]
+		temp_V.gaRa_abbreviations = '\n'.join(r[2] for r in results)
 
 	def wiggle_identify(	self, Vrs, syllable_list,
 							VrsTster,
@@ -2461,13 +2486,7 @@ class MeterIdentifier(object):
 						if _DEBUG_TIMING:
 							_section_totals['wiggle_count'] = _section_totals.get('wiggle_count', 0) + 1
 
-						temp_V.syllable_weights = timed('scan_weights')(S.scan_syllable_weights)(
-							temp_V.text_syllabified)
-						temp_V.morae_per_line = timed('scan_morae_gana')(S.count_morae)(
-							temp_V.syllable_weights)
-						temp_V.gaRa_abbreviations = timed('scan_morae_gana')(
-							lambda: '\n'.join([ S.gaRa_abbreviate(line) for line in temp_V.syllable_weights.split('\n') ])
-						)()
+						self._scan_candidate(S, temp_V)
 
 						success = VrsTster.attempt_identification(temp_V)
 
@@ -2543,13 +2562,7 @@ class MeterIdentifier(object):
 					temp_V.text_syllabified = new_text_syllabified
 					if _DEBUG_TIMING:
 						_section_totals['wiggle_count'] = _section_totals.get('wiggle_count', 0) + 1
-					temp_V.syllable_weights = timed('scan_weights')(S.scan_syllable_weights)(
-						temp_V.text_syllabified)
-					temp_V.morae_per_line = timed('scan_morae_gana')(S.count_morae)(
-						temp_V.syllable_weights)
-					temp_V.gaRa_abbreviations = timed('scan_morae_gana')(
-						lambda: '\n'.join([S.gaRa_abbreviate(line) for line in temp_V.syllable_weights.split('\n')])
-					)()
+					self._scan_candidate(S, temp_V)
 					success = attempt_func(temp_V)
 					if success:
 						Verses_found.append(temp_V)
@@ -2666,6 +2679,7 @@ class MeterIdentifier(object):
 		"""
 
 		self.Scanner = S = Sc()
+		self._line_scan_cache = {}
 
 		if _DEBUG_TIMING:
 			_pre = {k: _section_totals.get(k, 0.0) for k in _TIMING_KEYS}
