@@ -17,6 +17,11 @@ const additional_pAda_separators = config.additional_pAda_separators; // e.g. ["
 // has turned the separators into newlines.
 const PADA_SEPARATOR_CHARS = new Set(additional_pAda_separators.join(''));
 
+// Stands in for Python's IndexError, so that code ported from Python can
+// throw and catch it where Python does (e.g. a resplit candidate whose
+// lookups run off the end of a list is skipped rather than identified).
+export class IndexError extends Error {}
+
 export class Verse {
   /**
    * User-facing patient-style object, basically a bundle of attributes.
@@ -39,8 +44,59 @@ export class Verse {
     this.syllableWeights = null;   // string, may contain newlines
     this.moraePerLine = null;      // list of integers
     this.gaRaAbbreviations = null; // string, may contain newlines
+    this.mAtragaNaAbbreviations = null; // string, may contain newlines; set for jāti meters
     this.meterLabel = null;        // string
     this.identificationScore = 0;  // int
+    this.diagnostic = null;        // Diagnostic or object of Diagnostics, set by meter_identification
+    this.alternatives = [];        // list of { meterLabel, diagnostic } for atha-vā ties
+  }
+
+  getWordInitialSyllables() {
+    /**
+     * Returns a list of absolute syllable indices (0-based, across the whole verse)
+     * that are word-initial.
+     *
+     * Walks through words in textSLP and consumes syllables from textSyllabified,
+     * accumulating a character buffer until it matches the current word. If the buffer
+     * exactly equals the word, the next word starts a fresh syllable and is word-initial.
+     * If the buffer overshoots, the excess characters are leftover — the next word's
+     * first syllable is already partially claimed, so it is not word-initial.
+     */
+    const words = this.textSLP.split(/[ \n]/);
+    const syllables = this.textSyllabified.split(/\s+/).filter(s => s !== '');
+
+    const wordInitialSyllableNumbers = [];
+    let sylIdx = 0;
+    let currWordBuffer = '';
+    let leftover = '';
+
+    for (const word of words) {
+      if (leftover === '') {
+        wordInitialSyllableNumbers.push(sylIdx);
+      } else {
+        currWordBuffer += leftover;
+        leftover = '';
+      }
+
+      while (currWordBuffer.length < word.length) {
+        // Python raises IndexError here when the syllables run out
+        if (sylIdx >= syllables.length) throw new IndexError('syllable index out of range');
+        currWordBuffer += syllables[sylIdx];
+        sylIdx += 1;
+        if (sylIdx === syllables.length) break;
+
+        if (currWordBuffer.length === word.length) {
+          currWordBuffer = '';
+          break;
+        } else if (currWordBuffer.length > word.length) {
+          leftover = currWordBuffer.slice(word.length);
+          currWordBuffer = '';
+          break;
+        }
+      }
+    }
+
+    return wordInitialSyllableNumbers;
   }
 
   summarize(
@@ -79,8 +135,12 @@ export class Verse {
           line += ` ${`{m: ${this.moraePerLine[i]}}`.padStart(10)}`;
         }
         if (showGaRas) {
-          const gaRaLine = this.gaRaAbbreviations.split('\n')[i];
-          line += ` ${`[${weights.length}: ${gaRaLine}]`.padStart(11)}`;
+          if (this.mAtragaNaAbbreviations) {
+            line += ` [${this.mAtragaNaAbbreviations.split('\n')[i]}]`;
+          } else {
+            const gaRaLine = this.gaRaAbbreviations.split('\n')[i];
+            line += ` ${`[${weights.length}: ${gaRaLine}]`.padStart(11)}`;
+          }
         }
         if (showWeights || showMorae || showGaRas) {
           line += '\n';
@@ -294,11 +354,12 @@ export class Scanner {
           [...SLP_long_vowels, 'M', 'H'].includes(syllable[syllable.length - 1])
           ||
           // heavy by position:
-          // consonant closes syllable or is second letter of next syllable
+          // consonant closes syllable or next syllable begins with a cluster
           SLP_consonants_for_scansion.includes(syllable[syllable.length - 1])
           ||
           (n <= syllables.length - 2 &&
            syllables[n + 1].length > 1 &&
+           SLP_consonants_for_scansion.includes(syllables[n + 1][0]) &&
            SLP_consonants_for_scansion.includes(syllables[n + 1][1]))
         ) {
           lineWeights += 'g';

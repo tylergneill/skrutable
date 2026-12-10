@@ -44,9 +44,11 @@ src/index.js (Skrutable facade)
   │     ├── meter_patterns.js    — gaṇa weight table
   │     ├── phonemes.js
   │     └── config.js
-  └── meter_identification.js (MeterIdentifier + VerseTester)
+  └── meter_identification.js (MeterIdentifier + VerseTester + Diagnostic)
         ├── scansion.js
+        ├── transliteration.js   — SLP → IAST for kramasaṃyoga labels
         ├── meter_patterns.js    — all meter definitions
+        ├── phonemes.js
         └── config.js
 ```
 
@@ -54,7 +56,7 @@ src/index.js (Skrutable facade)
 
 - **Agent/patient split**: "agent" classes (Transliterator, Scanner, MeterIdentifier, VerseTester) hold methods; "patient" `Verse` is a plain property bundle populated by those methods and returned to the caller.
 - **SLP as internal pivot**: all processing converts input to SLP1 first, then operates in SLP before converting output back to the requested scheme.
-- **Shared definitions**: the data both libraries use (scheme maps, phonemes, virāma avoidance, meter patterns, config, scheme vectors and impossible bigrams) lives in JSON files in `../src/skrutable/definitions/`, which Python reads too. `scheme_maps.js`, `phonemes.js`, `virAma_avoidance.js`, `meter_patterns.js`, `config.js` and `scheme_detection.js` import those files and only reshape them for the JS code. Change data there, not in the JS modules. `meter_patterns.js` and `config.js` still derive a few older JS-only shapes and settings, marked as such, which go once the JS catches up with Python.
+- **Shared definitions**: the data both libraries use (scheme maps, phonemes, virāma avoidance, meter patterns, config, scheme vectors and impossible bigrams) lives in JSON files in `../src/skrutable/definitions/`, which Python reads too. `scheme_maps.js`, `phonemes.js`, `virAma_avoidance.js`, `meter_patterns.js`, `config.js` and `scheme_detection.js` import those files and only reshape them for the JS code. Change data there, not in the JS modules.
 
 ### Supported transliteration schemes
 
@@ -72,4 +74,4 @@ IAST, SLP1 (`SLP`), DEV (Devanagari), HK (Harvard-Kyoto), ITRANS, Velthuis, Beng
 
 Tests run with Jest + Babel (configured in `babel.config.json` for ES module interop and JSON import attributes) and import directly from `src/` modules, not from the built bundle. The npm package ships only the bundles in `dist/`, since `src/` reads files outside `js/`.
 
-Almost all tests are the shared cases in `../tests/shared_cases/`, run by `tests/shared_cases.test.js`. They hold the Python library's output (Python leads), and cases this port doesn't match yet fail until the port catches up. New tests go there, so both libraries run them. A JS-only test should be rare; if one is ever needed, put it in its own file under `tests/`.
+Almost all tests are the shared cases in `../tests/shared_cases/`, run by `tests/shared_cases.test.js`. They hold the Python library's output (Python leads), and a case the port doesn't match fails. New tests go there, so both libraries run them. A JS-only test should be rare; if one is ever needed, put it in its own file under `tests/`.
