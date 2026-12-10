@@ -1073,8 +1073,6 @@ export class VerseTester {
     const score = meter_scores['ardhasamavṛtta, imperfect'] - (best_total_dist - 1);
     if (score <= 0) return;
 
-    // Python copies self.Verses_found[0] here, which a VerseTester doesn't
-    // have, so Python raises AttributeError on this path (single_pAda only).
     const ardha_Vrs = copyVerse(Vrs);
     ardha_Vrs.textSyllabified = best.tsyl;
     ardha_Vrs.textSLP = best.tslp;

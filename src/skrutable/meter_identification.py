@@ -1019,7 +1019,7 @@ class VerseTester(object):
 		if score <= 0:
 			return
 
-		ardha_Vrs = copy(self.Verses_found[0]) if self.Verses_found else copy(Vrs)
+		ardha_Vrs = copy(Vrs)
 		ardha_Vrs.text_syllabified = best_stash_tsyl
 		ardha_Vrs.text_SLP = best_stash_tslp
 		ardha_Vrs.syllable_weights = '\n'.join(best_stash_wbp)
