@@ -12,6 +12,7 @@ import { Transliterator } from '../src/transliteration.js';
 import { SchemeDetector } from '../src/scheme_detection.js';
 import { Scanner } from '../src/scansion.js';
 import { MeterIdentifier } from '../src/meter_identification.js';
+import { Splitter } from '../src/splitting.js';
 
 const CASES_DIR = path.resolve(__dirname, '../../tests/shared_cases');
 const CASE_FILES = [
@@ -19,6 +20,7 @@ const CASE_FILES = [
   'scheme_detection.json',
   'scansion.json',
   'meter_identification.json',
+  'split.json',
 ];
 
 // Each kind's JS method takes positional parameters; these lists give the
@@ -30,6 +32,8 @@ const PARAMS = {
   detect_scheme: [],
   scan: ['from_scheme'],
   identify_meter: ['resplit_option', 'resplit_keep_midpoint', 'from_scheme'],
+  split: ['from_scheme', 'to_scheme', 'splitter_model', 'preserve_compound_hyphens',
+          'preserve_punctuation', 'preserve_dandas'],
 };
 
 // Python attribute name -> JS property name: text_SLP -> textSLP,
@@ -54,6 +58,7 @@ function positional(kind, args) {
 }
 
 // Run one case and return its output in the same JSON form as "expected".
+// Split cases return a Promise, which the test awaits.
 function runCase(kind, testCase) {
   const args = positional(kind, testCase.args || {});
   const text = testCase.input;
@@ -72,6 +77,12 @@ function runCase(kind, testCase) {
     for (const field of Object.keys(testCase.expected)) out[field] = V[camel(field)];
     return out;
   }
+  if (kind === 'split') {
+    // The case gives the splitter model's reply, so no network call is made.
+    const Spl = new Splitter();
+    Spl._getDharmamitraSplit = async () => [...testCase.splitter_output];
+    return Spl.split(text, ...args);
+  }
   throw new Error(`unknown case kind: ${kind}`);
 }
 
@@ -83,8 +94,8 @@ describe('Shared test cases', () => {
   for (const data of caseFiles) {
     describe(data.kind, () => {
       for (const c of data.cases) {
-        test(c.id, () => {
-          expect(runCase(data.kind, c)).toEqual(c.expected);
+        test(c.id, async () => {
+          expect(await runCase(data.kind, c)).toEqual(c.expected);
         });
       }
     });

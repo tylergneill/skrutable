@@ -9,6 +9,7 @@ library (`src/skrutable/`) and the JavaScript library (`js/`).
 | `scheme_detection.json` | `SchemeDetector.detect_scheme()` | detected scheme and `confidence` |
 | `scansion.json` | `Scanner.scan()` | the Verse fields listed in `expected` |
 | `meter_identification.json` | `MeterIdentifier.identify_meter()` | `meter_label`, `identification_score`, `text_syllabified` |
+| `split.json` | `Splitter.split()` | output text; `splitter_output` stands in for the splitter model's reply, so no network call is made |
 
 A case:
 
