@@ -467,6 +467,18 @@
     "identification_score": 8,
     "text_syllabified": "ta ta stu nI lo vi ja yI ma hA ba laH\npra Sa sya mA naH sva kf te na ka rma RA\nsa me tya rA me Ra sa la kzma Re nap\nra hf zwa rU pa stu ba BU va yU Ta paH"
    }
+  },
+  {
+   "id": "identify_meter/test_single_pAda_imperfect_ardhasamavftta/1",
+   "input": "mama dayitatamā hṛtā vanād; rajanicareṇa vimathya yena sā / kathaya mama ripuṃ tam adya vai; pravagapate yamasaṃnidhiṃ nayāmi",
+   "args": {
+    "resplit_option": "single_pAda"
+   },
+   "expected": {
+    "meter_label": "aparavaktra = [11: nnrlg] 1,3 + [12: njjr] 2,4 (asamīcīnā, pāda 4: adhikākṣarā)",
+    "identification_score": 7,
+    "text_syllabified": "ma ma da yi ta ta mA hf tA va nAd \nra ja ni ca re Ra vi ma Tya ye na sA \nka Ta ya ma ma ri puM ta ma dya vE \npra va ga pa te ya ma saM ni DiM na yA mi "
+   }
   }
  ]
 }

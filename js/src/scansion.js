@@ -13,6 +13,14 @@ import { config } from './config.js';
 // Load config variables
 const scansion_syllable_separator = config.scansion_syllable_separator; // e.g. " "
 const additional_pAda_separators = config.additional_pAda_separators; // e.g. ["\t", ";"]
+// Every character of every pāda separator; cleanInput() keeps these until it
+// has turned the separators into newlines.
+const PADA_SEPARATOR_CHARS = new Set(additional_pAda_separators.join(''));
+
+// Stands in for Python's IndexError, so that code ported from Python can
+// throw and catch it where Python does (e.g. a resplit candidate whose
+// lookups run off the end of a list is skipped rather than identified).
+export class IndexError extends Error {}
 
 export class Verse {
   /**
@@ -36,8 +44,59 @@ export class Verse {
     this.syllableWeights = null;   // string, may contain newlines
     this.moraePerLine = null;      // list of integers
     this.gaRaAbbreviations = null; // string, may contain newlines
+    this.mAtragaNaAbbreviations = null; // string, may contain newlines; set for jāti meters
     this.meterLabel = null;        // string
     this.identificationScore = 0;  // int
+    this.diagnostic = null;        // Diagnostic or object of Diagnostics, set by meter_identification
+    this.alternatives = [];        // list of { meterLabel, diagnostic } for atha-vā ties
+  }
+
+  getWordInitialSyllables() {
+    /**
+     * Returns a list of absolute syllable indices (0-based, across the whole verse)
+     * that are word-initial.
+     *
+     * Walks through words in textSLP and consumes syllables from textSyllabified,
+     * accumulating a character buffer until it matches the current word. If the buffer
+     * exactly equals the word, the next word starts a fresh syllable and is word-initial.
+     * If the buffer overshoots, the excess characters are leftover — the next word's
+     * first syllable is already partially claimed, so it is not word-initial.
+     */
+    const words = this.textSLP.split(/[ \n]/);
+    const syllables = this.textSyllabified.split(/\s+/).filter(s => s !== '');
+
+    const wordInitialSyllableNumbers = [];
+    let sylIdx = 0;
+    let currWordBuffer = '';
+    let leftover = '';
+
+    for (const word of words) {
+      if (leftover === '') {
+        wordInitialSyllableNumbers.push(sylIdx);
+      } else {
+        currWordBuffer += leftover;
+        leftover = '';
+      }
+
+      while (currWordBuffer.length < word.length) {
+        // Python raises IndexError here when the syllables run out
+        if (sylIdx >= syllables.length) throw new IndexError('syllable index out of range');
+        currWordBuffer += syllables[sylIdx];
+        sylIdx += 1;
+        if (sylIdx === syllables.length) break;
+
+        if (currWordBuffer.length === word.length) {
+          currWordBuffer = '';
+          break;
+        } else if (currWordBuffer.length > word.length) {
+          leftover = currWordBuffer.slice(word.length);
+          currWordBuffer = '';
+          break;
+        }
+      }
+    }
+
+    return wordInitialSyllableNumbers;
   }
 
   summarize(
@@ -76,8 +135,12 @@ export class Verse {
           line += ` ${`{m: ${this.moraePerLine[i]}}`.padStart(10)}`;
         }
         if (showGaRas) {
-          const gaRaLine = this.gaRaAbbreviations.split('\n')[i];
-          line += ` ${`[${weights.length}: ${gaRaLine}]`.padStart(11)}`;
+          if (this.mAtragaNaAbbreviations) {
+            line += ` [${this.mAtragaNaAbbreviations.split('\n')[i]}]`;
+          } else {
+            const gaRaLine = this.gaRaAbbreviations.split('\n')[i];
+            line += ` ${`[${weights.length}: ${gaRaLine}]`.padStart(11)}`;
+          }
         }
         if (showWeights || showMorae || showGaRas) {
           line += '\n';
@@ -143,6 +206,10 @@ export class Verse {
   }
 }
 
+// Sets for scanSyllableWeights, which runs once per resplit candidate.
+const HEAVY_FINALS = new Set([...SLP_long_vowels, 'M', 'H']); // heavy by nature
+const CONSONANTS_FOR_SCANSION = new Set(SLP_consonants_for_scansion);
+
 export class Scanner {
   /**
    * User-facing agent-style object, basically a bundle of methods.
@@ -167,33 +234,33 @@ export class Scanner {
      * Accepts raw text string,
      * filters out characters not relevant to scansion,
      * with exception of whitespace (space, tab, newline).
-     * 
+     *
      * Returns result as string.
      */
 
-    // manage additional newlines
-    for (const chr of additional_pAda_separators) {
-      cntnts = cntnts.split(chr).join('\n');
-    }
-    
-    // also dedupe, also allowing for carriage returns introduced in HTML form input
-    cntnts = cntnts.replace(/(\n\r?){2,}/g, '\n');
-    
-    // also remove buffer-initial and -final newlines
-    cntnts = cntnts.replace(/(^\s*)|(\s*$)/g, '').trim();
-
-    // filter out disallowed characters (skip filtering for unrecognized schemes)
+    // filter out disallowed characters (numbers, irrelevant punctuation, etc.)
+    // pāda separator chars are preserved so they can be converted to \n below
     const schemeChars = character_set[schemeIn];
-    if (!schemeChars) return cntnts;
-    const allowedChars = new Set(schemeChars);
-    let result = '';
-    for (const c of cntnts) {
-      if (allowedChars.has(c)) {
-        result += c;
+    if (schemeChars) {
+      const allowed = new Set([...schemeChars, ...PADA_SEPARATOR_CHARS]);
+      let kept = '';
+      for (const c of cntnts) {
+        if (allowed.has(c)) kept += c;
       }
+      cntnts = kept;
     }
 
-    return result;
+    // replace all pāda separator strings with newline
+    for (const sep of additional_pAda_separators) {
+      cntnts = cntnts.split(sep).join('\n');
+    }
+
+    // strip horizontal whitespace around newlines, dedupe, strip leading/trailing
+    cntnts = cntnts.replace(/[ \t]*\n[ \t]*/g, '\n');
+    cntnts = cntnts.replace(/\n+/g, '\n');
+    cntnts = cntnts.trim();
+
+    return cntnts;
   }
 
   syllabifyText(txtSLP) {
@@ -285,18 +352,20 @@ export class Scanner {
 
       for (let n = 0; n < syllables.length; n++) {
         const syllable = syllables[n];
+        const final = syllable[syllable.length - 1];
+        const next = syllables[n + 1];
 
         if (
           // heavy by nature
-          [...SLP_long_vowels, 'M', 'H'].includes(syllable[syllable.length - 1])
+          HEAVY_FINALS.has(final)
           ||
           // heavy by position:
-          // consonant closes syllable or is second letter of next syllable
-          SLP_consonants_for_scansion.includes(syllable[syllable.length - 1])
+          // consonant closes syllable or next syllable begins with a cluster
+          CONSONANTS_FOR_SCANSION.has(final)
           ||
-          (n <= syllables.length - 2 &&
-           syllables[n + 1].length > 1 &&
-           SLP_consonants_for_scansion.includes(syllables[n + 1][1]))
+          (next !== undefined && next.length > 1 &&
+           CONSONANTS_FOR_SCANSION.has(next[0]) &&
+           CONSONANTS_FOR_SCANSION.has(next[1]))
         ) {
           lineWeights += 'g';
         } else {
@@ -394,7 +463,8 @@ export class Scanner {
     T.schemeOut = 'SLP';
 
     V.textCleaned = this.cleanInput(V.textRaw, V.originalScheme);
-    V.textSLP = T.transliterate(V.textCleaned);
+    // anunāsika flattened to anusvāra for scansion (A~l → AMl keeps syllable count)
+    V.textSLP = T.transliterate(V.textCleaned, null, null, undefined, undefined, false);
     V.textSyllabified = this.syllabifyText(V.textSLP);
     V.syllableWeights = this.scanSyllableWeights(V.textSyllabified);
     V.moraePerLine = this.countMorae(V.syllableWeights);
