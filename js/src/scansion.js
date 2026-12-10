@@ -13,6 +13,9 @@ import { config } from './config.js';
 // Load config variables
 const scansion_syllable_separator = config.scansion_syllable_separator; // e.g. " "
 const additional_pAda_separators = config.additional_pAda_separators; // e.g. ["\t", ";"]
+// Every character of every pāda separator; cleanInput() keeps these until it
+// has turned the separators into newlines.
+const PADA_SEPARATOR_CHARS = new Set(additional_pAda_separators.join(''));
 
 export class Verse {
   /**
@@ -167,33 +170,33 @@ export class Scanner {
      * Accepts raw text string,
      * filters out characters not relevant to scansion,
      * with exception of whitespace (space, tab, newline).
-     * 
+     *
      * Returns result as string.
      */
 
-    // manage additional newlines
-    for (const chr of additional_pAda_separators) {
-      cntnts = cntnts.split(chr).join('\n');
-    }
-    
-    // also dedupe, also allowing for carriage returns introduced in HTML form input
-    cntnts = cntnts.replace(/(\n\r?){2,}/g, '\n');
-    
-    // also remove buffer-initial and -final newlines
-    cntnts = cntnts.replace(/(^\s*)|(\s*$)/g, '').trim();
-
-    // filter out disallowed characters (skip filtering for unrecognized schemes)
+    // filter out disallowed characters (numbers, irrelevant punctuation, etc.)
+    // pāda separator chars are preserved so they can be converted to \n below
     const schemeChars = character_set[schemeIn];
-    if (!schemeChars) return cntnts;
-    const allowedChars = new Set(schemeChars);
-    let result = '';
-    for (const c of cntnts) {
-      if (allowedChars.has(c)) {
-        result += c;
+    if (schemeChars) {
+      const allowed = new Set([...schemeChars, ...PADA_SEPARATOR_CHARS]);
+      let kept = '';
+      for (const c of cntnts) {
+        if (allowed.has(c)) kept += c;
       }
+      cntnts = kept;
     }
 
-    return result;
+    // replace all pāda separator strings with newline
+    for (const sep of additional_pAda_separators) {
+      cntnts = cntnts.split(sep).join('\n');
+    }
+
+    // strip horizontal whitespace around newlines, dedupe, strip leading/trailing
+    cntnts = cntnts.replace(/[ \t]*\n[ \t]*/g, '\n');
+    cntnts = cntnts.replace(/\n+/g, '\n');
+    cntnts = cntnts.trim();
+
+    return cntnts;
   }
 
   syllabifyText(txtSLP) {
@@ -394,7 +397,8 @@ export class Scanner {
     T.schemeOut = 'SLP';
 
     V.textCleaned = this.cleanInput(V.textRaw, V.originalScheme);
-    V.textSLP = T.transliterate(V.textCleaned);
+    // anunāsika flattened to anusvāra for scansion (A~l → AMl keeps syllable count)
+    V.textSLP = T.transliterate(V.textCleaned, null, null, undefined, undefined, false);
     V.textSyllabified = this.syllabifyText(V.textSLP);
     V.syllableWeights = this.scanSyllableWeights(V.textSyllabified);
     V.moraePerLine = this.countMorae(V.syllableWeights);

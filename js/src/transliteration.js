@@ -31,6 +31,15 @@ addClass(vowels_that_preempt_virAma, PREEMPTS_VIRAMA);
 addClass(SLP_vowels_with_mAtrAs, HAS_MATRA);
 const INDIC_SCHEMES = new Set(indic_schemes);
 
+// Nasalized semivowel (y, l, v), e.g. the first l of devān + loke.
+// Phonetically the nasalization belongs to the semivowel (strict SLP devAl~loke),
+// but IAST, ISO 15919, and Indic scripts all write the sign on the preceding vowel
+// (devām̐lloke, देवाँल्लोके). skrutable follows that practice, also internally:
+// its SLP ~ means "candrabindu as written", so the parked form is devA~lloke.
+// Any sign found on the semivowel itself (l~, l̃, lm̐, ल्ँ, also anusvāra lṃ, ल्ं)
+// is therefore moved to before the semivowel.
+const NASAL_SIGN_ON_SEMIVOWEL = /([ylv])[~M]/g;
+
 // Scheme maps compiled on first use (see map_compiler.js), keyed like by_name.
 const compiledMaps = new Map();
 function getCompiledMap(mapKey) {
@@ -194,15 +203,28 @@ export class Transliterator {
     /**
      * Internal method.
      *
-     * Normalizes SLP ~ (anunāsika) to M (anusvāra) when required:
-     * - Always for HK, VH, WX, IASTREDUCED (no anunāsika representation)
-     * - For IAST, ITRANS, SLP, DEV, BENGALI, GUJARATI when preserveAnunasika is false
+     * Normalizes SLP ~ (anunāsika) to M (anusvāra)
+     * when preserveAnunasika is false, and always for IASTREDUCED.
+     * Schemes without an anunāsika representation (HK, VH, WX)
+     * otherwise just pass SLP ~ through.
+     *
+     * The sign is always already on the vowel by this point
+     * (see NASAL_SIGN_ON_SEMIVOWEL), so this is a plain substitution (A~ → AM).
      */
-    const alwaysNormalize = ['HK', 'VH', 'WX', 'IASTREDUCED'];
-    const conditionallyNormalize = ['IAST', 'ITRANS', 'SLP', 'DEV', 'BENGALI', 'GUJARATI'];
-    if (alwaysNormalize.includes(toScheme) || (conditionallyNormalize.includes(toScheme) && !preserveAnunasika)) {
+    if (toScheme === 'IASTREDUCED' || !preserveAnunasika) {
       this.contents = this.contents.split('~').join('M');
     }
+  }
+
+  normalizeDandas(toScheme, preserveDandas) {
+    /**
+     * Internal method.
+     *
+     * Converts Unicode dandas (। U+0964, ॥ U+0965) to | and ||
+     * for non-Indic (roman) output schemes, unless preserveDandas is true.
+     */
+    if (INDIC_SCHEMES.has(toScheme) || preserveDandas) return;
+    this.contents = this.contents.split('\u0965').join('||').split('\u0964').join('|');
   }
 
   transliterate(
@@ -211,7 +233,8 @@ export class Transliterator {
     toScheme = null,
     avoidViramaIndicScripts = AVOID_VIRAMA_INDIC_SCRIPTS_DEFAULT,
     avoidViramaNonIndicScripts = AVOID_VIRAMA_NON_INDIC_SCRIPTS_DEFAULT,
-    preserveAnunasika = false
+    preserveAnunasika = true,
+    preserveDandas = false
   ) {
     /**
      * User-facing method.
@@ -224,7 +247,23 @@ export class Transliterator {
      * 
      * Executes transliteration via SLP,
      * including linear preprocessing in case of DEV.
-     * 
+     *
+     * Anunāsika (candrabindu): preserved by default,
+     * or flattened to anusvāra if preserveAnunasika is false.
+     * IAST output uses m̐, which is two codepoints:
+     * m (U+006D) + combining candrabindu (U+0310).
+     * IAST input also accepts any letter + tilde (ã, l̃),
+     * combining (U+0303) or precomposed.
+     * The sign is always written after the vowel, as in practice:
+     * devān + loke is devām̐lloke / देवाँल्लोके (SLP devA~lloke),
+     * and a sign given on the semivowel itself
+     * (devāl̃loke, devālm̐loke, strict SLP devAl~loke) is moved there.
+     *
+     * Dandas: for non-Indic (roman) output, Unicode । and ॥
+     * are converted to | and || by default,
+     * or left as is if preserveDandas is true.
+     * Indic-script output always keeps them as is.
+     *
      * Result returned via updated this.contents
      * and also directly as string.
      */
@@ -251,8 +290,10 @@ export class Transliterator {
     // transliterate first to hub scheme SLP
     this.linearPreprocessing(this.schemeIn, 'SLP');
     this.mapReplace(this.schemeIn, 'SLP');
+    // park any nasal sign written on a semivowel onto the preceding vowel (Al~l → A~ll)
+    this.contents = this.contents.replace(NASAL_SIGN_ON_SEMIVOWEL, '~$1');
 
-    // normalize anunāsika (~) to anusvāra (M) when target scheme cannot represent it
+    // normalize anunāsika (~) to anusvāra (M) unless preserving
     this.normalizeAnunasika(this.schemeOut, preserveAnunasika);
 
     // avoid undesirable virāmas specified in virAma_avoidance.js
@@ -266,6 +307,9 @@ export class Transliterator {
     // then transliterate to desired scheme
     this.linearPreprocessing('SLP', this.schemeOut);
     this.mapReplace('SLP', this.schemeOut);
+
+    // convert Unicode dandas to ASCII pipes for roman output unless preserving
+    this.normalizeDandas(this.schemeOut, preserveDandas);
 
     return this.contents;
   }

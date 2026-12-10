@@ -4,9 +4,7 @@ import shared from '../../src/skrutable/definitions/config.json' with { type: 'j
 
 // --- Older JS settings, which go once the JS catches up with Python (step 4).
 // --- The scores are for names that meter_identification.js still uses and
-// --- Python has replaced. The separators keep the JS's old spaces around
-// --- / | ।: with Python's, one shared viṣamavṛtta case fails in the JS,
-// --- because its verse gets resplit into even pādas.
+// --- Python has replaced.
 const jsOnlyMeterScores = {
   "anuṣṭup, full, both halves perfect": 9,
   "anuṣṭup, full, one half perfect, one imperfect": 7,
@@ -22,7 +20,6 @@ const jsOnlyMeterScores = {
 export const config = {
   ...shared,
   "disable_non_trizwuB_upajAti": true, // Python: allow_only_trizwuB_and_jagatI_upajAti
-  "additional_pAda_separators": ["\t", ";", ",", " / ", " | ", " । "],
   "meter_scores": { ...jsOnlyMeterScores, ...shared.meter_scores },
 };
 

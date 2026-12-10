@@ -25,7 +25,8 @@ const CASE_FILES = [
 // Python keyword name for each position after the input text.
 const PARAMS = {
   transliterate: ['from_scheme', 'to_scheme', 'avoid_virama_indic_scripts',
-                  'avoid_virama_non_indic_scripts', 'preserve_anunasika'],
+                  'avoid_virama_non_indic_scripts', 'preserve_anunasika',
+                  'preserve_dandas'],
   detect_scheme: [],
   scan: ['from_scheme'],
   identify_meter: ['resplit_option', 'resplit_keep_midpoint', 'from_scheme'],
