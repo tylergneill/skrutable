@@ -22,6 +22,14 @@ AVOID_VIRAMA_NON_INDIC_SCRIPTS_DEFAULT = config["avoid_virama_non_indic_scripts"
 # is therefore moved to before the semivowel.
 _re_nasal_sign_on_semivowel = re.compile(r'([ylv])[~M]')
 
+# Set versions of the phoneme lists, for constant-time membership tests in
+# linear_preprocessing(); "x in some_list" walks a list of ~120 characters
+# for every character of the text.
+_CONSONANTS_SLP_AND_INDIC = frozenset(phonemes.SLP_and_indic_consonants)
+_CONSONANTS_SLP = frozenset(phonemes.SLP_consonants)
+_PREEMPT_VIRAMA = frozenset(phonemes.vowels_that_preempt_virAma)
+_VOWELS_WITH_MATRAS = frozenset(phonemes.SLP_vowels_with_mAtrAs)
+
 
 class Transliterator():
 	"""
@@ -100,13 +108,18 @@ class Transliterator():
 			char_to_add = phonemes.virAmas[to_scheme]
 		else: return
 
-		content_in = self.contents
+		# None when going Indic -> SLP; a vowel needing a mātrā is then dropped,
+		# as before (the old code caught the resulting KeyError).
+		mAtrAs = phonemes.vowel_mAtrA_lookup.get(to_scheme)
 
-		content_out = '' # buffer to build as hybrid mix
+		content_in = self.contents
+		pieces = [] # output pieces, joined once at the end (cheaper than +=)
+		append = pieces.append
+		prev_is_consonant = False
 		prev_char = ''
 		for curr_char in content_in:
 
-			if prev_char in phonemes.SLP_and_indic_consonants:
+			if prev_is_consonant:
 				# only need special action after consonants
 
 				if curr_char == char_to_ignore:
@@ -114,37 +127,37 @@ class Transliterator():
 					# from SLP: 'a'
 					pass
 
-				elif curr_char not in phonemes.vowels_that_preempt_virAma:
+				elif curr_char not in _PREEMPT_VIRAMA:
 					# from Indic: not vowel mātrā, therefore need 'a'
 					# from SLP: not vowel, therefore need virāma
 					# could also be other things (e.g. vowel, whitesp., punct.)
-					content_out += char_to_add + curr_char
+					append(char_to_add)
+					append(curr_char)
 
-				elif curr_char in phonemes.SLP_vowels_with_mAtrAs:
+				elif curr_char in _VOWELS_WITH_MATRAS:
 					# from SLP: any vowel except 'a', therefore need mātrā
-					try: # being careful of stray characters
-						content_out += phonemes.vowel_mAtrA_lookup[to_scheme][curr_char]
-					except KeyError: pass
+					if mAtrAs is not None: # being careful of stray characters
+						append(mAtrAs[curr_char])
 
-				elif curr_char in phonemes.vowels_that_preempt_virAma:
+				else:
 					# from Indic: vowel mātrā (only possibility left)
-					content_out += curr_char
+					append(curr_char)
 
 			else:
 				# whenever preceding is non-consonant (e.g. vowel, whitesp., punct.)
-				content_out += curr_char
+				append(curr_char)
 
 			prev_char = curr_char
+			prev_is_consonant = curr_char in _CONSONANTS_SLP_AND_INDIC
 
-		if from_scheme == 'SLP' and prev_char in phonemes.SLP_consonants:
+		if from_scheme == 'SLP' and prev_char in _CONSONANTS_SLP:
 			# found line-final SLP consonant when transliterating to Indic script, therefore final virāma needed
-			content_out += phonemes.virAmas[to_scheme]
-		elif from_scheme in scheme_maps.indic_schemes and prev_char in phonemes.SLP_and_indic_consonants:
+			append(phonemes.virAmas[to_scheme])
+		elif from_scheme in scheme_maps.indic_schemes and prev_is_consonant:
 			# found line-final Indic consonant when transliterating to SLP, therefore final 'a' needed
-			content_out += 'a'
+			append('a')
 
-		self.contents = content_out # hybrid
-
+		self.contents = ''.join(pieces) # hybrid
 
 	def normalize_anunasika(self, to_scheme, preserve_anunasika):
 		"""

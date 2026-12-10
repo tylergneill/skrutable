@@ -1,6 +1,6 @@
 {
   "name": "skrutable-js",
-  "version": "2.1.8",
+  "version": "2.1.9",
   "description": "JavaScript toolkit for Sanskrit text transliteration, scansion, meter identification, and word splitting",
   "main": "dist/skrutable.esm.js",
   "type": "module",

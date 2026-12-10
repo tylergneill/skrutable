@@ -15978,13 +15978,181 @@
 
   const replacements = definitions.steps.flatMap(step => step.patterns.map(fill));
 
+  // Compiled once, at load time, rather than on every call.
+  const compiledReplacements = replacements.map(pattern => new RegExp(pattern, 'g'));
+
   // Applies every rule in order to SLP text.
   function avoidVirama(text) {
     let result = text;
-    for (const pattern of replacements) {
-      result = result.replace(new RegExp(pattern, 'g'), '$1$2');
+    for (const regex of compiledReplacements) {
+      result = result.replace(regex, '$1$2');
     }
     return result;
+  }
+
+  // Compiles skrutable's ordered replacement lists (scheme_maps.js) into fast
+  // single-pass replacers, without changing what they produce.
+  //
+  // Background
+  // ----------
+  // Each scheme map is an ordered list of [from, to] pairs. The original
+  // mapReplace() applies them as a cascade: pair 1 is replaced everywhere in
+  // the text, then pair 2 everywhere in the result, and so on. That makes the
+  // order meaningful (an early pair can "bleed" a later one by consuming its
+  // input, or "feed" it by producing it), but it also means the whole text is
+  // scanned once per pair: about 130 scans for IAST -> SLP, 60-75 for the
+  // Indic maps.
+  //
+  // The idea here
+  // -------------
+  // Most neighbouring pairs in a list do not interact at all. When a run of
+  // pairs is "independent" (defined below), applying them as a cascade gives
+  // exactly the same result as one left-to-right scan that, at each position,
+  // replaces the longest matching `from` string. So the list is cut into
+  // stages: each stage is a maximal run of mutually independent pairs, and is
+  // applied in a single scan. Stages run in order, which keeps every
+  // feeding/bleeding relationship of the original list intact.
+  //
+  // Two pairs i (earlier) and j (later) in the same stage are independent when:
+  //   1. no feeding: no character of to_i occurs in from_j (so the cascade can
+  //      never create a new from_j out of i's output), and to_i is not empty
+  //      unless from_j is a single character (a deletion could glue two
+  //      neighbours into a new from_j);
+  //   2. no bleeding by containment: from_j does not contain from_i (otherwise
+  //      the cascade would destroy every from_j before j runs, while a
+  //      longest-match scan would let j win);
+  //   3. no partial overlap: no proper suffix of one equals a prefix of the
+  //      other (otherwise which one wins depends on position, not order).
+  // If from_i contains from_j (longer pair earlier, e.g. 'ṭh' before 'ṭ'),
+  // longest-match already agrees with the cascade, so that is allowed.
+  //
+  // These rules are deliberately conservative; a stage break where none was
+  // needed only costs one extra scan. Equivalence with the old cascade is
+  // checked by tests/unit_tests/map_compiler.test.js.
+
+  /**
+   * True if pair i (earlier) and pair j (later) can share a stage.
+   * @param {[string, string]} pi
+   * @param {[string, string]} pj
+   */
+  function independent([fromI, toI], [fromJ]) {
+    // 1. feeding
+    for (const ch of toI) {
+      if (fromJ.includes(ch)) return false;
+    }
+    if (toI === '' && fromJ.length > 1) return false;
+    // 2. bleeding by containment (includes identical `from` strings)
+    if (fromJ.includes(fromI)) return false;
+    // 3. partial overlap, in either direction
+    if (partialOverlap(fromI, fromJ) || partialOverlap(fromJ, fromI)) return false;
+    return true;
+  }
+
+  /** True if a proper suffix of `a` equals a proper prefix of `b`. */
+  function partialOverlap(a, b) {
+    for (let k = 1; k < a.length && k < b.length; k++) {
+      if (a.endsWith(b.slice(0, k))) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Cut an ordered pair list into stages of mutually independent pairs.
+   * Greedy: a pair joins the current stage if it is independent of every pair
+   * already in it; otherwise it opens a new stage.
+   * @param {Array<[string, string]>} pairs
+   * @returns {Array<Array<[string, string]>>}
+   */
+  function splitIntoStages(pairs) {
+    const stages = [];
+    let current = [];
+    for (const pair of pairs) {
+      if (pair[0] === '') continue; // an empty `from` never matches in split/join
+      if (current.every((earlier) => independent(earlier, pair))) {
+        current.push(pair);
+      } else {
+        stages.push(current);
+        current = [pair];
+      }
+    }
+    if (current.length) stages.push(current);
+    return stages;
+  }
+
+  /** Escape a literal string for use inside a RegExp. */
+  function escapeRegExp(str) {
+    return str.replace(/[.*+?^${}()|[\]\\\/-]/g, '\\$&');
+  }
+
+  /**
+   * Build a one-scan replacer for one stage.
+   *
+   * Two strategies, chosen per stage:
+   *
+   * - Multi-character `from` strings (e.g. 'ṭh', 'ai'): one regular
+   *   expression, an alternation sorted longest first (JavaScript tries
+   *   alternatives in order, so the first that matches is the longest). The
+   *   regex engine skips quickly over text that cannot start a match, which
+   *   matters because most such stages (Unicode normalization, uppercase)
+   *   match little or nothing in typical input.
+   *
+   * - Only single code units (e.g. the Devanagari maps, where nearly every
+   *   character of the text matches): a regex callback per character would be
+   *   slow, so the text is walked once with a lookup table, copying unchanged
+   *   stretches in slices. A quick regex test first skips texts with no match.
+   * @param {Array<[string, string]>} stage
+   * @returns {(text: string) => string}
+   */
+  function compileStage(stage) {
+    const table = new Map(stage); // from -> to (no duplicate `from` within a stage)
+    const sources = [...table.keys()].sort((a, b) => b.length - a.length);
+
+    if (!sources.every((src) => src.length === 1)) {
+      const regex = new RegExp(sources.map(escapeRegExp).join('|'), 'g');
+      const lookup = (match) => table.get(match);
+      return (text) => text.replace(regex, lookup);
+    }
+
+    const anyMatch = new RegExp('[' + sources.map(escapeRegExp).join('') + ']');
+    // Dense lookup array indexed by code unit (null = leave as is). The highest
+    // code unit in any map is in the low thousands, so this stays small.
+    const maxCode = Math.max(...stage.map(([from]) => from.charCodeAt(0)));
+    const byCode = new Array(maxCode + 1).fill(null);
+    for (const [from, to] of stage) {
+      const code = from.charCodeAt(0);
+      if (byCode[code] === null) byCode[code] = to; // keep cascade's first pair
+    }
+    return function replaceSingles(text) {
+      if (!anyMatch.test(text)) return text;
+      let out = '';
+      let copiedUpTo = 0; // text[copiedUpTo .. i) still has to be copied
+      for (let i = 0, n = text.length; i < n; i++) {
+        const code = text.charCodeAt(i);
+        if (code > maxCode) continue;
+        const to = byCode[code];
+        if (to === null) continue;
+        out += text.slice(copiedUpTo, i) + to;
+        copiedUpTo = i + 1;
+      }
+      return out + text.slice(copiedUpTo);
+    };
+  }
+
+  /**
+   * Compile an ordered pair list into one function equivalent to applying the
+   * pairs as a split/join cascade.
+   * @param {Array<[string, string]>} pairs
+   * @returns {{replace: (text: string) => string, stageCount: number}}
+   */
+  function compileMap(pairs) {
+    const stages = splitIntoStages(pairs).map(compileStage);
+    return {
+      stageCount: stages.length,
+      replace(text) {
+        for (const stage of stages) text = stage(text);
+        return text;
+      },
+    };
   }
 
   var default_scheme_in = "auto";
@@ -16082,6 +16250,34 @@
   // Main Transliterator class for Sanskrit text processing
 
 
+  // Character classes for linearPreprocessing(), as bit flags in a table
+  // indexed by UTF-16 code unit. The old code called Array.includes() on lists
+  // of ~120 characters for every character of the text; a table lookup is
+  // constant time. All phoneme characters are in the Basic Multilingual Plane,
+  // so code units suffice.
+  const IS_CONSONANT = 1;        // SLP_and_indic_consonants
+  const IS_SLP_CONSONANT = 2;    // SLP_consonants
+  const PREEMPTS_VIRAMA = 4;     // vowels_that_preempt_virAma
+  const HAS_MATRA = 8;           // SLP_vowels_with_mAtrAs
+  const charClass = new Uint8Array(0x10000);
+  const addClass = (chars, flag) => { for (const ch of chars) charClass[ch.charCodeAt(0)] |= flag; };
+  addClass(SLP_and_indic_consonants, IS_CONSONANT);
+  addClass(SLP_consonants, IS_SLP_CONSONANT);
+  addClass(vowels_that_preempt_virAma, PREEMPTS_VIRAMA);
+  addClass(SLP_vowels_with_mAtrAs, HAS_MATRA);
+  const INDIC_SCHEMES = new Set(indic_schemes);
+
+  // Scheme maps compiled on first use (see map_compiler.js), keyed like by_name.
+  const compiledMaps = new Map();
+  function getCompiledMap(mapKey) {
+    let compiled = compiledMaps.get(mapKey);
+    if (compiled === undefined) {
+      compiled = compileMap(by_name[mapKey]);
+      compiledMaps.set(mapKey, compiled);
+    }
+    return compiled;
+  }
+
   // Load config variables
   const DEFAULT_SCHEME_IN = config.default_scheme_in; // e.g. "IAST"
   const DEFAULT_SCHEME_OUT = config.default_scheme_out; // e.g. "IAST"
@@ -16135,11 +16331,9 @@
         throw new Error(`No mapping found for ${fromScheme} to ${toScheme}`);
       }
       
-      const map = by_name[mapKey];
-      for (const [charIn, charOut] of map) {
-        // Use split/join for global replacement (faster than regex for simple strings)
-        this.contents = this.contents.split(charIn).join(charOut);
-      }
+      // Same result as replacing each pair in turn with split/join over the
+      // whole text, but done in a few single scans (see map_compiler.js).
+      this.contents = getCompiledMap(mapKey).replace(this.contents);
     }
 
     avoidVirAmas() {
@@ -16168,58 +16362,68 @@
 
       let charToIgnore, charToAdd;
 
-      if (indic_schemes.includes(fromScheme) && toScheme === 'SLP') {
+      if (INDIC_SCHEMES.has(fromScheme) && toScheme === 'SLP') {
         charToIgnore = virAmas[fromScheme];
         charToAdd = 'a';
-      } else if (fromScheme === 'SLP' && indic_schemes.includes(toScheme)) {
+      } else if (fromScheme === 'SLP' && INDIC_SCHEMES.has(toScheme)) {
         charToIgnore = 'a';
         charToAdd = virAmas[toScheme];
       } else {
         return;
       }
 
-      const contentIn = this.contents;
-      let contentOut = ''; // buffer to build as hybrid mix
-      let prevChar = '';
+      // undefined when going Indic -> SLP; a vowel needing a mātrā then gets
+      // dropped, as before (the old code caught the resulting TypeError).
+      const mAtrAs = vowel_mAtrA_lookup[toScheme];
 
-      for (const currChar of contentIn) {
-        if (SLP_and_indic_consonants.includes(prevChar)) {
+      // Walk the text once. Most characters are copied unchanged, so instead
+      // of appending them one by one, unchanged stretches are copied in slices;
+      // `copiedUpTo` marks where the next slice starts. Only characters right
+      // after a consonant can need action.
+      const text = this.contents;
+      const n = text.length;
+      let out = '';
+      let copiedUpTo = 0;
+      let prevClass = 0; // class flags of the previous character
+
+      for (let i = 0; i < n; i++) {
+        const currChar = text[i];
+        const currClass = charClass[text.charCodeAt(i)];
+
+        if (prevClass & IS_CONSONANT) {
           // only need special action after consonants
 
-          if (currChar === charToIgnore) ; else if (!vowels_that_preempt_virAma.includes(currChar)) {
+          if (currChar === charToIgnore) {
+            // from DEV: virāma; from SLP: 'a'. Drop it.
+            out += text.slice(copiedUpTo, i);
+            copiedUpTo = i + 1;
+          } else if (!(currClass & PREEMPTS_VIRAMA)) {
             // from Indic: not vowel mātrā, therefore need 'a'
             // from SLP: not vowel, therefore need virāma
             // could also be other things (e.g. vowel, whitespace, punct.)
-            contentOut += charToAdd + currChar;
-          } else if (SLP_vowels_with_mAtrAs.includes(currChar)) {
+            out += text.slice(copiedUpTo, i) + charToAdd;
+            copiedUpTo = i; // currChar itself is copied with the next slice
+          } else if (currClass & HAS_MATRA) {
             // from SLP: any vowel except 'a', therefore need mātrā
-            try {
-              // being careful of stray characters
-              contentOut += vowel_mAtrA_lookup[toScheme][currChar];
-            } catch (e) {
-              // KeyError equivalent - just skip
-            }
-          } else if (vowels_that_preempt_virAma.includes(currChar)) {
-            // from Indic: vowel mātrā (only possibility left)
-            contentOut += currChar;
+            out += text.slice(copiedUpTo, i);
+            if (mAtrAs !== undefined) out += mAtrAs[currChar];
+            copiedUpTo = i + 1;
           }
-        } else {
-          // whenever preceding is non-consonant (e.g. vowel, whitespace, punct.)
-          contentOut += currChar;
+          // else: from Indic, a vowel mātrā (only possibility left); keep it.
         }
-
-        prevChar = currChar;
+        prevClass = currClass;
       }
+      out += text.slice(copiedUpTo);
 
-      if (fromScheme === 'SLP' && SLP_consonants.includes(prevChar)) {
+      if (fromScheme === 'SLP' && (prevClass & IS_SLP_CONSONANT)) {
         // found line-final SLP consonant when transliterating to Indic script, therefore final virāma needed
-        contentOut += virAmas[toScheme];
-      } else if (indic_schemes.includes(fromScheme) && SLP_and_indic_consonants.includes(prevChar)) {
+        out += virAmas[toScheme];
+      } else if (INDIC_SCHEMES.has(fromScheme) && (prevClass & IS_CONSONANT)) {
         // found line-final Indic consonant when transliterating to SLP, therefore final 'a' needed
-        contentOut += 'a';
+        out += 'a';
       }
 
-      this.contents = contentOut; // hybrid
+      this.contents = out; // hybrid
     }
 
     normalizeAnunasika(toScheme, preserveAnunasika) {
@@ -18426,7 +18630,7 @@
     }
   }
 
-  var version$1 = "2.1.8";
+  var version$1 = "2.1.9";
   var pkg = {
   	version: version$1};
 
