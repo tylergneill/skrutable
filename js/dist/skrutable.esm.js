@@ -20553,4 +20553,4 @@ class Skrutable {
 }
 const version = pkg.version;
 
-export { MeterIdentifier, Scanner, Skrutable, Splitter, Transliterator, Verse, meter_melodies, version };
+export { MeterIdentifier, Scanner, SchemeDetector, Skrutable, Splitter, Transliterator, Verse, meter_melodies, version };

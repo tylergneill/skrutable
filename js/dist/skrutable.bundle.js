@@ -20561,6 +20561,7 @@
 
   exports.MeterIdentifier = MeterIdentifier;
   exports.Scanner = Scanner;
+  exports.SchemeDetector = SchemeDetector;
   exports.Skrutable = Skrutable;
   exports.Splitter = Splitter;
   exports.Transliterator = Transliterator;
