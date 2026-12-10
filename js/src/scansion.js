@@ -206,6 +206,10 @@ export class Verse {
   }
 }
 
+// Sets for scanSyllableWeights, which runs once per resplit candidate.
+const HEAVY_FINALS = new Set([...SLP_long_vowels, 'M', 'H']); // heavy by nature
+const CONSONANTS_FOR_SCANSION = new Set(SLP_consonants_for_scansion);
+
 export class Scanner {
   /**
    * User-facing agent-style object, basically a bundle of methods.
@@ -348,19 +352,20 @@ export class Scanner {
 
       for (let n = 0; n < syllables.length; n++) {
         const syllable = syllables[n];
+        const final = syllable[syllable.length - 1];
+        const next = syllables[n + 1];
 
         if (
           // heavy by nature
-          [...SLP_long_vowels, 'M', 'H'].includes(syllable[syllable.length - 1])
+          HEAVY_FINALS.has(final)
           ||
           // heavy by position:
           // consonant closes syllable or next syllable begins with a cluster
-          SLP_consonants_for_scansion.includes(syllable[syllable.length - 1])
+          CONSONANTS_FOR_SCANSION.has(final)
           ||
-          (n <= syllables.length - 2 &&
-           syllables[n + 1].length > 1 &&
-           SLP_consonants_for_scansion.includes(syllables[n + 1][0]) &&
-           SLP_consonants_for_scansion.includes(syllables[n + 1][1]))
+          (next !== undefined && next.length > 1 &&
+           CONSONANTS_FOR_SCANSION.has(next[0]) &&
+           CONSONANTS_FOR_SCANSION.has(next[1]))
         ) {
           lineWeights += 'g';
         } else {

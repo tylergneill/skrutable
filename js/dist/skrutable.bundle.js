@@ -17378,6 +17378,10 @@
     }
   }
 
+  // Sets for scanSyllableWeights, which runs once per resplit candidate.
+  const HEAVY_FINALS = new Set([...SLP_long_vowels, 'M', 'H']); // heavy by nature
+  const CONSONANTS_FOR_SCANSION = new Set(SLP_consonants_for_scansion);
+
   class Scanner {
     /**
      * User-facing agent-style object, basically a bundle of methods.
@@ -17520,19 +17524,20 @@
 
         for (let n = 0; n < syllables.length; n++) {
           const syllable = syllables[n];
+          const final = syllable[syllable.length - 1];
+          const next = syllables[n + 1];
 
           if (
             // heavy by nature
-            [...SLP_long_vowels, 'M', 'H'].includes(syllable[syllable.length - 1])
+            HEAVY_FINALS.has(final)
             ||
             // heavy by position:
             // consonant closes syllable or next syllable begins with a cluster
-            SLP_consonants_for_scansion.includes(syllable[syllable.length - 1])
+            CONSONANTS_FOR_SCANSION.has(final)
             ||
-            (n <= syllables.length - 2 &&
-             syllables[n + 1].length > 1 &&
-             SLP_consonants_for_scansion.includes(syllables[n + 1][0]) &&
-             SLP_consonants_for_scansion.includes(syllables[n + 1][1]))
+            (next !== undefined && next.length > 1 &&
+             CONSONANTS_FOR_SCANSION.has(next[0]) &&
+             CONSONANTS_FOR_SCANSION.has(next[1]))
           ) {
             lineWeights += 'g';
           } else {
@@ -19803,11 +19808,23 @@
     // Returns [Verse or null, hit_max_score].
     _try_split(Vrs, new_text_syllabified, attempt_func) {
       const S = this._S || (this._S = new Scanner());
+      // Neighbouring candidates share most of their pāda lines, and weights,
+      // morae and gaṇas depend only on the line, so each line is scanned once.
+      const cache = this._line_scan_cache || (this._line_scan_cache = new Map());
+      const scanned = new_text_syllabified.split('\n').map(line => {
+        let r = cache.get(line);
+        if (r === undefined) {
+          const weights = S.scanSyllableWeights(line);
+          r = { weights, morae: S.countMorae(weights)[0], gaRas: S.gaRaAbbreviate(weights) };
+          cache.set(line, r);
+        }
+        return r;
+      });
       const temp_V = copyVerse(Vrs);
       temp_V.textSyllabified = new_text_syllabified;
-      temp_V.syllableWeights = S.scanSyllableWeights(temp_V.textSyllabified);
-      temp_V.moraePerLine = S.countMorae(temp_V.syllableWeights);
-      temp_V.gaRaAbbreviations = temp_V.syllableWeights.split('\n').map(line => S.gaRaAbbreviate(line)).join('\n');
+      temp_V.syllableWeights = scanned.map(r => r.weights).join('\n');
+      temp_V.moraePerLine = scanned.map(r => r.morae);
+      temp_V.gaRaAbbreviations = scanned.map(r => r.gaRas).join('\n');
       const success = attempt_func(temp_V);
       return [success ? temp_V : null, temp_V.identificationScore === meter_scores['max score']];
     }
@@ -20008,6 +20025,7 @@
 
       this.Scanner = new Scanner();
       this._S = new Scanner();
+      this._line_scan_cache = new Map();
 
       // gets back mostly populated Verse object
       let V = this.Scanner.scan(rw_str, from_scheme);

@@ -2166,11 +2166,23 @@ export class MeterIdentifier {
   // Returns [Verse or null, hit_max_score].
   _try_split(Vrs, new_text_syllabified, attempt_func) {
     const S = this._S || (this._S = new Scanner());
+    // Neighbouring candidates share most of their pāda lines, and weights,
+    // morae and gaṇas depend only on the line, so each line is scanned once.
+    const cache = this._line_scan_cache || (this._line_scan_cache = new Map());
+    const scanned = new_text_syllabified.split('\n').map(line => {
+      let r = cache.get(line);
+      if (r === undefined) {
+        const weights = S.scanSyllableWeights(line);
+        r = { weights, morae: S.countMorae(weights)[0], gaRas: S.gaRaAbbreviate(weights) };
+        cache.set(line, r);
+      }
+      return r;
+    });
     const temp_V = copyVerse(Vrs);
     temp_V.textSyllabified = new_text_syllabified;
-    temp_V.syllableWeights = S.scanSyllableWeights(temp_V.textSyllabified);
-    temp_V.moraePerLine = S.countMorae(temp_V.syllableWeights);
-    temp_V.gaRaAbbreviations = temp_V.syllableWeights.split('\n').map(line => S.gaRaAbbreviate(line)).join('\n');
+    temp_V.syllableWeights = scanned.map(r => r.weights).join('\n');
+    temp_V.moraePerLine = scanned.map(r => r.morae);
+    temp_V.gaRaAbbreviations = scanned.map(r => r.gaRas).join('\n');
     const success = attempt_func(temp_V);
     return [success ? temp_V : null, temp_V.identificationScore === meter_scores['max score']];
   }
@@ -2371,6 +2383,7 @@ export class MeterIdentifier {
 
     this.Scanner = new Scanner();
     this._S = new Scanner();
+    this._line_scan_cache = new Map();
 
     // gets back mostly populated Verse object
     let V = this.Scanner.scan(rw_str, from_scheme);
