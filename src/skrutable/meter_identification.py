@@ -810,14 +810,15 @@ class VerseTester(object):
 
 		# look for match among regexes with same length
 		canonical_pattern = g_to_id  # fallback for ajñātasamavṛtta case
-		for gaRa_pattern in meter_patterns.samavfttas_by_family_and_gaRa[len(w_to_id)].keys():
+		family = meter_patterns.samavfttas_by_family_and_gaRa.get(len(w_to_id), {})
+		for gaRa_pattern in family.keys():
 
 			regex = re.compile(gaRa_pattern)
 
 			if re.match(regex, g_to_id):
 
 				canonical_pattern = meter_patterns.choose_heavy_gaRa_pattern(gaRa_pattern)
-				meter_label = meter_patterns.samavfttas_by_family_and_gaRa[len(w_to_id)][gaRa_pattern]
+				meter_label = family[gaRa_pattern]
 				meter_label += ' [%d: %s]' % (len(w_to_id), canonical_pattern)
 				break
 
@@ -1089,9 +1090,10 @@ class VerseTester(object):
 		Returns (meter_label, is_ajnata) where meter_label is the formatted label string
 		and is_ajnata is True if no pattern matched.
 		"""
-		for gaRa_pattern in meter_patterns.samavfttas_by_family_and_gaRa[pada_len].keys():
+		family = meter_patterns.samavfttas_by_family_and_gaRa.get(pada_len, {})
+		for gaRa_pattern in family.keys():
 			if re.match(re.compile(gaRa_pattern), gaRa_str):
-				meter_label = meter_patterns.samavfttas_by_family_and_gaRa[pada_len][gaRa_pattern]
+				meter_label = family[gaRa_pattern]
 				meter_label += ' [%d: %s]' % (
 					pada_len,
 					meter_patterns.choose_heavy_gaRa_pattern(gaRa_pattern)

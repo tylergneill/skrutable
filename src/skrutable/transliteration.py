@@ -57,11 +57,14 @@ class Transliterator():
 
 
 	def set_detected_scheme(self):
-		"""Internal method."""
+		"""Internal method.
+
+		Detection finds nothing only in empty text, which reads the same in
+		every scheme, so IAST stands in for it there.
+		"""
 		SD = SchemeDetector()
 		detected = SD.detect_scheme(self.contents)
-		if detected is not None:
-			self.scheme_in = detected
+		self.scheme_in = detected if detected is not None else 'IAST'
 
 	def map_replace(self, from_scheme, to_scheme):
 		"""

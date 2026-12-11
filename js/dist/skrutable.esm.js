@@ -267,7 +267,8 @@ var character_sets = {
 	IAST: "abcdeghijklmnoprstuvyñāīśūḍḥḷḹḻṃṅṇṛṝṣṭẖḫïüĕọ̥̱̮̱̆̄́̇ṁēō̃̐",
 	HK: "ADGHIJLMNRSTUabcdeghijklmnoprstuvyz",
 	VH: "BCDGJKLPRT\".~abcdeghijklmnoprstuvy",
-	ITRANS: "CDEILNORSTY.^~abcdeghijklmnoprstuwy"
+	ITRANS: "CDEILNORSTY.^~abcdeghijklmnoprstuwy",
+	WX: "ABCDEFGHIJKLMNOPQRSTUWXYabcdefghijklmnopqrstuvwxyz"
 };
 var definitions$2 = {
 	SLP_short_vowels: SLP_short_vowels$1,
@@ -4081,12 +4082,11 @@ const SLP_and_indic_consonants = [
 const virAmas = definitions$2.virAmas;
 
 // Character sets for cleaning text before scansion, e.g. character_set.HK.
-// Roman schemes come from the JSON file; WX and the Indic scripts are built from
-// the letters their transliteration tables read (plus the virāma, minus numerals).
+// Roman schemes (WX included) come from the JSON file; the Indic scripts are built
+// from the letters their transliteration tables read (plus the virāma, minus numerals).
 const character_set = Object.fromEntries(
   Object.entries(definitions$2.character_sets).map(([scheme, chars]) => [scheme, [...chars]])
 );
-character_set.WX = [...new Set(by_name.WX_SLP.map(pair => pair[0]).filter(c => c !== 'lY')), 'lY'];
 for (const scheme of ['DEV', 'BENGALI', 'GUJARATI']) {
   const nums = definitions$2.indic_numerals[scheme];
   character_set[scheme] = [
@@ -16293,9 +16293,13 @@ class Transliterator {
   setDetectedScheme() {
     /**
      * Internal method.
+     *
+     * Detection finds nothing only in empty text, which reads the same in
+     * every scheme, so IAST stands in for it there.
      */
     const SD = new SchemeDetector();
-    this.schemeIn = SD.detectScheme(this.contents);
+    const detected = SD.detectScheme(this.contents);
+    this.schemeIn = detected ?? 'IAST';
   }
 
   mapReplace(fromScheme, toScheme) {
@@ -17147,11 +17151,9 @@ const anuzwuB_pAda_asamIcIna = defs.anuzwuB_pAda_asamIcIna;
 // { syllables per pāda: family name }
 const samavftta_family_names = defs.samavftta_family_names;
 
-// { syllables per pāda: { gaṇa regex: meter name } }, with an empty object for
-// every length from 0 to 70, so that lookups by pāda length never fail
-const samavfttas_by_family_and_gaRa = Object.fromEntries(
-  Array.from({ length: 71 }, (_, n) => [n, defs.samavfttas_by_family_and_gaRa[n] ?? {}])
-);
+// { syllables per pāda: { gaṇa regex: meter name } }, only for lengths that have
+// meters; look up a pāda length with `?? {}`, since a pāda can be any length
+const samavfttas_by_family_and_gaRa = defs.samavfttas_by_family_and_gaRa;
 
 Object.values(samavfttas_by_family_and_gaRa)
   .flatMap(family => Object.values(family));
@@ -17297,15 +17299,17 @@ class Verse {
         if (showWeights) {
           line += weights.padStart(maxWeightsLen);
         }
+        // Python pads the format string, not its result (' %10s' % '{m: %s}' % n),
+        // so these columns always start four spaces after the last one.
         if (showMorae) {
-          line += ` ${`{m: ${this.moraePerLine[i]}}`.padStart(10)}`;
+          line += `    {m: ${this.moraePerLine[i]}}`;
         }
         if (showGaRas) {
           if (this.mAtragaNaAbbreviations) {
             line += ` [${this.mAtragaNaAbbreviations.split('\n')[i]}]`;
           } else {
             const gaRaLine = this.gaRaAbbreviations.split('\n')[i];
-            line += ` ${`[${weights.length}: ${gaRaLine}]`.padStart(11)}`;
+            line += `    [${weights.length}: ${gaRaLine}]`;
           }
         }
         if (showWeights || showMorae || showGaRas) {
@@ -18445,7 +18449,7 @@ class VerseTester {
     // look for match among regexes with same length
     let canonical_pattern = g_to_id; // fallback for ajñātasamavṛtta case
     let meter_label = null;
-    const family = samavfttas_by_family_and_gaRa[w_to_id.length];
+    const family = samavfttas_by_family_and_gaRa[w_to_id.length] ?? {};
     for (const gaRa_pattern of Object.keys(family)) {
       if (reMatch(gaRa_pattern, g_to_id)) {
         canonical_pattern = choose_heavy_gaRa_pattern(gaRa_pattern);
@@ -18727,7 +18731,7 @@ class VerseTester {
      * Returns [meter_label, is_ajnata] where meter_label is the formatted label string
      * and is_ajnata is true if no pattern matched.
      */
-    const family = samavfttas_by_family_and_gaRa[pada_len];
+    const family = samavfttas_by_family_and_gaRa[pada_len] ?? {};
     for (const gaRa_pattern of Object.keys(family)) {
       if (reMatch(gaRa_pattern, gaRa_str)) {
         const meter_label = family[gaRa_pattern]
@@ -20399,6 +20403,7 @@ class Splitter {
     splitterModel = 'dharmamitra_2024_sept',
     preserveCompoundHyphens = PRESERVE_COMPOUND_HYPHENS_DEFAULT,
     preservePunctuation = PRESERVE_PUNCTUATION_DEFAULT,
+    preserveDandas = false,
   ) {
     /**
      * Splits sandhi and compounds of multi-line Sanskrit string,
@@ -20408,13 +20413,19 @@ class Splitter {
      * fromScheme: input transliteration scheme (null = auto-detect).
      * toScheme:   output transliteration scheme (null = IAST, the hub scheme).
      * Processing always happens in IAST; transliteration wraps the call if needed.
+     * preserveDandas: passed to the output transliteration when toScheme is set,
+     *             so Roman output gets | and || unless true (Indic output keeps । and ॥).
+     *             Dandas are always kept through splitting itself,
+     *             so with toScheme null the output keeps whatever dandas came in.
      *
      * Returns a Promise<string>.
      */
 
     // transliterate input to IAST (auto-detects if fromScheme is null)
+    // anunāsika flattened to anusvāra, which the splitter model expects
+    // dandas kept as is (handled as punctuation below)
     const T = new Transliterator();
-    text = T.transliterate(text, fromScheme, 'IAST');
+    text = T.transliterate(text, fromScheme, 'IAST', undefined, undefined, false, true);
 
     // save original punctuation
     const { sentences, punctuation, markers } = this._getSentencesAndPunctuation(text);
@@ -20454,14 +20465,14 @@ class Splitter {
 
     // transliterate output from IAST if requested
     if (toScheme !== null && toScheme.toUpperCase() !== 'IAST') {
-      finalResults = T.transliterate(finalResults, 'IAST', toScheme);
+      finalResults = T.transliterate(finalResults, 'IAST', toScheme, undefined, undefined, undefined, preserveDandas);
     }
 
     return finalResults;
   }
 }
 
-var version$1 = "2.2.0";
+var version$1 = "2.2.1";
 var pkg = {
 	version: version$1};
 
@@ -20546,4 +20557,4 @@ class Skrutable {
 }
 const version = pkg.version;
 
-export { MeterIdentifier, Scanner, Skrutable, Splitter, Transliterator, Verse, meter_melodies, version };
+export { MeterIdentifier, Scanner, SchemeDetector, Skrutable, Splitter, Transliterator, Verse, meter_melodies, version };

@@ -8,6 +8,10 @@ both libraries run:
     scheme_detection.json       SchemeDetector.detect_scheme() and .confidence
     scansion.json               Scanner.scan()
     meter_identification.json   MeterIdentifier.identify_meter()
+    split.json                  Splitter.split(), with the splitter model's
+                                reply given in the case ("splitter_output")
+    summarize.json              Verse.summarize() on identify_meter(input),
+                                args being summarize()'s show_* options
 
 Each case looks like this:
 
@@ -39,6 +43,8 @@ CASE_FILES = [
 	'scheme_detection.json',
 	'scansion.json',
 	'meter_identification.json',
+	'split.json',
+	'summarize.json',
 ]
 
 # Verse attributes compared for scan() and identify_meter() cases.
@@ -68,8 +74,8 @@ def load_cases(filename):
 def run_case(kind, case):
 	"""Run one case with the Python library and return its output in JSON form.
 
-	kind is the file's "kind" field: transliterate, detect_scheme, scan or
-	identify_meter. A fresh library object is made for every case, so no
+	kind is the file's "kind" field: transliterate, detect_scheme, scan,
+	identify_meter, split or summarize. A fresh library object is made for every case, so no
 	state carries over from one case to the next.
 	"""
 	# Imported here so this module can be loaded (e.g. by tooling) without
@@ -78,6 +84,7 @@ def run_case(kind, case):
 	from skrutable.scheme_detection import SchemeDetector
 	from skrutable.scansion import Scanner
 	from skrutable.meter_identification import MeterIdentifier
+	from skrutable.splitting import Splitter
 
 	text, args = case['input'], case.get('args', {})
 	if kind == 'transliterate':
@@ -92,4 +99,12 @@ def run_case(kind, case):
 	if kind == 'identify_meter':
 		V = MeterIdentifier().identify_meter(text, **args)
 		return {f: getattr(V, f) for f in METER_FIELDS}
+	if kind == 'split':
+		# The case gives the splitter model's reply, so no network call is made.
+		Spl = Splitter()
+		Spl._get_dharmamitra_split = lambda *a, **kw: list(case['splitter_output'])
+		return Spl.split(text, **args)
+	if kind == 'summarize':
+		# identify_meter() with its defaults, then summarize() with the case's options.
+		return MeterIdentifier().identify_meter(text).summarize(**args)
 	raise ValueError(f'unknown case kind: {kind}')

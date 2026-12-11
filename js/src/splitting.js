@@ -238,6 +238,7 @@ export class Splitter {
     splitterModel = 'dharmamitra_2024_sept',
     preserveCompoundHyphens = PRESERVE_COMPOUND_HYPHENS_DEFAULT,
     preservePunctuation = PRESERVE_PUNCTUATION_DEFAULT,
+    preserveDandas = false,
   ) {
     /**
      * Splits sandhi and compounds of multi-line Sanskrit string,
@@ -247,13 +248,19 @@ export class Splitter {
      * fromScheme: input transliteration scheme (null = auto-detect).
      * toScheme:   output transliteration scheme (null = IAST, the hub scheme).
      * Processing always happens in IAST; transliteration wraps the call if needed.
+     * preserveDandas: passed to the output transliteration when toScheme is set,
+     *             so Roman output gets | and || unless true (Indic output keeps । and ॥).
+     *             Dandas are always kept through splitting itself,
+     *             so with toScheme null the output keeps whatever dandas came in.
      *
      * Returns a Promise<string>.
      */
 
     // transliterate input to IAST (auto-detects if fromScheme is null)
+    // anunāsika flattened to anusvāra, which the splitter model expects
+    // dandas kept as is (handled as punctuation below)
     const T = new Transliterator();
-    text = T.transliterate(text, fromScheme, 'IAST');
+    text = T.transliterate(text, fromScheme, 'IAST', undefined, undefined, false, true);
 
     // save original punctuation
     const { sentences, punctuation, markers } = this._getSentencesAndPunctuation(text);
@@ -293,7 +300,7 @@ export class Splitter {
 
     // transliterate output from IAST if requested
     if (toScheme !== null && toScheme.toUpperCase() !== 'IAST') {
-      finalResults = T.transliterate(finalResults, 'IAST', toScheme);
+      finalResults = T.transliterate(finalResults, 'IAST', toScheme, undefined, undefined, undefined, preserveDandas);
     }
 
     return finalResults;

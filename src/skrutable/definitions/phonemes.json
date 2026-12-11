@@ -4,7 +4,7 @@
     "SLP_short_vowels, SLP_long_vowels": "ĕ and ŏ are an exception to SLP1's one letter per sound.",
     "vowel_mAtrAs": "Vowel signs, in the same order as the SLP vowels after a: first the short vowels, then the long.",
     "SLP_unvoiced_consonants, SLP_voiced_consonants": "Voice matters for virāma avoidance. M and H are not in these lists, since they never take a virāma.",
-    "character_sets": "Characters each roman scheme may contain, used to clean text before scansion. IAST also accepts ISO and other alternates (combining marks, ṁ, ē, ō). The sets for WX and the Indic scripts are built in code from scheme_maps.json, and space, tab and newline are added to every set."
+    "character_sets": "Characters each roman scheme may contain, used to clean text before scansion. IAST also accepts ISO and other alternates (combining marks, ṁ, ē, ō). WX, like SLP, has every ASCII letter but V and Z (in WX, V is only a placeholder in its map and Z is the avagraha). The sets for the Indic scripts are built in code from scheme_maps.json, and space, tab and newline are added to every set."
   },
   "SLP_short_vowels": ["a", "i", "u", "f", "x", "ĕ", "ŏ"],
   "SLP_long_vowels": ["A", "I", "U", "F", "X", "e", "E", "o", "O"],
@@ -35,6 +35,7 @@
     "IAST": "abcdeghijklmnoprstuvyñāīśūḍḥḷḹḻṃṅṇṛṝṣṭẖḫïüĕŏ\u0304\u0301\u0307\u0323\u0325\u0331\u032e\u0331ṁēō\u0303\u0310",
     "HK": "ADGHIJLMNRSTUabcdeghijklmnoprstuvyz",
     "VH": "BCDGJKLPRT\".~abcdeghijklmnoprstuvy",
-    "ITRANS": "CDEILNORSTY.^~abcdeghijklmnoprstuwy"
+    "ITRANS": "CDEILNORSTY.^~abcdeghijklmnoprstuwy",
+    "WX": "ABCDEFGHIJKLMNOPQRSTUWXYabcdefghijklmnopqrstuvwxyz"
   }
 }

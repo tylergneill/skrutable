@@ -1,6 +1,6 @@
 {
  "kind": "scan",
- "description": "Scanner.scan(input, **args); compares the Verse fields in expected. Inputs come from the Python and JS unit tests.",
+ "description": "Scanner.scan(input, **args); compares the Verse fields in expected. Inputs come from the Python and JS unit tests, plus inputs where a Python–JS comparison found the two apart.",
  "cases": [
   {
    "id": "scan/test_test_as_anuzwuB/1",
@@ -353,6 +353,74 @@
      12
     ],
     "gaRa_abbreviations": "mrgg\nsrlg"
+   }
+  },
+  {
+   "id": "scan/py_js_comparison/wx",
+   "input": "sa xIpwanayano roRAc cApam Ayamya vIryavAn",
+   "args": {
+    "from_scheme": "WX"
+   },
+   "expected": {
+    "original_scheme": "WX",
+    "text_cleaned": "sa xIpwanayano roRAc cApam Ayamya vIryavAn",
+    "text_SLP": "sa dIptanayano rozAc cApam Ayamya vIryavAn",
+    "text_syllabified": "sa dI pta na ya no ro zA ccA pa mA ya mya vI rya vAn ",
+    "syllable_weights": "lglllgggglgglglg",
+    "morae_per_line": [
+     25
+    ],
+    "gaRa_abbreviations": "jsmyjg"
+   }
+  },
+  {
+   "id": "scan/py_js_comparison/wx_auto_detect",
+   "input": "sa xIpwanayano roRAc cApam Ayamya vIryavAn",
+   "args": {},
+   "expected": {
+    "original_scheme": "WX",
+    "text_cleaned": "sa xIpwanayano roRAc cApam Ayamya vIryavAn",
+    "text_SLP": "sa dIptanayano rozAc cApam Ayamya vIryavAn",
+    "text_syllabified": "sa dI pta na ya no ro zA ccA pa mA ya mya vI rya vAn ",
+    "syllable_weights": "lglllgggglgglglg",
+    "morae_per_line": [
+     25
+    ],
+    "gaRa_abbreviations": "jsmyjg"
+   }
+  },
+  {
+   "id": "scan/py_js_comparison/empty_auto_detect",
+   "input": "",
+   "args": {},
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "",
+    "text_SLP": "",
+    "text_syllabified": "",
+    "syllable_weights": "",
+    "morae_per_line": [
+     0
+    ],
+    "gaRa_abbreviations": ""
+   }
+  },
+  {
+   "id": "scan/py_js_comparison/no_vowel",
+   "input": "l d r s t",
+   "args": {
+    "from_scheme": "IAST"
+   },
+   "expected": {
+    "original_scheme": "IAST",
+    "text_cleaned": "l d r s t",
+    "text_SLP": "l d r s t",
+    "text_syllabified": "ldrst ",
+    "syllable_weights": "g",
+    "morae_per_line": [
+     2
+    ],
+    "gaRa_abbreviations": "g"
    }
   }
  ]

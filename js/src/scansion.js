@@ -131,15 +131,17 @@ export class Verse {
         if (showWeights) {
           line += weights.padStart(maxWeightsLen);
         }
+        // Python pads the format string, not its result (' %10s' % '{m: %s}' % n),
+        // so these columns always start four spaces after the last one.
         if (showMorae) {
-          line += ` ${`{m: ${this.moraePerLine[i]}}`.padStart(10)}`;
+          line += `    {m: ${this.moraePerLine[i]}}`;
         }
         if (showGaRas) {
           if (this.mAtragaNaAbbreviations) {
             line += ` [${this.mAtragaNaAbbreviations.split('\n')[i]}]`;
           } else {
             const gaRaLine = this.gaRaAbbreviations.split('\n')[i];
-            line += ` ${`[${weights.length}: ${gaRaLine}]`.padStart(11)}`;
+            line += `    [${weights.length}: ${gaRaLine}]`;
           }
         }
         if (showWeights || showMorae || showGaRas) {

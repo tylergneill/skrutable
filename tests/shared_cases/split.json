@@ -1,0 +1,112 @@
+{
+ "kind": "split",
+ "description": "Splitter.split(input, **args), with \"splitter_output\" standing in for the splitter model's reply (no network call); compares the output text. Inputs come from the Python unit tests.",
+ "cases": [
+  {
+   "id": "split/test_restore_punctuation/1",
+   "input": "tava karakamalasthāṃ sphāṭikīmakṣamālāṃ nakhakiraṇavibhinnāṃ dāḍimībījabuddhyā\npratikalamanukarṣanyena kīro niṣiddhaḥ sa bhavatu mama bhūtyai vāṇi te mandahāsaḥ",
+   "args": {},
+   "splitter_output": [
+    "tava kara-kamala-sthām sphāṭikīm akṣamālām nakha-kiraṇa-vibhinnām dāḍimī-bīja-buddhyā",
+    "pratikalam anukarṣan yena kīraḥ niṣiddhaḥ sa bhavatu mama bhūtyai vāṇi te manda-hāsaḥ"
+   ],
+   "expected": "tava kara-kamala-sthām sphāṭikīm akṣamālām nakha-kiraṇa-vibhinnām dāḍimī-bīja-buddhyā\npratikalam anukarṣan yena kīraḥ niṣiddhaḥ sa bhavatu mama bhūtyai vāṇi te manda-hāsaḥ"
+  },
+  {
+   "id": "split/test_restore_punctuation/2",
+   "input": "tava karakamalasthāṃ sphāṭikīmakṣamālāṃ , nakhakiraṇavibhinnāṃ dāḍimībījabuddhyā | pratikalamanukarṣanyena kīro niṣiddhaḥ , sa bhavatu mama bhūtyai vāṇi te mandahāsaḥ ||",
+   "args": {},
+   "splitter_output": [
+    "tava kara-kamala-sthām sphāṭikīm akṣamālām",
+    "nakha-kiraṇa-vibhinnām dāḍimī-bīja-buddhyā",
+    "pratikalam anukarṣan yena kīraḥ niṣiddhaḥ",
+    "sa bhavatu mama bhūtyai vāṇi te manda-hāsaḥ"
+   ],
+   "expected": "tava kara-kamala-sthām sphāṭikīm akṣamālām , nakha-kiraṇa-vibhinnām dāḍimī-bīja-buddhyā | pratikalam anukarṣan yena kīraḥ niṣiddhaḥ , sa bhavatu mama bhūtyai vāṇi te manda-hāsaḥ ||"
+  },
+  {
+   "id": "split/test_restore_punctuation/3",
+   "input": "? tava karakamalasthāṃ sphāṭikīmakṣamālāṃ , nakhakiraṇavibhinnāṃ dāḍimībījabuddhyā | pratikalamanukarṣanyena kīro niṣiddhaḥ , sa bhavatu mama bhūtyai vāṇi te mandahāsaḥ ||",
+   "args": {},
+   "splitter_output": [
+    "tava kara-kamala-sthām sphāṭikīm akṣamālām",
+    "nakha-kiraṇa-vibhinnām dāḍimī-bīja-buddhyā",
+    "pratikalam anukarṣan yena kīraḥ niṣiddhaḥ",
+    "sa bhavatu mama bhūtyai vāṇi te manda-hāsaḥ"
+   ],
+   "expected": "? tava kara-kamala-sthām sphāṭikīm akṣamālām , nakha-kiraṇa-vibhinnām dāḍimī-bīja-buddhyā | pratikalam anukarṣan yena kīraḥ niṣiddhaḥ , sa bhavatu mama bhūtyai vāṇi te manda-hāsaḥ ||"
+  },
+  {
+   "id": "split/test_dandas_kept_through_split/1",
+   "input": "tamanuvartate । tameva ॥",
+   "args": {},
+   "splitter_output": [
+    "tam anuvartate",
+    "tam eva"
+   ],
+   "expected": "tam anuvartate । tam eva ॥"
+  },
+  {
+   "id": "split/test_dandas_kept_through_split/2",
+   "input": "तमनुवर्तते । तमेव ॥",
+   "args": {
+    "from_scheme": "DEV"
+   },
+   "splitter_output": [
+    "tam anuvartate",
+    "tam eva"
+   ],
+   "expected": "tam anuvartate । tam eva ॥"
+  },
+  {
+   "id": "split/test_dandas_kept_through_split/3",
+   "input": "tamanuvartate । tameva ॥",
+   "args": {
+    "to_scheme": "SLP"
+   },
+   "splitter_output": [
+    "tam anuvartate",
+    "tam eva"
+   ],
+   "expected": "tam anuvartate | tam eva ||"
+  },
+  {
+   "id": "split/test_dandas_kept_through_split/4",
+   "input": "tamanuvartate । tameva ॥",
+   "args": {
+    "to_scheme": "SLP",
+    "preserve_dandas": true
+   },
+   "splitter_output": [
+    "tam anuvartate",
+    "tam eva"
+   ],
+   "expected": "tam anuvartate । tam eva ॥"
+  },
+  {
+   "id": "split/test_dandas_kept_through_split/5",
+   "input": "tamanuvartate । tameva ॥",
+   "args": {
+    "to_scheme": "DEV"
+   },
+   "splitter_output": [
+    "tam anuvartate",
+    "tam eva"
+   ],
+   "expected": "तमनुवर्तते । तमेव ॥"
+  },
+  {
+   "id": "split/test_dandas_kept_through_split/6",
+   "input": "tamanuvartate । tameva ॥",
+   "args": {
+    "to_scheme": "DEV",
+    "preserve_dandas": true
+   },
+   "splitter_output": [
+    "tam anuvartate",
+    "tam eva"
+   ],
+   "expected": "तमनुवर्तते । तमेव ॥"
+  }
+ ]
+}

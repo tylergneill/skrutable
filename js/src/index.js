@@ -83,9 +83,10 @@ import { Transliterator } from './transliteration.js';
 import { Scanner, Verse } from './scansion.js';
 import { MeterIdentifier } from './meter_identification.js';
 import { Splitter } from './splitting.js';
+import { SchemeDetector } from './scheme_detection.js';
 import { meter_melodies } from './meter_patterns.js';
 // Read the version from package.json. Named imports from JSON aren't
 // allowed in native ES modules, so import the whole object.
 import pkg from '../package.json' with { type: 'json' };
 const version = pkg.version;
-export { Transliterator, Scanner, Verse, MeterIdentifier, Splitter, meter_melodies, version };
+export { Transliterator, SchemeDetector, Scanner, Verse, MeterIdentifier, Splitter, meter_melodies, version };
