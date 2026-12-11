@@ -1,0 +1,57 @@
+{
+ "kind": "summarize",
+ "description": "Verse.summarize(**args) on MeterIdentifier().identify_meter(input) with its defaults; compares the output text. args are summarize()'s show_* options.",
+ "cases": [
+  {
+   "id": "summarize/gita_1_1/all",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ /\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya //",
+   "args": {},
+   "expected": "gggglggg    {m: 15}    [8: mrgg]\nllgglglg    {m: 12}    [8: srlg]\nglgglggl    {m: 13}    [8: rrgl]\nllgllgll    {m: 10}    [8: ssll]\n\n   dha   rma   kṣe   tre    ku    ru   kṣe   tre\n     g     g     g     g     l     g     g     g\n    sa    ma    ve    tā    yu    yu   tsa   vaḥ\n     l     l     g     g     l     g     l     g\n    mā    ma   kāḥ    pā   ṇḍa    vā  ścai    va\n     g     l     g     g     l     g     g     l\n    ki    ma    ku   rva    ta    sa   ñja    ya\n     l     l     g     l     l     g     l     l\n\nanuṣṭubh (1,2: pathyā; 3,4: pathyā)\n"
+  },
+  {
+   "id": "summarize/gita_1_1/no_alignment",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ /\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya //",
+   "args": {
+    "show_alignment": false
+   },
+   "expected": "gggglggg    {m: 15}    [8: mrgg]\nllgglglg    {m: 12}    [8: srlg]\nglgglggl    {m: 13}    [8: rrgl]\nllgllgll    {m: 10}    [8: ssll]\n\nanuṣṭubh (1,2: pathyā; 3,4: pathyā)\n"
+  },
+  {
+   "id": "summarize/gita_1_1/label_only",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ /\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya //",
+   "args": {
+    "show_weights": false,
+    "show_morae": false,
+    "show_gaRas": false,
+    "show_alignment": false
+   },
+   "expected": "anuṣṭubh (1,2: pathyā; 3,4: pathyā)\n"
+  },
+  {
+   "id": "summarize/gita_1_1/nothing",
+   "input": "dharmakṣetre kurukṣetre samavetā yuyutsavaḥ /\nmāmakāḥ pāṇḍavāś caiva kim akurvata sañjaya //",
+   "args": {
+    "show_weights": false,
+    "show_morae": false,
+    "show_gaRas": false,
+    "show_alignment": false,
+    "show_label": false
+   },
+   "expected": ""
+  },
+  {
+   "id": "summarize/aryA/all",
+   "input": "karabadarasadṛśamakhilaṃ\nbhuvanatalaṃ yatprasādataḥ kavayaḥ\npaśyanti sūkṣmamatayaḥ\nsā jayati sarasvatī devī",
+   "args": {},
+   "expected": "  llllllllllg    {m: 12} [kha kha sa]\nllllgglglgllg    {m: 18} [kha gg ja bha g]\n     gglglllg    {m: 12} [gg ja sa]\n   gllllglggg    {m: 15} [bha sa l gg g]\n\n    ka    ra    ba    da    ra    sa    dṛ    śa    ma   khi   laṃ\n     l     l     l     l     l     l     l     l     l     l     g\n   bhu    va    na    ta   laṃ    ya  tpra    sā    da   taḥ    ka    va   yaḥ\n     l     l     l     l     g     g     l     g     l     g     l     l     g\n    pa   śya   nti    sū  kṣma    ma    ta   yaḥ\n     g     g     l     g     l     l     l     g\n    sā    ja    ya    ti    sa    ra   sva    tī    de    vī\n     g     l     l     l     l     g     l     g     g     g\n\nāryā\n"
+  },
+  {
+   "id": "summarize/SArdUlavikrIqita/no_alignment",
+   "input": "nidravyo hriyameti hrīparigataḥ prabhraśyate tejasaḥ\nnistejaḥ paribhūyate paribhavānnirvedamāgacchati\nnirviṇṇaḥ śucameti śokavivaśo buddhyāḥ paribhraśyate\nnirbuddhiḥ kṣayametyaho nidhanatā sarvāpadāmāspadam",
+   "args": {
+    "show_alignment": false
+   },
+   "expected": "gggllggglllggglgglg    {m: 31}    [19: mststtg]\ngggllglglllggglggll    {m: 29}    [19: msjsttl]\ngggllglglllggglgglg    {m: 30}    [19: msjsttg]\ngggllglglllggglgglg    {m: 30}    [19: msjsttg]\n\nśārdūlavikrīḍita [19: msjsttg] (hrī kramasaṃyoga)\n"
+  }
+ ]
+}

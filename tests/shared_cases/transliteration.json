@@ -1,6 +1,6 @@
 {
  "kind": "transliterate",
- "description": "Transliterator.transliterate(input, **args). The scheme-pair cases render three IAST texts into every input scheme, then into every output scheme; the rest come from the Python and JS unit tests.",
+ "description": "Transliterator.transliterate(input, **args). The scheme-pair cases render three IAST texts into every input scheme, then into every output scheme; the rest come from the Python and JS unit tests, plus inputs where a Python–JS comparison found the two apart.",
  "cases": [
   {
    "id": "transliterate/IAST-IAST/gita_1_1",
@@ -3726,6 +3726,14 @@
     "to_scheme": "SLP"
    },
    "expected": "DarmaH"
+  },
+  {
+   "id": "transliterate/py_js_comparison/empty_auto_detect",
+   "input": "",
+   "args": {
+    "to_scheme": "DEV"
+   },
+   "expected": ""
   }
  ]
 }

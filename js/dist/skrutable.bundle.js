@@ -273,7 +273,8 @@
   	IAST: "abcdeghijklmnoprstuvyñāīśūḍḥḷḹḻṃṅṇṛṝṣṭẖḫïüĕọ̥̱̮̱̆̄́̇ṁēō̃̐",
   	HK: "ADGHIJLMNRSTUabcdeghijklmnoprstuvyz",
   	VH: "BCDGJKLPRT\".~abcdeghijklmnoprstuvy",
-  	ITRANS: "CDEILNORSTY.^~abcdeghijklmnoprstuwy"
+  	ITRANS: "CDEILNORSTY.^~abcdeghijklmnoprstuwy",
+  	WX: "ABCDEFGHIJKLMNOPQRSTUWXYabcdefghijklmnopqrstuvwxyz"
   };
   var definitions$2 = {
   	SLP_short_vowels: SLP_short_vowels$1,
@@ -4087,12 +4088,11 @@
   const virAmas = definitions$2.virAmas;
 
   // Character sets for cleaning text before scansion, e.g. character_set.HK.
-  // Roman schemes come from the JSON file; WX and the Indic scripts are built from
-  // the letters their transliteration tables read (plus the virāma, minus numerals).
+  // Roman schemes (WX included) come from the JSON file; the Indic scripts are built
+  // from the letters their transliteration tables read (plus the virāma, minus numerals).
   const character_set = Object.fromEntries(
     Object.entries(definitions$2.character_sets).map(([scheme, chars]) => [scheme, [...chars]])
   );
-  character_set.WX = [...new Set(by_name.WX_SLP.map(pair => pair[0]).filter(c => c !== 'lY')), 'lY'];
   for (const scheme of ['DEV', 'BENGALI', 'GUJARATI']) {
     const nums = definitions$2.indic_numerals[scheme];
     character_set[scheme] = [
@@ -16299,9 +16299,13 @@
     setDetectedScheme() {
       /**
        * Internal method.
+       *
+       * Detection finds nothing only in empty text, which reads the same in
+       * every scheme, so IAST stands in for it there.
        */
       const SD = new SchemeDetector();
-      this.schemeIn = SD.detectScheme(this.contents);
+      const detected = SD.detectScheme(this.contents);
+      this.schemeIn = detected ?? 'IAST';
     }
 
     mapReplace(fromScheme, toScheme) {
@@ -17153,11 +17157,9 @@
   // { syllables per pāda: family name }
   const samavftta_family_names = defs.samavftta_family_names;
 
-  // { syllables per pāda: { gaṇa regex: meter name } }, with an empty object for
-  // every length from 0 to 70, so that lookups by pāda length never fail
-  const samavfttas_by_family_and_gaRa = Object.fromEntries(
-    Array.from({ length: 71 }, (_, n) => [n, defs.samavfttas_by_family_and_gaRa[n] ?? {}])
-  );
+  // { syllables per pāda: { gaṇa regex: meter name } }, only for lengths that have
+  // meters; look up a pāda length with `?? {}`, since a pāda can be any length
+  const samavfttas_by_family_and_gaRa = defs.samavfttas_by_family_and_gaRa;
 
   Object.values(samavfttas_by_family_and_gaRa)
     .flatMap(family => Object.values(family));
@@ -17303,15 +17305,17 @@
           if (showWeights) {
             line += weights.padStart(maxWeightsLen);
           }
+          // Python pads the format string, not its result (' %10s' % '{m: %s}' % n),
+          // so these columns always start four spaces after the last one.
           if (showMorae) {
-            line += ` ${`{m: ${this.moraePerLine[i]}}`.padStart(10)}`;
+            line += `    {m: ${this.moraePerLine[i]}}`;
           }
           if (showGaRas) {
             if (this.mAtragaNaAbbreviations) {
               line += ` [${this.mAtragaNaAbbreviations.split('\n')[i]}]`;
             } else {
               const gaRaLine = this.gaRaAbbreviations.split('\n')[i];
-              line += ` ${`[${weights.length}: ${gaRaLine}]`.padStart(11)}`;
+              line += `    [${weights.length}: ${gaRaLine}]`;
             }
           }
           if (showWeights || showMorae || showGaRas) {
@@ -18451,7 +18455,7 @@
       // look for match among regexes with same length
       let canonical_pattern = g_to_id; // fallback for ajñātasamavṛtta case
       let meter_label = null;
-      const family = samavfttas_by_family_and_gaRa[w_to_id.length];
+      const family = samavfttas_by_family_and_gaRa[w_to_id.length] ?? {};
       for (const gaRa_pattern of Object.keys(family)) {
         if (reMatch(gaRa_pattern, g_to_id)) {
           canonical_pattern = choose_heavy_gaRa_pattern(gaRa_pattern);
@@ -18733,7 +18737,7 @@
        * Returns [meter_label, is_ajnata] where meter_label is the formatted label string
        * and is_ajnata is true if no pattern matched.
        */
-      const family = samavfttas_by_family_and_gaRa[pada_len];
+      const family = samavfttas_by_family_and_gaRa[pada_len] ?? {};
       for (const gaRa_pattern of Object.keys(family)) {
         if (reMatch(gaRa_pattern, gaRa_str)) {
           const meter_label = family[gaRa_pattern]

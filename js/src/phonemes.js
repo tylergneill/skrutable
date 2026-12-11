@@ -46,12 +46,11 @@ export const BENGALI_nums = definitions.indic_numerals.BENGALI;
 export const GUJARATI_nums = definitions.indic_numerals.GUJARATI;
 
 // Character sets for cleaning text before scansion, e.g. character_set.HK.
-// Roman schemes come from the JSON file; WX and the Indic scripts are built from
-// the letters their transliteration tables read (plus the virāma, minus numerals).
+// Roman schemes (WX included) come from the JSON file; the Indic scripts are built
+// from the letters their transliteration tables read (plus the virāma, minus numerals).
 export const character_set = Object.fromEntries(
   Object.entries(definitions.character_sets).map(([scheme, chars]) => [scheme, [...chars]])
 );
-character_set.WX = [...new Set(by_name.WX_SLP.map(pair => pair[0]).filter(c => c !== 'lY')), 'lY'];
 for (const scheme of ['DEV', 'BENGALI', 'GUJARATI']) {
   const nums = definitions.indic_numerals[scheme];
   character_set[scheme] = [

@@ -21,6 +21,7 @@ const CASE_FILES = [
   'scansion.json',
   'meter_identification.json',
   'split.json',
+  'summarize.json',
 ];
 
 // Each kind's JS method takes positional parameters; these lists give the
@@ -34,6 +35,7 @@ const PARAMS = {
   identify_meter: ['resplit_option', 'resplit_keep_midpoint', 'from_scheme'],
   split: ['from_scheme', 'to_scheme', 'splitter_model', 'preserve_compound_hyphens',
           'preserve_punctuation', 'preserve_dandas'],
+  summarize: ['show_weights', 'show_morae', 'show_gaRas', 'show_alignment', 'show_label'],
 };
 
 // Python attribute name -> JS property name: text_SLP -> textSLP,
@@ -82,6 +84,10 @@ function runCase(kind, testCase) {
     const Spl = new Splitter();
     Spl._getDharmamitraSplit = async () => [...testCase.splitter_output];
     return Spl.split(text, ...args);
+  }
+  if (kind === 'summarize') {
+    // identify_meter() with its defaults, then summarize() with the case's options.
+    return new MeterIdentifier().identify_meter(text).summarize(...args);
   }
   throw new Error(`unknown case kind: ${kind}`);
 }

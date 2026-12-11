@@ -273,9 +273,11 @@ class Scanner(object):
 				if line_syllables[-1] in phonemes.SLP_consonants_for_scansion:
 
 					# final separator is incorrect, remove
+					# (a line with no vowel has none to remove)
 					final_separator = line_syllables.rfind(scansion_syllable_separator)
-					line_syllables = ( line_syllables[:final_separator]
-										+ line_syllables[final_separator+1:] )
+					if final_separator != -1:
+						line_syllables = ( line_syllables[:final_separator]
+											+ line_syllables[final_separator+1:] )
 
 					line_syllables += scansion_syllable_separator
 

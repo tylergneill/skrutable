@@ -29,11 +29,9 @@ export const anuzwuB_pAda_asamIcIna = defs.anuzwuB_pAda_asamIcIna;
 // { syllables per pāda: family name }
 export const samavftta_family_names = defs.samavftta_family_names;
 
-// { syllables per pāda: { gaṇa regex: meter name } }, with an empty object for
-// every length from 0 to 70, so that lookups by pāda length never fail
-export const samavfttas_by_family_and_gaRa = Object.fromEntries(
-  Array.from({ length: 71 }, (_, n) => [n, defs.samavfttas_by_family_and_gaRa[n] ?? {}])
-);
+// { syllables per pāda: { gaṇa regex: meter name } }, only for lengths that have
+// meters; look up a pāda length with `?? {}`, since a pāda can be any length
+export const samavfttas_by_family_and_gaRa = defs.samavfttas_by_family_and_gaRa;
 
 export const all_known_samavRttas = Object.values(samavfttas_by_family_and_gaRa)
   .flatMap(family => Object.values(family));

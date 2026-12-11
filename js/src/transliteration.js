@@ -86,9 +86,13 @@ export class Transliterator {
   setDetectedScheme() {
     /**
      * Internal method.
+     *
+     * Detection finds nothing only in empty text, which reads the same in
+     * every scheme, so IAST stands in for it there.
      */
     const SD = new SchemeDetector();
-    this.schemeIn = SD.detectScheme(this.contents);
+    const detected = SD.detectScheme(this.contents);
+    this.schemeIn = detected ?? 'IAST';
   }
 
   mapReplace(fromScheme, toScheme) {

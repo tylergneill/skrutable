@@ -807,7 +807,7 @@ export class VerseTester {
     // look for match among regexes with same length
     let canonical_pattern = g_to_id; // fallback for ajñātasamavṛtta case
     let meter_label = null;
-    const family = meter_patterns.samavfttas_by_family_and_gaRa[w_to_id.length];
+    const family = meter_patterns.samavfttas_by_family_and_gaRa[w_to_id.length] ?? {};
     for (const gaRa_pattern of Object.keys(family)) {
       if (reMatch(gaRa_pattern, g_to_id)) {
         canonical_pattern = meter_patterns.choose_heavy_gaRa_pattern(gaRa_pattern);
@@ -1091,7 +1091,7 @@ export class VerseTester {
      * Returns [meter_label, is_ajnata] where meter_label is the formatted label string
      * and is_ajnata is true if no pattern matched.
      */
-    const family = meter_patterns.samavfttas_by_family_and_gaRa[pada_len];
+    const family = meter_patterns.samavfttas_by_family_and_gaRa[pada_len] ?? {};
     for (const gaRa_pattern of Object.keys(family)) {
       if (reMatch(gaRa_pattern, gaRa_str)) {
         const meter_label = family[gaRa_pattern]

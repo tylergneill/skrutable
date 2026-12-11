@@ -48,10 +48,9 @@ BENGALI_nums = _definitions['indic_numerals']['BENGALI']
 GUJARATI_nums = _definitions['indic_numerals']['GUJARATI']
 
 # Character sets for cleaning text before scansion, e.g. character_set['HK'].
-# Roman schemes come from the JSON file; WX and the Indic scripts are built from
-# the letters their transliteration tables read (plus the virāma, minus numerals).
+# Roman schemes (WX included) come from the JSON file; the Indic scripts are built
+# from the letters their transliteration tables read (plus the virāma, minus numerals).
 character_set = {scheme: list(chars) for scheme, chars in _definitions['character_sets'].items()}
-character_set['WX'] = list({pair[0] for pair in scheme_maps.WX_SLP if pair[0] != 'lY'}) + ['lY']
 for _scheme in ['DEV', 'BENGALI', 'GUJARATI']:
 	_nums = _definitions['indic_numerals'][_scheme]
 	character_set[_scheme] = [virAmas[_scheme]] + [

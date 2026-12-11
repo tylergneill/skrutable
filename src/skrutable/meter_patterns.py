@@ -32,10 +32,9 @@ anuzwuB_pAda_asamIcIna = {
 # {syllables per pāda: family name}
 samavftta_family_names = {int(k): v for k, v in _defs['samavftta_family_names'].items()}
 
-# {syllables per pāda: {gaṇa regex: meter name}}, with an empty dict for every
-# length from 0 to 70, so that lookups by pāda length never fail
-_samavfttas = {int(k): v for k, v in _defs['samavfttas_by_family_and_gaRa'].items()}
-samavfttas_by_family_and_gaRa = {n: _samavfttas.get(n, {}) for n in range(71)}
+# {syllables per pāda: {gaṇa regex: meter name}}, only for lengths that have meters;
+# look up a pāda length with .get(length, {}), since a pāda can be any length
+samavfttas_by_family_and_gaRa = {int(k): v for k, v in _defs['samavfttas_by_family_and_gaRa'].items()}
 
 all_known_samavRttas = [name for family in samavfttas_by_family_and_gaRa.values() for name in family.values()]
 
